@@ -5,8 +5,8 @@ main = "dist/dahiraconnect/server/server.mjs"
 compatibility_date = "2026-11-23"
 compatibility_flags = ["nodejs_compat"]
 
-# Sites des dahiras. Quatre routes d'exclusion (« None ») sont réglées à la main dans Cloudflare,
-# et doivent y rester : bureau-dahiraconnect, pcym2nag2r, dahiraconnect et moutahabina (étape 1).
+# Sites des dahiras. Trois routes d'exclusion (« None ») sont réglées à la main dans Cloudflare,
+# et doivent y rester : bureau-dahiraconnect, pcym2nag2r et dahiraconnect.
 workers_dev = true
 routes = [{ pattern = "*.akkili.sn/*", zone_name = "akkili.sn" }]
 
@@ -16,8 +16,8 @@ binding = "ASSETS"
 run_worker_first = true
 
 [vars]
-# Sites encore servis par Pages (étape 1 de la bascule). Vider pour l’étape 2.
-SITES_SUR_PAGES = "moutahabina"
+# Sites encore servis par Pages (« adresse,adresse »). Vide depuis l’étape 2 de la bascule.
+SITES_SUR_PAGES = ""
 PREVIEW_HOST = ""
 PREVIEW_SITE = ""
 SUPABASE_URL = "https://smphfvfxwiiddhpwvcqk.supabase.co"

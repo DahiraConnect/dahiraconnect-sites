@@ -8,7 +8,8 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgb(6 39 17 / 0.96);
+  background: var(--color-primary-deep);
+  background: color-mix(in srgb, var(--color-primary-deep) 96%, transparent);
   color: var(--color-text-on-dark);
   overflow: hidden;
 

@@ -13,7 +13,8 @@
 }
 
 .header {
-  background: rgb(10 58 27 / 0.96);
+  background: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 96%, transparent);
   color: var(--color-text-on-dark);
   backdrop-filter: blur(14px);
   transition:
@@ -21,7 +22,8 @@
     box-shadow var(--dur-base);
 
   :host(.is-scrolled) & {
-    background: rgb(6 39 17 / 0.9);
+    background: var(--color-primary-deep);
+    background: color-mix(in srgb, var(--color-primary-deep) 90%, transparent);
     box-shadow: var(--shadow-dock);
   }
 }

@@ -30,12 +30,12 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgb(6 39 17 / 0.12);
+  background: color-mix(in srgb, var(--color-primary-deep) 12%, transparent);
   font-size: 22px;
 }
 
 .ann--important .ann__icon {
-  background: rgb(226 183 67 / 0.18);
+  background: color-mix(in srgb, var(--color-gold) 18%, transparent);
   color: var(--color-gold);
 }
 

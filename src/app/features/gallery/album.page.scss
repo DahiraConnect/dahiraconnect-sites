@@ -167,7 +167,8 @@
   position: relative;
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-pill);
-  background: rgb(6 39 17 / 0.7);
+  background: var(--color-primary-deep);
+  background: color-mix(in srgb, var(--color-primary-deep) 70%, transparent);
   font-weight: 700;
 }
 

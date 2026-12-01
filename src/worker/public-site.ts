@@ -115,7 +115,7 @@ export function createSiteHandler(deps: SiteHandlerDependencies) {
       });
     // Aucun HTML pré-généré ou JSON de démonstration ne peut contourner la sélection du site.
     const asset =
-      /^\/(?:assets\/(?!mock\/)|(?:chunk|main|polyfills|styles)-[\w.-]+\.(?:js|css)(?:\.map)?$|(?:ngsw-worker|safety-worker|worker-basic.min)\.js$|favicon\.ico$)/.test(
+      /^\/(?:assets\/(?!mock\/)|(?:chunk|main|polyfills|styles)-[\w.-]+\.(?:js|css)(?:\.map)?$|(?:ngsw-worker|safety-worker|worker-basic.min)\.js$)/.test(
         url.pathname,
       );
     if (asset) return deps.assets(request);
@@ -127,6 +127,16 @@ export function createSiteHandler(deps: SiteHandlerDependencies) {
       const text = (value: string, type: string) =>
         new Response(value, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
       switch (url.pathname) {
+        // Moutahabina a son fichier ; les autres dahiras montrent leur logo.
+        case '/favicon.ico':
+          if (slug === 'moutahabina') return deps.assets(request);
+          return new Response(null, {
+            status: 302,
+            headers: {
+              Location: new URL(bundle.dahira.logoUrl || '/assets/logo-attente.svg', url).href,
+              'Cache-Control': 'public, max-age=120',
+            },
+          });
         case '/api/site':
           response = text(JSON.stringify(bundle), 'application/json');
           break;

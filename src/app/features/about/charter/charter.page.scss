@@ -214,7 +214,7 @@
     top: 20px;
     bottom: 2px;
     width: 2px;
-    background: rgb(217 178 76 / 0.45);
+    background: color-mix(in srgb, var(--color-gold-line) 45%, transparent);
   }
 
   &:last-child {

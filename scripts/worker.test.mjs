@@ -225,3 +225,19 @@ test('un site public passe toujours en https, sans toucher au local', () => {
   assert.equal(versHttps('http://localhost:8787/'), null);
   assert.equal(versHttps('http://akkili.sn.exemple.com/'), null);
 });
+
+test('le favicon est celui du dahira, jamais celui d’un autre', async () => {
+  const faire = (slug, logoUrl) =>
+    createSiteHandler({
+      load: async () => ({ ...pilot, dahira: { ...pilot.dahira, slug, logoUrl } }),
+      assets: async () => new Response('fichier'),
+      render: async () => null,
+      calendar: () => '',
+    })(new Request(`https://${slug}.akkili.sn/favicon.ico`));
+  assert.equal(await (await faire('moutahabina', '/x.png')).text(), 'fichier');
+  const autre = await faire('nouveau-dahira', 'https://exemple.sn/logo.webp');
+  assert.equal(autre.status, 302);
+  assert.equal(autre.headers.get('Location'), 'https://exemple.sn/logo.webp');
+  const vide = await faire('nouveau-dahira', '');
+  assert.equal(vide.headers.get('Location'), 'https://nouveau-dahira.akkili.sn/assets/logo-attente.svg');
+});

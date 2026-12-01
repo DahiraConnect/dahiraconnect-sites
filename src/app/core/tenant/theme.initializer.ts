@@ -1,6 +1,7 @@
 import { DOCUMENT, inject } from '@angular/core';
 import { ThemeToken } from '../models';
 import { tenantIconBase } from './manifest';
+import { readableTheme } from './readable-theme';
 import { TenantService } from './tenant.service';
 
 const STYLE_ID = 'tenant-theme';
@@ -25,7 +26,7 @@ export function applyTenantTheme(): () => void {
   const tenant = inject(TenantService);
   return () => {
     const dahira = tenant.dahira();
-    writeTheme(document, dahira.theme);
+    writeTheme(document, readableTheme(dahira.theme));
     writeIcons(document, dahira.slug, dahira.theme['color-primary'], dahira.logoUrl);
   };
 }
@@ -34,6 +35,8 @@ export function applyTenantTheme(): () => void {
 function writeIcons(document: Document, slug: string, primary?: string, logoUrl?: string): void {
   const base = tenantIconBase(slug);
   if (slug !== 'moutahabina') {
+    // L'icône générale est celle de Moutahabina : un autre dahira montre seulement son logo.
+    document.getElementById('default-icon')?.remove();
     document.getElementById('tenant-icon')?.removeAttribute('type');
     document.getElementById('tenant-icon')?.removeAttribute('sizes');
   }

@@ -361,7 +361,7 @@
 
   &.is-correct {
     border-color: var(--color-brand);
-    background: rgb(27 177 62 / 0.14);
+    background: color-mix(in srgb, var(--color-brand) 14%, transparent);
     animation: pop-ok 400ms var(--ease-spring);
   }
 
