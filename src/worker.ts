@@ -1,6 +1,6 @@
 /// <reference path="../worker-configuration.d.ts" />
 import { AngularAppEngine, createRequestHandler } from '@angular/ssr';
-import { createSiteHandler, loadPublicSite, requestForPreview } from './worker/public-site';
+import { createSiteHandler, estAutreApplication, loadPublicSite, requestForPreview } from './worker/public-site';
 import type { TenantBundle } from './app/core/data/tenant-bundle';
 import { buildIcs } from '../scripts/agenda-ics.mjs';
 
@@ -8,6 +8,7 @@ const angular = new AngularAppEngine();
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    if (estAutreApplication(request.url)) return fetch(request);
     const originalRequest = request;
     request = requestForPreview(request, env.PREVIEW_HOST, env.PREVIEW_SITE);
     const cache = await caches.open('site-public-v1');

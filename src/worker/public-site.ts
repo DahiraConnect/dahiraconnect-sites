@@ -202,3 +202,20 @@ export function requestForPreview(request: Request, host: string, site: string):
   mapped.headers.delete('Forwarded');
   return mapped;
 }
+
+/** Les autres applications du domaine : le Worker ne leur répond jamais, même si une route l'appelle. */
+const AUTRES_APPLICATIONS = new Set([
+  'akkili.sn',
+  'www.akkili.sn',
+  'ftp.akkili.sn',
+  'dahiraconnect.akkili.sn',
+  'bureau-dahiraconnect.akkili.sn',
+  'pcym2nag2r.akkili.sn',
+  'send.akkili.sn',
+  'img.send.akkili.sn',
+  'r.send.akkili.sn',
+]);
+
+export function estAutreApplication(url: string): boolean {
+  return AUTRES_APPLICATIONS.has(new URL(url).hostname.toLowerCase().replace(/\.$/, ''));
+}

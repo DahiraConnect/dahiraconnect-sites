@@ -10,7 +10,7 @@ const compiled = await build({
   platform: 'neutral',
   format: 'esm',
 });
-const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview } = await import(
+const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString('base64')}`
 );
 const fixture = async (name) => JSON.parse(await readFile(`src/assets/mock/${name}.json`, 'utf8'));
@@ -201,4 +201,13 @@ test('le mode de prévisualisation est inactif en production et refuse une adres
   assert.equal(requestForPreview(original, 'preview.compte.workers.dev', '../autre'), original);
   const publicSite = new Request('https://moutahabina.akkili.sn/');
   assert.equal(requestForPreview(publicSite, 'moutahabina.akkili.sn', 'autre'), publicSite);
+});
+
+test('les autres applications du domaine ne sont jamais servies par le Worker', async () => {
+  for (const hote of ['bureau-dahiraconnect', 'dahiraconnect', 'pcym2nag2r', 'www', 'BUREAU-dahiraconnect'])
+    assert.equal(estAutreApplication(`https://${hote}.akkili.sn/x`), true, hote);
+  assert.equal(estAutreApplication('https://akkili.sn/'), true);
+  assert.equal(estAutreApplication('https://bureau-dahiraconnect.akkili.sn./'), true);
+  for (const hote of ['moutahabina', 'nouveau-dahira'])
+    assert.equal(estAutreApplication(`https://${hote}.akkili.sn/`), false, hote);
 });

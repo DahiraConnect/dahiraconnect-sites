@@ -52,6 +52,10 @@ L’inventaire public et les précautions avant activation sont détaillés dans
 5. Déployer la fonction `site-publier` du dépôt mobile. Définir `SITE_WORKER_CACHE_ZONE_ID` avec l’ID de la zone active et `CLOUDFLARE_CACHE_PURGE_TOKEN` avec un jeton limité à **Zone / Cache Purge** sur cette zone. Ne jamais placer ce jeton dans le navigateur ou le dépôt. Le définir uniquement après la bascule : tant que `SITE_WORKER_CACHE_ZONE_ID` est absent, le crochet Pages existant reste utilisé.
 6. Vérifier une publication réelle depuis le bureau et la disparition de l’ancienne valeur de `/api/site`. Les tests locaux de purge couvrent la requête et ses erreurs ; ils ne prouvent pas l’invalidation globale du CDN. La valider en production avant de déclarer 4.6 terminé.
 
+Contrôle du 01/12/2026, Worker lancé en local avec la lecture publique : les 37 pages du plan du site de Moutahabina ont exactement le même texte que le site en ligne. Le Worker laisse passer les autres applications du domaine (`estAutreApplication`), en plus des routes d’exclusion : une nouvelle application doit être ajoutée à cette liste.
+
+Bascule conseillée en deux temps : d’abord l’enregistrement et la route génériques avec une exclusion pour `moutahabina.akkili.sn/*` (aucun site existant ne change), puis le retrait de cette exclusion. Remettre l’exclusion suffit à revenir en arrière.
+
 En cas de retour à Pages, retirer `SITE_WORKER_CACHE_ZONE_ID`, remettre le routage et le déploiement Pages relevés avant la bascule, et vérifier Moutahabina. Ne pas retirer `/admin` (4.7) avant la validation en ligne de 4.6 et des aperçus/imports reportés.
 
 Documentation : [routage des assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/), [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/), [placement](https://developers.cloudflare.com/workers/configuration/placement/), [AngularAppEngine](https://angular.dev/api/ssr/AngularAppEngine).
