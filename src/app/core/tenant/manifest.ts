@@ -3,6 +3,12 @@ import { Dahira } from '../models';
 /** Dossier des icônes d'application d'un dahira (générées depuis son logo HD). */
 export const tenantIconBase = (slug: string) => `/assets/tenants/${slug}/icons`;
 
+/** Petite icône d'un dahira : ses fichiers s'il en a (Moutahabina), sinon son logo. */
+export const tenantIcon = (d: Pick<Dahira, 'slug' | 'logoUrl' | 'logoSmallUrl'>) =>
+  d.slug === 'moutahabina'
+    ? `${tenantIconBase(d.slug)}/icon-192.png`
+    : d.logoSmallUrl || d.logoUrl || '/assets/logo-attente.svg';
+
 const titleCase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 /**
