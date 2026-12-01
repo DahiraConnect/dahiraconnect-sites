@@ -10,7 +10,7 @@
     />
     <div class="hero__text">
       <h1 class="hero__title rise" style="--i: 0">Rejoignez<br />la famille.</h1>
-      <p class="hero__lead rise" style="--i: 1">{{ content().intro }}</p>
+      <p class="hero__lead rise" style="--i: 1">{{ content().intro || 'Écrivez-nous : nous vous répondrons.' }}</p>
       <app-wa-button class="hero__cta rise" style="--i: 2" size="lg" />
       @if (tel()) {
         <a class="hero__call rise" style="--i: 3" [href]="tel()">
@@ -24,7 +24,7 @@
 
 <div class="sheet container">
   <div class="grid">
-    @if (dahira().join.mode === 'chat') {
+    @if (dahira().join.mode === 'chat' && dahira().join.prefilledMessage) {
       <section class="block" aria-labelledby="msg-title" appReveal>
         <h2 id="msg-title" class="block__title">Le message est déjà écrit</h2>
         <figure class="chat">
@@ -37,6 +37,7 @@
       </section>
     }
 
+    @if (content().steps.length || hasCharter()) {
     <section class="block" aria-labelledby="steps-title" appReveal [appRevealDelay]="120">
       <h2 id="steps-title" class="block__title">Comment ça se passe</h2>
       <ol class="steps">
@@ -58,6 +59,7 @@
       </a>
       }
     </section>
+    }
   </div>
 
   @if (dahira().social?.length) {

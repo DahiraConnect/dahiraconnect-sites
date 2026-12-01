@@ -16,6 +16,12 @@ export class WaButton {
 
   private readonly tenant = inject(TenantService);
 
+  /** Sans numéro ni groupe, le bouton ne mènerait nulle part. */
+  protected readonly available = computed(() => {
+    const join = this.tenant.dahira().join;
+    return !!join.whatsappNumber.trim() || (join.mode === 'group' && !!join.groupInviteUrl);
+  });
+
   protected readonly href = computed(() => {
     const join = this.tenant.dahira().join;
     return join.mode === 'group' && join.groupInviteUrl

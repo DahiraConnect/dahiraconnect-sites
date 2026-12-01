@@ -18,7 +18,7 @@ export default class GuidePage {
   protected readonly dahira = inject(TenantService).dahira;
   protected readonly content = inject(ContentService).guide;
   protected readonly ringText = computed(
-    () => `${this.dahira().guideName.toUpperCase()} • NOTRE GUIDE •`,
+    () => `${(this.dahira().guideName || this.dahira().name).toUpperCase()} • NOTRE GUIDE •`,
   );
   /** Portrait du guide (dernière étape de la lignée), sinon le logo du dahira */
   protected readonly guidePhoto = computed(

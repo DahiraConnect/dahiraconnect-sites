@@ -20,7 +20,9 @@ const database = createServer((req, res) => {
   const slug = url.searchParams.get('adresse')?.replace('eq.', '');
   let rows;
   if (url.pathname.endsWith('/sites'))
-    rows = ['moutahabina', 'nouveau-dahira'].includes(slug)
+    rows = slug === 'site-vide'
+      ? [{ dahira_id: 'site-vide', profil: { name: 'Dahira Tout Neuf', city: 'Dakar' }, contenu: {}, bureau: {}, quiz: null }]
+      : ['moutahabina', 'nouveau-dahira'].includes(slug)
       ? [
           {
             dahira_id: slug,
@@ -40,6 +42,7 @@ const database = createServer((req, res) => {
           },
         ]
       : [];
+  else if (url.searchParams.get('dahira_id') === 'eq.site-vide') rows = [];
   else if (url.pathname.endsWith('/site_evenements'))
     rows = events.map((data) => ({ id: data.id, slug: data.slug, data }));
   else if (url.pathname.endsWith('/site_albums'))
@@ -137,6 +140,20 @@ try {
       `✓ ${slug} : pages publiques, événement, album, SEO, manifeste, calendrier, API et 404`,
     );
   }
+  // Un site tout neuf (nom et ville seulement) : chaque page doit s'afficher jusqu'au pied de page.
+  for (const path of ['/', '/agenda/', '/galerie/', '/le-dahira/', '/le-dahira/notre-guide/', '/le-dahira/bureau/',
+    '/le-dahira/charte/', '/rejoindre/', '/apprendre/', '/mentions-legales/', '/confidentialite/']) {
+    const response = await get('site-vide', path);
+    const html = await response.text();
+    assert.equal(response.status, 200, path);
+    const page = html.replace(/<script[\s\S]*?<\/script>/g, '');
+    assert.match(page, /footer__credit/, `pied de page : ${path}`);
+    assert.ok(page.includes('<h1'), `titre : ${path}`);
+    assert.ok(!/undefined|sous la guidance de \./.test(page.replace(/<[^>]+>/g, ' ')), `texte vide : ${path}`);
+    assert.ok(!/moutahabina/i.test(page), `contenu d’un autre dahira : ${path}`);
+  }
+  assert.equal((await get('site-vide', '/manifest.webmanifest')).status, 200);
+  console.log('✓ site-vide : un site tout neuf s’affiche sur toutes ses pages');
   const query = await (await get('nouveau-dahira', '/api/site?tenant=moutahabina')).json();
   assert.equal(query.dahira.slug, 'nouveau-dahira');
   assert.equal((await get('hors-ligne')).status, 404);

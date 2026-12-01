@@ -1,3 +1,4 @@
+@if (available()) {
 <a
   class="wa-btn wa-btn--{{ variant() }} wa-btn--{{ size() }}"
   [href]="href()"
@@ -8,3 +9,4 @@
   {{ label() }}
   <span class="sr-only">(ouvre WhatsApp)</span>
 </a>
+}

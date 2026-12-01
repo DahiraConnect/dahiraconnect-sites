@@ -9,7 +9,16 @@ const titleCase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
  * Manifeste PWA propre à chaque dahira : nom, couleurs et icônes de son sous-domaine.
  * Servi par le serveur sur /manifest.webmanifest (voir server.ts).
  */
-export function buildManifest(dahira: Dahira) {
+export function buildManifest(profil: Dahira) {
+  const name = profil.name || 'Dahira';
+  const dahira = {
+    ...profil,
+    name,
+    shortName: profil.shortName || name,
+    motto: profil.motto || name,
+    theme: profil.theme ?? {},
+    logoUrl: profil.logoUrl || '/assets/logo-attente.svg',
+  };
   const icons = tenantIconBase(dahira.slug);
   const primary = dahira.theme['color-primary'] ?? '#0A3A1B';
   return {

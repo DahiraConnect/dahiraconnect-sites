@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { MOCK_SOURCES, TenantBundle } from '../data/tenant-bundle';
 import { LIVE_SITE_RUNTIME } from './tenant-runtime';
+import { completeBundle } from './complete-bundle';
 import { DEFAULT_TENANT, isLocalHost, resolveTenantSlug } from './tenant.config';
 
 /**
@@ -71,7 +72,7 @@ export class TenantService {
       if (!response.ok) throw new Error('Site indisponible');
       bundle = (await response.json()) as TenantBundle;
     }
-    this._bundle.set(bundle);
+    this._bundle.set(completeBundle(bundle));
     if (this.isServer) this.transfer.set(key, bundle);
     else this.transfer.remove(key);
   }

@@ -27,7 +27,7 @@ export class SiteFooter {
 
   protected readonly links = computed(() => [
     { path: '/le-dahira', label: 'Qui sommes-nous' },
-    { path: '/le-dahira/notre-guide', label: 'Notre guide' },
+    ...(this.dahira().guideName ? [{ path: '/le-dahira/notre-guide', label: 'Notre guide' }] : []),
     { path: '/le-dahira/bureau', label: 'Le bureau' },
     ...(this.charter() ? [{ path: '/le-dahira/charte', label: 'Notre charte' }] : []),
     { path: '/agenda', label: 'Agenda' },

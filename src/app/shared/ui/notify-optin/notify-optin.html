@@ -2,13 +2,17 @@
 <section class="optin" aria-labelledby="optin-title">
   <div class="optin__intro">
     <h2 id="optin-title" class="optin__title">Être prévenu</h2>
-    <p class="optin__text">{{ o.text }}</p>
+    @if (!o.url.startsWith('https://wa.me/?')) {
+      <p class="optin__text">{{ o.text }}</p>
+    }
   </div>
   <div class="optin__actions">
+    @if (o.url !== 'https://wa.me/' && !o.url.startsWith('https://wa.me/?')) {
     <a class="btn btn--dark btn--sm" [href]="o.url" target="_blank" rel="noopener" [attr.data-track]="o.track">
       <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
       {{ o.button }}
     </a>
+    }
     <a class="optin__calendar" [href]="calendarUrl()" target="_blank" rel="noopener" data-track="abonnement_agenda">
       <i class="ph ph-calendar-plus" aria-hidden="true"></i>
       <span>Mettre tous les rendez-vous dans mon téléphone</span>

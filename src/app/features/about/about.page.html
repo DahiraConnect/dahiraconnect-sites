@@ -1,7 +1,7 @@
 <app-dark-hero>
   <div class="hero">
     <div class="hero__main">
-      <h1 class="hero__title rise" style="--i: 1">{{ content().heroTitle }}</h1>
+      <h1 class="hero__title rise" style="--i: 1">{{ content().heroTitle || dahira().name }}</h1>
     </div>
     <div class="hero__side">
       @if (dahira().nameArabic) {
@@ -18,10 +18,15 @@
   <div class="story">
     <section class="block block--padded" aria-labelledby="history-title">
       <h2 id="history-title" class="block__title block__title--lg" appReveal>Notre histoire</h2>
-      <app-timeline variant="history" [history]="content().history" />
+      @if (content().history.length) {
+        <app-timeline variant="history" [history]="content().history" />
+      } @else {
+        <p>L’histoire du dahira sera bientôt en ligne.</p>
+      }
     </section>
 
     <div class="aside">
+      @if (dahira().guideName) {
       <section class="guide" aria-labelledby="guide-title" appReveal>
         <app-medallion
           class="guide__medallion"
@@ -40,6 +45,7 @@
           </a>
         </div>
       </section>
+      }
 
       @if (hasCharter()) {
       <a class="charter" routerLink="charte" appReveal [appRevealDelay]="120">

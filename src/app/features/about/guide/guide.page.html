@@ -5,8 +5,8 @@
         <i class="ph ph-arrow-left" aria-hidden="true"></i>
         Le dahira
       </a>
-      <h1 class="hero__title rise" style="--i: 1">{{ dahira().guideName }}</h1>
-      <p class="hero__lead rise" style="--i: 2">{{ content().intro }}</p>
+      <h1 class="hero__title rise" style="--i: 1">{{ dahira().guideName || 'Notre guide' }}</h1>
+      <p class="hero__lead rise" style="--i: 2">{{ content().intro || 'La présentation de notre guide sera bientôt en ligne.' }}</p>
       @if (bio()) {
         <p class="hero__bio rise" style="--i: 3">{{ bio() }}</p>
       }
@@ -24,13 +24,15 @@
 </app-dark-hero>
 
 <div class="sheet container">
+  @if (content().lineage.length) {
   <section class="block" aria-labelledby="lineage-title">
     <div class="block__intro-col" appReveal>
-      <h2 id="lineage-title" class="block__title">{{ content().lineageTitle }}</h2>
+      <h2 id="lineage-title" class="block__title">{{ content().lineageTitle || 'Sa lignée' }}</h2>
       <p class="block__intro">{{ content().lineageIntro }}</p>
     </div>
     <app-timeline class="block__timeline" variant="lineage" [lineage]="content().lineage" />
   </section>
+  }
 
   <footer class="sources">
     <p>{{ content().sources }}</p>

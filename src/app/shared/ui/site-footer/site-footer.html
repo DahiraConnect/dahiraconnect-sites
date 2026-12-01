@@ -15,16 +15,20 @@
       <section class="footer__col" aria-labelledby="footer-contact">
         <h2 id="footer-contact" class="footer__heading">Nous trouver</h2>
         <ul class="footer__contact">
+          @if (dahira().contact.address) {
           <li>
             <i class="ph ph-map-pin" aria-hidden="true"></i>
             <span>Siège : {{ dahira().contact.address }}</span>
           </li>
+          }
+          @if (dahira().contact.phone) {
           <li>
             <a [href]="tel()">
               <i class="ph ph-phone" aria-hidden="true"></i>
               {{ dahira().contact.phone }}
             </a>
           </li>
+          }
           @for (o of dahira().contact.others ?? []; track o.phone) {
             <li>
               <a [href]="telOf(o.phone)">

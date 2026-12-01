@@ -15,7 +15,7 @@
       }
       <h1 class="hero__title rise" style="--i: 1">{{ dahira().motto }}</h1>
       <p class="hero__lead rise" style="--i: 2">
-        Le {{ dahira().name }}, sous la guidance de {{ dahira().guideName }}.
+        Le {{ dahira().name }}{{ dahira().guideName ? ', sous la guidance de ' + dahira().guideName : '' }}.
       </p>
       <app-wa-button class="hero__join rise" style="--i: 3" label="Nous rejoindre" />
     </div>
@@ -45,6 +45,7 @@
     </section>
   }
 
+  @if (content().aboutTitle || content().aboutText) {
   <section class="block about" aria-labelledby="about-title" appReveal>
     @if (dahira().guidePhotoUrl; as photo) {
       <figure class="about__figure">
@@ -59,10 +60,13 @@
       <p class="about__text">{{ content().aboutText }}</p>
       <div class="about__links">
         <a class="btn btn--dark btn--sm" routerLink="/le-dahira">Notre histoire</a>
-        <a class="link-more" routerLink="/le-dahira/notre-guide">Notre guide&nbsp;<span aria-hidden="true">→</span></a>
+        @if (dahira().guideName) {
+          <a class="link-more" routerLink="/le-dahira/notre-guide">Notre guide&nbsp;<span aria-hidden="true">→</span></a>
+        }
       </div>
     </div>
   </section>
+  }
 
   @if (moments().length) {
     <section class="block block--wide" aria-labelledby="moments-title" appReveal>
@@ -101,7 +105,7 @@
     </section>
   }
 
-  @if (dahira().support; as support) {
+  @if (hasSupport() && dahira().support; as support) {
     <section class="block support" aria-labelledby="support-title" appReveal>
       <div class="support__intro">
         <h2 id="support-title" class="support__title">Soutenir le dahira</h2>

@@ -12,9 +12,9 @@ export function organizationLd(dahira: Dahira, siteUrl: string) {
     url: siteUrl,
     logo: absolute(siteUrl, dahira.logoUrl),
     description: dahira.motto,
-    foundingDate: String(dahira.foundedYear),
-    foundingLocation: dahira.foundedPlace,
-    telephone: dahira.contact.phone,
+    foundingDate: dahira.foundedYear ? String(dahira.foundedYear) : undefined,
+    foundingLocation: dahira.foundedPlace || undefined,
+    telephone: dahira.contact.phone || undefined,
     address: { '@type': 'PostalAddress', addressLocality: dahira.contact.address, addressCountry: 'SN' },
     sameAs: (dahira.social ?? []).map((s) => s.url),
   };
