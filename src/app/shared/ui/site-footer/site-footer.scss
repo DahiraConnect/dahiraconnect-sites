@@ -47,6 +47,8 @@
 
   img {
     flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
     transition: transform var(--dur-slow) var(--ease-spring);
   }
 
