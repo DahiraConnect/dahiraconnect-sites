@@ -60,6 +60,6 @@ Bascule conseillée en deux temps : d’abord l’enregistrement et la route gé
 
 Étape 2 du 01/12/2026 : `SITES_SUR_PAGES` est vide. Moutahabina est servi par le Worker : route d’exclusion supprimée, et ligne DNS `moutahabina` passée en « Proxied » (sans proxy, la route ne s’applique pas). Pour revenir sur Pages : remettre cette ligne en « DNS only ». Ne pas supprimer le projet Pages.
 
-En cas de retour à Pages, retirer `SITE_WORKER_CACHE_ZONE_ID`, remettre le routage et le déploiement Pages relevés avant la bascule, et vérifier Moutahabina. Ne pas retirer `/admin` (4.7) avant la validation en ligne de 4.6 et des aperçus/imports reportés.
+En cas de retour à Pages, retirer `SITE_WORKER_CACHE_ZONE_ID`, remettre le routage et le déploiement Pages relevés avant la bascule, et vérifier Moutahabina. Depuis le 4.7, `/admin` redirige vers le bureau, sur le Worker comme sur Pages.
 
 Documentation : [routage des assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/), [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/), [placement](https://developers.cloudflare.com/workers/configuration/placement/), [AngularAppEngine](https://angular.dev/api/ssr/AngularAppEngine).

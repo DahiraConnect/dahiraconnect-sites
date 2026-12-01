@@ -1,13 +1,12 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AdminChip } from '../admin-chip/admin-chip';
 import { TenantService } from '../../../core/tenant/tenant.service';
 
 /** Barre de navigation ordinateur (≥ 1024 px). Sur mobile, c'est le dock qui navigue. */
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive, NgOptimizedImage, AdminChip],
+  imports: [RouterLink, RouterLinkActive, NgOptimizedImage],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

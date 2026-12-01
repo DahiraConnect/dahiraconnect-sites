@@ -10,7 +10,7 @@ const compiled = await build({
   platform: 'neutral',
   format: 'esm',
 });
-const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication, versHttps, avecProtections } = await import(
+const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication, versHttps, avecProtections, versBureau } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString('base64')}`
 );
 const fixture = async (name) => JSON.parse(await readFile(`src/assets/mock/${name}.json`, 'utf8'));
@@ -242,15 +242,24 @@ test('le favicon est celui du dahira, jamais celui d’un autre', async () => {
   assert.equal(vide.headers.get('Location'), 'https://nouveau-dahira.akkili.sn/assets/logo-attente.svg');
 });
 
-test('chaque réponse garde les protections du site, et /admin reste hors des moteurs', async () => {
-  const page = avecProtections(new Response('x', { status: 200, headers: { 'Content-Type': 'text/html' } }), '/');
+test('chaque réponse garde les protections du site', async () => {
+  const page = avecProtections(new Response('x', { status: 200, headers: { 'Content-Type': 'text/html' } }));
   assert.equal(page.headers.get('X-Frame-Options'), 'SAMEORIGIN');
   assert.equal(page.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(page.headers.get('Strict-Transport-Security'), 'max-age=31536000');
   assert.equal(page.headers.get('Content-Type'), 'text/html');
   assert.equal(page.headers.get('X-Robots-Tag'), null);
   assert.equal(await page.text(), 'x');
-  assert.equal(avecProtections(new Response('x'), '/admin/agenda').headers.get('X-Robots-Tag'), 'noindex, nofollow');
-  assert.equal(avecProtections(new Response('x'), '/administration').headers.get('X-Robots-Tag'), null);
-  assert.equal(avecProtections(new Response(null, { status: 304 }), '/').status, 304);
+  assert.equal(avecProtections(new Response(null, { status: 304 })).status, 304);
+});
+
+test('l’ancien /admin mène au bureau, sans toucher aux pages publiques', () => {
+  const b = 'https://bureau-dahiraconnect.akkili.sn/site';
+  const vers = (c) => versBureau(`https://moutahabina.akkili.sn${c}`);
+  for (const c of ['/admin', '/admin/', '/admin/connexion', '/admin/profil', '/admin//evil.sn', '/admin/x?u=https://evil.sn'])
+    assert.equal(vers(c), b, c);
+  assert.equal(vers('/admin/agenda/nouveau'), `${b}/agenda`);
+  assert.equal(vers('/admin/annonce'), `${b}/annonce`);
+  assert.equal(vers('/admin/activite'), `${b}/historique`);
+  for (const c of ['/', '/administration', '/agenda/', '/le-dahira/bureau/']) assert.equal(vers(c), null, c);
 });

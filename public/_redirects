@@ -1,4 +1,3 @@
-# Back-office : rendu dans le navigateur (aucune page pré-générée).
-# Cloudflare Pages retire « .html » des adresses : la cible est donc /index.csr (= index.csr.html).
-/admin /index.csr 200
-/admin/* /index.csr 200
+# L'ancien espace /admin est remplacé par le bureau (chantier 4.7)
+/admin https://bureau-dahiraconnect.akkili.sn/site 302
+/admin/* https://bureau-dahiraconnect.akkili.sn/site 302

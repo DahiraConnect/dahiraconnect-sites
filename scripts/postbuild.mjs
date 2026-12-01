@@ -36,14 +36,14 @@ const site = (tenant.siteUrl ?? '').replace(/\/$/, '');
 const { routes } = JSON.parse(await readFile('dist/dahiraconnect/prerendered-routes.json', 'utf8'));
 const today = new Date().toISOString().slice(0, 10);
 const urls = Object.keys(routes)
-  .filter((r) => !/^\/(404|admin)/.test(r))
+  .filter((r) => !/^\/404/.test(r))
   .sort()
   .map((r) => `  <url><loc>${site}${r === '/' ? '/' : `${r}/`}</loc><lastmod>${today}</lastmod></url>`);
 await writeFile(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
 );
-await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${site}/sitemap.xml\n`);
+await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`postbuild : sitemap.xml (${urls.length} pages) et robots.txt`);
 
 // 3 bis. Calendrier en ligne (abonnement « S'abonner à l'agenda »)
@@ -52,25 +52,11 @@ await writeFile(join(out, 'agenda.ics'), buildIcs(tenant, events, site));
 console.log(`postbuild : agenda.ics (${events.length} événements)`);
 
 // 4. Manifeste du service worker régénéré (les pages ont changé : nouvelles empreintes).
-//    Les morceaux propres au back-office (client Supabase…) ne sont pas préchargés chez
-//    chaque visiteur : ils passent dans un groupe « à la demande », placé en premier
-//    (un fichier appartient au premier groupe qui le cite).
 const swConfig = JSON.parse(await readFile('ngsw-config.json', 'utf8'));
-const adminChunks = [];
-for (const name of await readdir(out)) {
-  if (/^chunk-[A-Z0-9]+\.js$/.test(name) && /supabase|app-admin-|Chart\.js|chartjs/.test(await readFile(join(out, name), 'utf8')))
-    adminChunks.push(`/${name}`);
-}
-swConfig.assetGroups.unshift({
-  name: 'admin',
-  installMode: 'lazy',
-  updateMode: 'lazy',
-  resources: { files: adminChunks },
-});
 const swConfigPath = 'dist/ngsw-config.build.json'; // hors du dossier publié
 await writeFile(swConfigPath, JSON.stringify(swConfig));
 execFileSync('node_modules/.bin/ngsw-config', [out, swConfigPath, '/'], { stdio: 'inherit' });
-console.log(`postbuild : manifeste du service worker régénéré (${adminChunks.length} fichiers admin à la demande)`);
+console.log(`postbuild : manifeste du service worker régénéré`);
 
 const src = join(out, '404', 'index.html');
 try {

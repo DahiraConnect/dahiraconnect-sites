@@ -92,8 +92,7 @@ src/
         ├── about/           about.page.ts + guide/guide.page.ts
         ├── agenda/          agenda.page.ts + event.page.ts
         ├── gallery/         gallery.page.ts + album.page.ts
-        ├── join/            join.page.ts
-        └── admin/           (phase 2, lazy)
+        └── join/            join.page.ts
 ```
 
 ---
@@ -116,7 +115,6 @@ export const routes: Routes = [
       { path: 'rejoindre', loadComponent: () => import('./features/join/join.page'), title: 'Rejoindre' },
     ],
   },
-  { path: 'admin', loadChildren: () => import('./features/admin/admin.routes') },
   { path: '**', redirectTo: '' },
 ];
 ```

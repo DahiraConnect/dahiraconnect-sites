@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import {
   NavigationCancel,
   NavigationEnd,
@@ -27,6 +27,15 @@ export default class PublicShell {
   protected readonly loading = signal(false);
 
   constructor() {
+    // L'ancien /admin laissait la session ouverte sur ce site : on l'efface de l'appareil.
+    afterNextRender(() => {
+      try {
+        localStorage.removeItem('sb-smphfvfxwiiddhpwvcqk-auth-token');
+        localStorage.removeItem('sb-obrdjhhakqhcbttdbfek-auth-token');
+      } catch {
+        /* stockage indisponible : rien à effacer */
+      }
+    });
     let timer: ReturnType<typeof setTimeout> | undefined;
     const sub = inject(Router).events.subscribe((event) => {
       if (event instanceof NavigationStart) {

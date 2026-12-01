@@ -1,6 +1,6 @@
 /// <reference path="../worker-configuration.d.ts" />
 import { AngularAppEngine, createRequestHandler } from '@angular/ssr';
-import { avecProtections, createSiteHandler, estAutreApplication, loadPublicSite, requestForPreview, versHttps } from './worker/public-site';
+import { avecProtections, createSiteHandler, estAutreApplication, loadPublicSite, requestForPreview, versBureau, versHttps } from './worker/public-site';
 import type { TenantBundle } from './app/core/data/tenant-bundle';
 import { buildIcs } from '../scripts/agenda-ics.mjs';
 
@@ -11,6 +11,11 @@ export default {
     if (estAutreApplication(request.url, env.SITES_SUR_PAGES)) return fetch(request);
     const securise = versHttps(request.url);
     if (securise) return Response.redirect(securise, 308);
+    const bureau = versBureau(request.url);
+    if (bureau)
+      return avecProtections(
+        new Response(null, { status: 302, headers: { Location: bureau, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }),
+      );
     const originalRequest = request;
     request = requestForPreview(request, env.PREVIEW_HOST, env.PREVIEW_SITE);
     // Cache par défaut : un cache nommé est à part, la purge par URL peut ne pas l'atteindre.
@@ -51,7 +56,7 @@ export default {
       },
     });
     const chemin = new URL(request.url).pathname;
-    const response = avecProtections(await handler(request), chemin);
+    const response = avecProtections(await handler(request));
     // Âge de la copie en secondes (0 = lue à l'instant) : permet de vérifier la purge.
     if (chemin === '/api/site') response.headers.set('X-Copie-Age', String(age));
     if (request === originalRequest) return response;

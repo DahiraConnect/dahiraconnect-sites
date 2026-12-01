@@ -37,12 +37,9 @@ Plus tard, plusieurs dahiras par sous-domaine : repasser en rendu serveur
 (`outputMode: "server"` dans `angular.json`, `RenderMode.Server` dans `app.routes.server.ts`),
 sur Cloudflare Workers. `src/server.ts` est conservé pour cela.
 
-## Back-office (`/admin`)
+## Modifier le contenu
 
-Les responsables modifient l'agenda, la galerie, le bureau et les infos pratiques depuis leur téléphone
-(connexion par code reçu par e-mail). Le contenu est stocké dans **Supabase** ; chaque enregistrement
-relance le build Cloudflare, qui lit Supabase avant de générer les pages (`scripts/pull-content.mjs`).
-Mise en place pas à pas : [supabase/LISEZMOI.md](supabase/LISEZMOI.md).
+Le contenu se modifie dans le **bureau** (dépôt `dahiraconnect-bureau`, module Site web). L'ancien `/admin` y redirige.
 
 ## Repères
 

@@ -10,7 +10,6 @@ import { quizExistsGuard, quizSeoResolver, quizTitleResolver } from './features/
 import { lessonExistsGuard, lessonSeoResolver, lessonTitleResolver } from './features/learn/lesson.resolvers';
 
 export const routes: Routes = [
-  { path: 'admin', loadChildren: () => import('./features/admin/admin.routes') },
   {
     path: '',
     loadComponent: () => import('./layout/public-shell/public-shell'),

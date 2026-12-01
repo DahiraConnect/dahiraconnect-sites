@@ -151,7 +151,7 @@ export function createSiteHandler(deps: SiteHandlerDependencies) {
           break;
         case '/robots.txt':
           response = text(
-            `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${bundle.dahira.siteUrl}/sitemap.xml\n`,
+            `User-agent: *\nAllow: /\n\nSitemap: ${bundle.dahira.siteUrl}/sitemap.xml\n`,
             'text/plain',
           );
           break;
@@ -244,7 +244,7 @@ export function versHttps(adresse: string): string | null {
 }
 
 /** Les mêmes protections que sur Pages (public/_headers), sur toutes les réponses d'un site. */
-export function avecProtections(response: Response, chemin: string): Response {
+export function avecProtections(response: Response): Response {
   const headers = new Headers(response.headers);
   headers.set('Strict-Transport-Security', 'max-age=31536000');
   headers.set('X-Content-Type-Options', 'nosniff');
@@ -254,10 +254,22 @@ export function avecProtections(response: Response, chemin: string): Response {
     'Permissions-Policy',
     'camera=(), geolocation=(), payment=(), usb=(), microphone=(self)',
   );
-  if (/^\/admin(?:\/|$)/.test(chemin)) headers.set('X-Robots-Tag', 'noindex, nofollow');
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,
   });
+}
+
+const BUREAU = 'https://bureau-dahiraconnect.akkili.sn';
+
+/** L'ancien espace `/admin` : les liens gardés par les équipes mènent au bureau (chantier 4.7). */
+export function versBureau(adresse: string): string | null {
+  const { pathname } = new URL(adresse);
+  if (!/^\/admin(?:\/|$)/.test(pathname)) return null;
+  const rubrique = pathname.split('/')[2] ?? '';
+  const connues = ['agenda', 'galerie', 'bureau', 'textes', 'annonce', 'parametres'];
+  if (connues.includes(rubrique)) return `${BUREAU}/site/${rubrique}`;
+  if (rubrique === 'activite') return `${BUREAU}/site/historique`;
+  return `${BUREAU}/site`;
 }
