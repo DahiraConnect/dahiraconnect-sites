@@ -211,3 +211,10 @@ test('les autres applications du domaine ne sont jamais servies par le Worker', 
   for (const hote of ['moutahabina', 'nouveau-dahira'])
     assert.equal(estAutreApplication(`https://${hote}.akkili.sn/`), false, hote);
 });
+
+test('pendant la bascule, un site resté sur Pages n’est pas servi par le Worker', () => {
+  assert.equal(estAutreApplication('https://moutahabina.akkili.sn/', 'moutahabina'), true);
+  assert.equal(estAutreApplication('https://moutahabina.akkili.sn/', ' autre , moutahabina '), true);
+  assert.equal(estAutreApplication('https://moutahabina.akkili.sn/', ''), false);
+  assert.equal(estAutreApplication('https://moutahabina2.akkili.sn/', 'moutahabina'), false);
+});

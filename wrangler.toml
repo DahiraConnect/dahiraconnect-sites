@@ -11,6 +11,8 @@ binding = "ASSETS"
 run_worker_first = true
 
 [vars]
+# Sites encore servis par Pages (étape 1 de la bascule). Vider pour l’étape 2.
+SITES_SUR_PAGES = "moutahabina"
 PREVIEW_HOST = ""
 PREVIEW_SITE = ""
 SUPABASE_URL = "https://smphfvfxwiiddhpwvcqk.supabase.co"
@@ -39,6 +41,7 @@ binding = "ASSETS"
 run_worker_first = true
 
 [env.preview.vars]
+SITES_SUR_PAGES = ""
 SUPABASE_URL = "https://smphfvfxwiiddhpwvcqk.supabase.co"
 SUPABASE_ANON_KEY = "sb_publishable_HRTjrVPSRry6xWAP7WJ_kA_bYxA0H5j"
 PREVIEW_HOST = "dahiraconnect-preview.diemelamine398.workers.dev"

@@ -8,7 +8,7 @@ const angular = new AngularAppEngine();
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    if (estAutreApplication(request.url)) return fetch(request);
+    if (estAutreApplication(request.url, env.SITES_SUR_PAGES)) return fetch(request);
     const originalRequest = request;
     request = requestForPreview(request, env.PREVIEW_HOST, env.PREVIEW_SITE);
     const cache = await caches.open('site-public-v1');

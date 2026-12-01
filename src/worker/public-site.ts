@@ -216,6 +216,11 @@ const AUTRES_APPLICATIONS = new Set([
   'r.send.akkili.sn',
 ]);
 
-export function estAutreApplication(url: string): boolean {
-  return AUTRES_APPLICATIONS.has(new URL(url).hostname.toLowerCase().replace(/\.$/, ''));
+/** `surPages` : sites encore servis par Pages pendant la bascule (« moutahabina,autre »). */
+export function estAutreApplication(url: string, surPages = ''): boolean {
+  const hote = new URL(url).hostname.toLowerCase().replace(/\.$/, '');
+  return (
+    AUTRES_APPLICATIONS.has(hote) ||
+    surPages.split(',').some((s) => s.trim() !== '' && hote === `${s.trim()}.akkili.sn`)
+  );
 }
