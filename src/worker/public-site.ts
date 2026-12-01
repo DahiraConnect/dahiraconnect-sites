@@ -242,3 +242,22 @@ export function versHttps(adresse: string): string | null {
   url.protocol = 'https:';
   return url.href;
 }
+
+/** Les mêmes protections que sur Pages (public/_headers), sur toutes les réponses d'un site. */
+export function avecProtections(response: Response, chemin: string): Response {
+  const headers = new Headers(response.headers);
+  headers.set('Strict-Transport-Security', 'max-age=31536000');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'SAMEORIGIN');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set(
+    'Permissions-Policy',
+    'camera=(), geolocation=(), payment=(), usb=(), microphone=(self)',
+  );
+  if (/^\/admin(?:\/|$)/.test(chemin)) headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}

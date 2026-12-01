@@ -58,7 +58,7 @@ Bascule conseillée en deux temps : d’abord l’enregistrement et la route gé
 
 Étape 1 du 01/12/2026 : la route `*.akkili.sn/*` est active, avec quatre exclusions. Vérifié avec une route témoin et `wrangler tail` : le Worker ne reçoit aucun appel du bureau, de la console, de la vitrine ni de Moutahabina. Pour l’arrêter : supprimer la route `*.akkili.sn/*` dans Cloudflare.
 
-Étape 2 du 01/12/2026 : `SITES_SUR_PAGES` est vide. Moutahabina passe sur le Worker quand la route d’exclusion `moutahabina.akkili.sn/*` est supprimée dans Cloudflare ; la remettre suffit à revenir sur Pages. Ne pas supprimer le projet Pages.
+Étape 2 du 01/12/2026 : `SITES_SUR_PAGES` est vide. Moutahabina est servi par le Worker : route d’exclusion supprimée, et ligne DNS `moutahabina` passée en « Proxied » (sans proxy, la route ne s’applique pas). Pour revenir sur Pages : remettre cette ligne en « DNS only ». Ne pas supprimer le projet Pages.
 
 En cas de retour à Pages, retirer `SITE_WORKER_CACHE_ZONE_ID`, remettre le routage et le déploiement Pages relevés avant la bascule, et vérifier Moutahabina. Ne pas retirer `/admin` (4.7) avant la validation en ligne de 4.6 et des aperçus/imports reportés.
 

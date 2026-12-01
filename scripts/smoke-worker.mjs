@@ -111,6 +111,7 @@ try {
     assert.equal(home.status, 200, html.slice(0, 1000) + logs.slice(-4000));
     const name = slug === 'moutahabina' ? profil.name : 'Dahira de vérification';
     assert.ok(html.includes(name), 'Nom dans le HTML serveur');
+    assert.equal(home.headers.get('X-Frame-Options'), 'SAMEORIGIN', 'Protections du site');
     assert.match(html, /property="og:title"/);
     assert.ok(html.includes(`${slug}.akkili.sn/`), 'Canonical et Open Graph propres au site');
     assert.match(html, /public-tenant/, 'Données transférées pour l’hydratation');

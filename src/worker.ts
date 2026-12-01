@@ -1,6 +1,6 @@
 /// <reference path="../worker-configuration.d.ts" />
 import { AngularAppEngine, createRequestHandler } from '@angular/ssr';
-import { createSiteHandler, estAutreApplication, loadPublicSite, requestForPreview, versHttps } from './worker/public-site';
+import { avecProtections, createSiteHandler, estAutreApplication, loadPublicSite, requestForPreview, versHttps } from './worker/public-site';
 import type { TenantBundle } from './app/core/data/tenant-bundle';
 import { buildIcs } from '../scripts/agenda-ics.mjs';
 
@@ -43,7 +43,7 @@ export default {
         return bundle;
       },
     });
-    const response = await handler(request);
+    const response = avecProtections(await handler(request), new URL(request.url).pathname);
     if (request === originalRequest) return response;
     const headers = new Headers(response.headers);
     headers.set('X-Robots-Tag', 'noindex, nofollow');

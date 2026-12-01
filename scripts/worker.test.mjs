@@ -10,7 +10,7 @@ const compiled = await build({
   platform: 'neutral',
   format: 'esm',
 });
-const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication, versHttps } = await import(
+const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication, versHttps, avecProtections } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString('base64')}`
 );
 const fixture = async (name) => JSON.parse(await readFile(`src/assets/mock/${name}.json`, 'utf8'));
@@ -240,4 +240,17 @@ test('le favicon est celui du dahira, jamais celui d’un autre', async () => {
   assert.equal(autre.headers.get('Location'), 'https://exemple.sn/logo.webp');
   const vide = await faire('nouveau-dahira', '');
   assert.equal(vide.headers.get('Location'), 'https://nouveau-dahira.akkili.sn/assets/logo-attente.svg');
+});
+
+test('chaque réponse garde les protections du site, et /admin reste hors des moteurs', async () => {
+  const page = avecProtections(new Response('x', { status: 200, headers: { 'Content-Type': 'text/html' } }), '/');
+  assert.equal(page.headers.get('X-Frame-Options'), 'SAMEORIGIN');
+  assert.equal(page.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(page.headers.get('Strict-Transport-Security'), 'max-age=31536000');
+  assert.equal(page.headers.get('Content-Type'), 'text/html');
+  assert.equal(page.headers.get('X-Robots-Tag'), null);
+  assert.equal(await page.text(), 'x');
+  assert.equal(avecProtections(new Response('x'), '/admin/agenda').headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.equal(avecProtections(new Response('x'), '/administration').headers.get('X-Robots-Tag'), null);
+  assert.equal(avecProtections(new Response(null, { status: 304 }), '/').status, 304);
 });
