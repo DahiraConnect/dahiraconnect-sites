@@ -13,7 +13,9 @@ export default {
     if (securise) return Response.redirect(securise, 308);
     const originalRequest = request;
     request = requestForPreview(request, env.PREVIEW_HOST, env.PREVIEW_SITE);
-    const cache = await caches.open('site-public-v1');
+    // Cache par défaut : un cache nommé est à part, la purge par URL peut ne pas l'atteindre.
+    const cache = (caches as unknown as { default: Cache }).default;
+    let age = 0;
     const handler = createSiteHandler({
       assets: (request) => env.ASSETS.fetch(request),
       render: (request, tenantBundle) => angular.handle(request, { tenantBundle }),
@@ -25,7 +27,11 @@ export default {
           cacheUrl.searchParams.set('tenant', slug);
         const key = new Request(cacheUrl, { method: 'GET' });
         const cached = await cache.match(key);
-        if (cached) return cached.json() as Promise<TenantBundle>;
+        if (cached) {
+          const cree = Number(cached.headers.get('X-Copie-Creee'));
+          age = cree ? Math.max(0, Math.round((Date.now() - cree) / 1000)) : 0;
+          return cached.json() as Promise<TenantBundle>;
+        }
         const bundle = await loadPublicSite(slug, env.SUPABASE_URL, env.SUPABASE_ANON_KEY);
         ctx.waitUntil(
           cache
@@ -35,6 +41,7 @@ export default {
                 headers: {
                   'Content-Type': 'application/json',
                   'Cache-Control': 'public, max-age=120',
+                  'X-Copie-Creee': String(Date.now()),
                 },
               }),
             )
@@ -43,7 +50,10 @@ export default {
         return bundle;
       },
     });
-    const response = avecProtections(await handler(request), new URL(request.url).pathname);
+    const chemin = new URL(request.url).pathname;
+    const response = avecProtections(await handler(request), chemin);
+    // Âge de la copie en secondes (0 = lue à l'instant) : permet de vérifier la purge.
+    if (chemin === '/api/site') response.headers.set('X-Copie-Age', String(age));
     if (request === originalRequest) return response;
     const headers = new Headers(response.headers);
     headers.set('X-Robots-Tag', 'noindex, nofollow');

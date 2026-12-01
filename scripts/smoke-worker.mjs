@@ -155,6 +155,9 @@ try {
   }
   assert.equal((await get('site-vide', '/manifest.webmanifest')).status, 200);
   console.log('✓ site-vide : un site tout neuf s’affiche sur toutes ses pages');
+  const age = (await get('nouveau-dahira', '/api/site')).headers.get('x-copie-age');
+  assert.match(age ?? '', /^\d+$/, 'âge de la copie');
+  assert.equal((await get('nouveau-dahira', '/')).headers.get('x-copie-age'), null);
   const query = await (await get('nouveau-dahira', '/api/site?tenant=moutahabina')).json();
   assert.equal(query.dahira.slug, 'nouveau-dahira');
   assert.equal((await get('hors-ligne')).status, 404);
