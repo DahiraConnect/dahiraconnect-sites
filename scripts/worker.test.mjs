@@ -10,7 +10,7 @@ const compiled = await build({
   platform: 'neutral',
   format: 'esm',
 });
-const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication } = await import(
+const { loadPublicSite, createSiteHandler, SiteUnavailable, requestForPreview, estAutreApplication, versHttps } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString('base64')}`
 );
 const fixture = async (name) => JSON.parse(await readFile(`src/assets/mock/${name}.json`, 'utf8'));
@@ -217,4 +217,11 @@ test('pendant la bascule, un site resté sur Pages n’est pas servi par le Work
   assert.equal(estAutreApplication('https://moutahabina.akkili.sn/', ' autre , moutahabina '), true);
   assert.equal(estAutreApplication('https://moutahabina.akkili.sn/', ''), false);
   assert.equal(estAutreApplication('https://moutahabina2.akkili.sn/', 'moutahabina'), false);
+});
+
+test('un site public passe toujours en https, sans toucher au local', () => {
+  assert.equal(versHttps('http://moutahabina.akkili.sn/agenda?x=1'), 'https://moutahabina.akkili.sn/agenda?x=1');
+  assert.equal(versHttps('https://moutahabina.akkili.sn/'), null);
+  assert.equal(versHttps('http://localhost:8787/'), null);
+  assert.equal(versHttps('http://akkili.sn.exemple.com/'), null);
 });

@@ -224,3 +224,11 @@ export function estAutreApplication(url: string, surPages = ''): boolean {
     surPages.split(',').some((s) => s.trim() !== '' && hote === `${s.trim()}.akkili.sn`)
   );
 }
+
+/** L'adresse en https d'un site public, ou null si elle l'est déjà (ou en local). */
+export function versHttps(adresse: string): string | null {
+  const url = new URL(adresse);
+  if (url.protocol !== 'http:' || !url.hostname.endsWith('.akkili.sn')) return null;
+  url.protocol = 'https:';
+  return url.href;
+}
