@@ -5,6 +5,11 @@ main = "dist/dahiraconnect/server/server.mjs"
 compatibility_date = "2026-11-23"
 compatibility_flags = ["nodejs_compat"]
 
+# Sites des dahiras. Quatre routes d'exclusion (« None ») sont réglées à la main dans Cloudflare,
+# et doivent y rester : bureau-dahiraconnect, pcym2nag2r, dahiraconnect et moutahabina (étape 1).
+workers_dev = true
+routes = [{ pattern = "*.akkili.sn/*", zone_name = "akkili.sn" }]
+
 [assets]
 directory = "./dist/dahiraconnect/browser"
 binding = "ASSETS"
@@ -31,6 +36,7 @@ region = "aws:eu-west-1"
 
 # Prévisualisation publique en lecture anonyme, indépendante du DNS akkili.sn.
 [env.preview]
+routes = []
 name = "dahiraconnect-preview"
 workers_dev = true
 preview_urls = false

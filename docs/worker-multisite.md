@@ -56,6 +56,8 @@ Contrôle du 01/12/2026, Worker lancé en local avec la lecture publique : les 3
 
 Bascule conseillée en deux temps : d’abord l’enregistrement et la route génériques avec une exclusion pour `moutahabina.akkili.sn/*` (aucun site existant ne change), puis le retrait de cette exclusion. Remettre l’exclusion suffit à revenir en arrière.
 
+Étape 1 du 01/12/2026 : la route `*.akkili.sn/*` est active, avec quatre exclusions. Vérifié avec une route témoin et `wrangler tail` : le Worker ne reçoit aucun appel du bureau, de la console, de la vitrine ni de Moutahabina. Pour l’arrêter : supprimer la route `*.akkili.sn/*` dans Cloudflare.
+
 En cas de retour à Pages, retirer `SITE_WORKER_CACHE_ZONE_ID`, remettre le routage et le déploiement Pages relevés avant la bascule, et vérifier Moutahabina. Ne pas retirer `/admin` (4.7) avant la validation en ligne de 4.6 et des aperçus/imports reportés.
 
 Documentation : [routage des assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/), [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/), [placement](https://developers.cloudflare.com/workers/configuration/placement/), [AngularAppEngine](https://angular.dev/api/ssr/AngularAppEngine).
