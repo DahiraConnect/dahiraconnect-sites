@@ -71,6 +71,42 @@
   }
 }
 
+// Thème « Événementiel » : le prochain rendez-vous dans le hero
+.hero__event {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+
+  @include m.desktop {
+    order: 2;
+    margin-top: 0;
+  }
+}
+
+.hero__event-title {
+  @include m.overline(var(--color-gold-line));
+}
+
+.hero__event-more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--color-text-on-dark);
+  font-weight: 700;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--color-gold-line);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
 // ——— Contenu ———
 .sheet {
   @include m.overlap-sheet;
@@ -112,10 +148,13 @@
   }
 }
 
+// Le premier bloc (dans l'ordre choisi par le dahira) colle au raccord du hero
+.block:first-child {
+  margin-top: 0;
+}
+
 // Prochain rendez-vous : titre à gauche, billet à droite sur ordinateur
 .next {
-  margin-top: 0;
-
   @include m.desktop {
     display: grid;
     grid-template-columns: 1fr 1.4fr;

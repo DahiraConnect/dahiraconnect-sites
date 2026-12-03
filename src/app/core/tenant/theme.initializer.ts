@@ -1,6 +1,7 @@
 import { DOCUMENT, inject } from '@angular/core';
 import { ThemeToken } from '../models';
 import { tenantIconBase } from './manifest';
+import { siteStyle } from './site-style';
 import { readableTheme } from './readable-theme';
 import { TenantService } from './tenant.service';
 
@@ -27,6 +28,7 @@ export function applyTenantTheme(): () => void {
   return () => {
     const dahira = tenant.dahira();
     writeTheme(document, readableTheme(dahira.theme));
+    writeStyle(document, siteStyle(dahira));
     writeIcons(document, dahira.slug, dahira.theme['color-primary'], dahira.logoUrl);
   };
 }
@@ -62,4 +64,10 @@ function writeTheme(document: Document, theme: Partial<Record<ThemeToken, string
     document.head.appendChild(style);
   }
   style.textContent = themeCss(theme);
+}
+
+/** Thème du site sur <html> : styles/_themes.scss s'appuie sur cet attribut. */
+function writeStyle(document: Document, style: string): void {
+  if (style === 'traditionnel') document.documentElement.removeAttribute('data-style');
+  else document.documentElement.setAttribute('data-style', style);
 }

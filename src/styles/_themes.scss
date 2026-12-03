@@ -1,0 +1,46 @@
+// Thèmes du site (chantier 7). « Traditionnel » est l'apparence par défaut : aucune surcharge.
+// Un thème ne règle que les polices, les formes et les ombres. Les couleurs viennent du dahira
+// (theme.initializer.ts), par-dessus.
+
+// Sobre : titres sans empattements, angles nets, cartes à plat
+html[data-style='sobre'] {
+  --font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --fw-display: 700;
+  --ls-display: -0.02em;
+  --lh-tight: 1.02;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-card: 14px;
+  --radius-xl: 20px;
+  --radius-arch: 16px 16px 8px 8px;
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+// Chaleureux : titres arrondis, formes douces, ombres larges
+html[data-style='chaleureux'] {
+  --font-display: 'Poppins', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --fw-display: 600;
+  --ls-display: -0.015em;
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-card: 34px;
+  --radius-xl: 44px;
+  --shadow-float: 0 24px 48px rgb(0 0 0 / 0.1);
+}
+
+// Événementiel : le prochain rendez-vous en tête de l'accueil, mise en page plus serrée
+html[data-style='evenementiel'] {
+  --font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --fw-display: 700;
+  --ls-display: -0.025em;
+  --lh-tight: 1;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-card: 20px;
+  --radius-xl: 28px;
+}

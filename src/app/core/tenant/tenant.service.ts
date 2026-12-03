@@ -14,6 +14,8 @@ import {
 import { MOCK_SOURCES, TenantBundle } from '../data/tenant-bundle';
 import { LIVE_SITE_RUNTIME } from './tenant-runtime';
 import { completeBundle } from './complete-bundle';
+import { SITE_STYLES } from './site-style';
+import type { SiteStyle } from '../models';
 import { DEFAULT_TENANT, isLocalHost, resolveTenantSlug } from './tenant.config';
 
 /**
@@ -72,7 +74,7 @@ export class TenantService {
       if (!response.ok) throw new Error('Site indisponible');
       bundle = (await response.json()) as TenantBundle;
     }
-    this._bundle.set(completeBundle(bundle));
+    this._bundle.set(completeBundle(withLocalStyle(bundle, this.currentUrl())));
     if (this.isServer) this.transfer.set(key, bundle);
     else this.transfer.remove(key);
   }
@@ -80,4 +82,11 @@ export class TenantService {
   private currentUrl(): URL {
     return new URL(this.request?.url ?? this.document.location.href);
   }
+}
+
+/** En local seulement : `?style=sobre` pour essayer un thème sans toucher aux données. */
+function withLocalStyle(bundle: TenantBundle, url: URL): TenantBundle {
+  const style = url.searchParams.get('style') as SiteStyle | null;
+  if (!isLocalHost(url.hostname) || !style || !SITE_STYLES.includes(style)) return bundle;
+  return { ...bundle, dahira: { ...bundle.dahira, apparence: { ...bundle.dahira.apparence, style } } };
 }

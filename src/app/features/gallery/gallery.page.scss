@@ -177,6 +177,7 @@
 
 .video__title {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 21px;
 
   @include m.desktop {

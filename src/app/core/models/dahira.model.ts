@@ -13,6 +13,18 @@ export type ThemeToken =
   | 'color-text-secondary'
   | 'focus-ring-color';
 
+/** Thème du site : polices, formes, accueil. Les couleurs du dahira passent par-dessus. */
+export type SiteStyle = 'traditionnel' | 'sobre' | 'chaleureux' | 'evenementiel';
+
+/** Blocs de l'accueil, sous le hero. */
+export type HomeBlock = 'agenda' | 'presentation' | 'galerie' | 'apprendre' | 'soutien';
+
+export interface Appearance {
+  style?: SiteStyle;
+  /** Ordre des blocs de l'accueil ; `visible: false` les masque. Un bloc absent est montré à la fin. */
+  accueil?: { bloc: HomeBlock; visible: boolean }[];
+}
+
 export interface JoinSettings {
   /** Discussion avec un responsable ou lien de groupe/chaîne */
   mode: 'chat' | 'group';
@@ -82,6 +94,8 @@ export interface Dahira {
   /** Description courte du logo (texte alternatif) */
   logoAlt: string;
   theme: Partial<Record<ThemeToken, string>>;
+  /** Thème choisi dans le bureau (Paramètres › Apparence). Absent : « traditionnel ». */
+  apparence?: Appearance;
   contact: {
     address: string;
     phone: string;

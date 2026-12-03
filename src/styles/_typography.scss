@@ -30,6 +30,10 @@ $latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0
   );
 }
 
+// Thème « Chaleureux » : titres en Poppins, chargée seulement quand ce thème l'utilise
+@include face('Poppins', 'poppins-latin-600-normal', 600, $latin);
+@include face('Poppins', 'poppins-latin-ext-600-normal', 600, $latin-ext);
+
 // Arabe : Amiri (naskh classique, pensé pour les textes religieux), licence OFL.
 $arabic: (U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC);
 // Titres : seulement les lettres des noms arabes (scripts/arabic-title-font.py), quelques Ko
@@ -52,7 +56,7 @@ h2,
 h3 {
   font-synthesis: none; // Young Serif n'a qu'une graisse : jamais de 700
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   letter-spacing: var(--ls-display);
   margin: 0;
 }

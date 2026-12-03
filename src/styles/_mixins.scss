@@ -69,7 +69,7 @@ $bp-desktop: 1024px;
 @mixin display($size: var(--fs-h2), $line-height: 1.05) {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: $size;
   line-height: $line-height;
   letter-spacing: var(--ls-display);
