@@ -14,7 +14,7 @@ export type ThemeToken =
   | 'focus-ring-color';
 
 /** Thème du site : polices, formes, accueil. Les couleurs du dahira passent par-dessus. */
-export type SiteStyle = 'traditionnel' | 'sobre' | 'chaleureux' | 'evenementiel';
+export type SiteStyle = 'traditionnel' | 'solennel' | 'sobre' | 'chaleureux' | 'evenementiel';
 
 /** Blocs de l'accueil, sous le hero. */
 export type HomeBlock = 'agenda' | 'presentation' | 'galerie' | 'apprendre' | 'soutien';

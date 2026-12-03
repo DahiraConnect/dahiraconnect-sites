@@ -1,6 +1,12 @@
 import type { Dahira, HomeBlock, SiteStyle } from '../models';
 
-export const SITE_STYLES: readonly SiteStyle[] = ['traditionnel', 'sobre', 'chaleureux', 'evenementiel'];
+export const SITE_STYLES: readonly SiteStyle[] = [
+  'traditionnel',
+  'solennel',
+  'sobre',
+  'chaleureux',
+  'evenementiel',
+];
 
 /** Thème du dahira ; une valeur inconnue ou absente donne l'apparence par défaut. */
 export function siteStyle(dahira: Pick<Dahira, 'apparence'>): SiteStyle {
