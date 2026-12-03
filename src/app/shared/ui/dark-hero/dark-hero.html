@@ -1,3 +1,8 @@
+@if (photo(); as src) {
+  <!-- Photo de fond (accueil « Photo plein écran ») : décorative, un voile garde le texte lisible -->
+  <img class="dark-hero__photo" [ngSrc]="src" alt="" fill priority sizes="100vw" />
+  <span class="dark-hero__veil" aria-hidden="true"></span>
+}
 <div class="dark-hero__inner container">
   <header class="dark-hero__bar">
     <a class="dark-hero__brand" routerLink="/" [attr.aria-label]="'Accueil — ' + dahira().name">

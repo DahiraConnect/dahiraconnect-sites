@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TenantService } from '../../../core/tenant/tenant.service';
 
@@ -13,7 +13,10 @@ import { TenantService } from '../../../core/tenant/tenant.service';
   templateUrl: './dark-hero.html',
   styleUrl: './dark-hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.dark-hero--photo]': '!!photo()' },
 })
 export class DarkHero {
   protected readonly dahira = inject(TenantService).dahira;
+  /** Photo de fond facultative, sous un voile sombre. */
+  readonly photo = input<string | undefined>(undefined);
 }

@@ -1,4 +1,4 @@
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AlbumService } from '../../core/data/album.service';
@@ -6,6 +6,8 @@ import { ContentService } from '../../core/data/content.service';
 import { EventService } from '../../core/data/event.service';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { homeBlocks, siteStyle } from '../../core/tenant/site-style';
+import { homeHero } from '../../core/tenant/home-hero';
+import { DEFAULT_LOGO } from '../../core/tenant/complete-bundle';
 import { AlbumCard } from '../../shared/ui/album-card/album-card';
 import { AnnouncementBanner } from '../../shared/ui/announcement/announcement';
 import { CopyNumber } from '../../shared/ui/copy-number/copy-number';
@@ -24,6 +26,7 @@ import { Reveal } from '../../shared/motion/reveal.directive';
   imports: [
     RouterLink,
     NgOptimizedImage,
+    NgTemplateOutlet,
     DarkHero,
     Medallion,
     WaButton,
@@ -44,10 +47,6 @@ export default class HomePage {
   protected readonly nextEvent = inject(EventService).next;
   protected readonly style = computed(() => siteStyle(this.dahira()));
   protected readonly blocks = computed(() => homeBlocks(this.dahira()));
-  /** Thème « Événementiel » : le prochain rendez-vous prend la place du médaillon. */
-  protected readonly heroEvent = computed(() =>
-    this.style() === 'evenementiel' ? this.nextEvent() : undefined,
-  );
   private readonly albums = inject(AlbumService);
   protected readonly moments = computed(() => this.albums.all().slice(0, 3));
   /** Un seul numéro à copier quand Wave et Orange Money partagent le même */
@@ -56,5 +55,24 @@ export default class HomePage {
     () => !!this.dahira().support?.text?.trim() || this.payments().length > 0,
   );
   protected readonly quizThemes = inject(QuizService).themes;
+  protected readonly hasLogo = computed(
+    () => !!this.dahira().logoUrl && this.dahira().logoUrl !== DEFAULT_LOGO,
+  );
+  /** Haut de page choisi, avec ses replis (pas de photo, pas de rendez-vous…). */
+  protected readonly hero = computed(() =>
+    homeHero(this.dahira(), {
+      hasNextEvent: !!this.nextEvent(),
+      hasSupport: this.hasSupport(),
+      hasQuiz: this.quizThemes().length > 0,
+    }),
+  );
+  /** Modèle « Prochain rendez-vous » : l'événement prend la place du médaillon. */
+  protected readonly heroEvent = computed(() =>
+    this.hero().model === 'rdv' ? this.nextEvent() : undefined,
+  );
+  /** Le seul bouton « Nous rejoindre » : l'accueil d'origine, inchangé. */
+  protected readonly onlyJoin = computed(
+    () => this.hero().actions.length === 1 && this.hero().actions[0].id === 'rejoindre',
+  );
   protected readonly plural = plural;
 }

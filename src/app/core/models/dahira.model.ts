@@ -19,8 +19,24 @@ export type SiteStyle = 'traditionnel' | 'solennel' | 'sobre' | 'chaleureux' | '
 /** Blocs de l'accueil, sous le hero. */
 export type HomeBlock = 'agenda' | 'presentation' | 'galerie' | 'apprendre' | 'soutien';
 
+/** Haut de la page d'accueil (chantier 7) : six modèles au choix. */
+export type HeroModel = 'medaillon' | 'plein' | 'cote' | 'banniere' | 'rdv' | 'simple';
+/** Boutons proposables sous le titre de l'accueil ; leurs liens sont déduits du dahira. */
+export type HeroAction = 'rejoindre' | 'agenda' | 'soutenir' | 'appeler' | 'histoire' | 'apprendre';
+
+export interface HeroSettings {
+  modele?: HeroModel;
+  /** Photo de fond (Photo plein écran, Photo à côté, Bannière photo) */
+  photo?: { url: string; alt?: string };
+  /** Place du texte sur la photo plein écran */
+  position?: 'bas' | 'centre' | 'haut';
+  /** Deux au plus ; le premier est le plus visible */
+  boutons?: HeroAction[];
+}
+
 export interface Appearance {
   style?: SiteStyle;
+  haut?: HeroSettings;
   /** Ordre des blocs de l'accueil ; `visible: false` les masque. Un bloc absent est montré à la fin. */
   accueil?: { bloc: HomeBlock; visible: boolean }[];
 }

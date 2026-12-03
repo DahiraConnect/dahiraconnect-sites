@@ -15,7 +15,7 @@ import { MOCK_SOURCES, TenantBundle } from '../data/tenant-bundle';
 import { LIVE_SITE_RUNTIME } from './tenant-runtime';
 import { completeBundle } from './complete-bundle';
 import { SITE_STYLES } from './site-style';
-import type { SiteStyle } from '../models';
+import type { HeroAction, HeroModel, SiteStyle } from '../models';
 import { DEFAULT_TENANT, isLocalHost, resolveTenantSlug } from './tenant.config';
 
 /**
@@ -84,9 +84,25 @@ export class TenantService {
   }
 }
 
-/** En local seulement : `?style=sobre` pour essayer un thème sans toucher aux données. */
+/**
+ * En local seulement, pour essayer sans toucher aux données :
+ * `?style=sobre`, `?haut=plein&pos=centre&boutons=agenda,soutenir` (photo : celle du premier album).
+ */
 function withLocalStyle(bundle: TenantBundle, url: URL): TenantBundle {
-  const style = url.searchParams.get('style') as SiteStyle | null;
-  if (!isLocalHost(url.hostname) || !style || !SITE_STYLES.includes(style)) return bundle;
-  return { ...bundle, dahira: { ...bundle.dahira, apparence: { ...bundle.dahira.apparence, style } } };
+  if (!isLocalHost(url.hostname)) return bundle;
+  const q = url.searchParams;
+  const apparence = { ...bundle.dahira.apparence };
+  const style = q.get('style') as SiteStyle | null;
+  if (style && SITE_STYLES.includes(style)) apparence.style = style;
+  const modele = q.get('haut') as HeroModel | null;
+  if (modele) {
+    const album = bundle.albums?.find((a) => a.coverUrl);
+    apparence.haut = {
+      modele,
+      photo: album?.coverUrl ? { url: album.coverUrl, alt: album.title } : undefined,
+      position: (q.get('pos') as 'bas' | 'centre' | 'haut' | null) ?? undefined,
+      boutons: (q.get('boutons')?.split(',') ?? undefined) as HeroAction[] | undefined,
+    };
+  }
+  return { ...bundle, dahira: { ...bundle.dahira, apparence } };
 }

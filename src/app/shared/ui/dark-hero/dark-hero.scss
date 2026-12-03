@@ -15,6 +15,25 @@
   position: relative;
 }
 
+// Photo de fond : le motif s'efface, un voile sombre (plus dense en bas) garde le texte lisible
+:host(.dark-hero--photo)::before {
+  display: none;
+}
+
+.dark-hero__photo {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.dark-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.42) 45%, rgb(0 0 0 / 0.78) 100%),
+    color-mix(in srgb, var(--color-primary-deep) 30%, transparent);
+}
+
 // Sur ordinateur, la barre de navigation globale remplace celle du hero
 .dark-hero__bar {
   @include m.flex-row;

@@ -1,35 +1,105 @@
 <app-announcement [announcement]="dahira().announcement" />
-<app-dark-hero>
-  <div class="hero">
-    @if (!heroEvent()) {
-      <app-medallion
-        class="hero__medallion pop"
-        [logoUrl]="dahira().logoUrl"
-        [alt]="dahira().logoAlt"
-        [text]="style() === 'sobre' ? '' : dahira().ringText"
-        [size]="300"
-        [priority]="true"
-      />
-    }
-    <div class="hero__text">
-      @if (dahira().nameArabic) {
-        <p class="hero__arabic rise" style="--i: 0" lang="ar" dir="rtl">{{ dahira().nameArabic }}</p>
+<!-- Haut de page : le modèle choisi dans le bureau (Paramètres › Apparence) -->
+<ng-template #heroText>
+  @if (dahira().nameArabic) {
+    <p class="hero__arabic rise" style="--i: 0" lang="ar" dir="rtl">{{ dahira().nameArabic }}</p>
+  }
+  <h1 class="hero__title rise" style="--i: 1">{{ dahira().motto }}</h1>
+  <p class="hero__lead rise" style="--i: 2">
+    Le {{ dahira().name }}{{ dahira().guideName ? ', sous la guidance de ' + dahira().guideName : '' }}.
+  </p>
+  @if (onlyJoin()) {
+    <app-wa-button class="hero__join rise" style="--i: 3" label="Nous rejoindre" />
+  } @else {
+    <div class="hero__actions rise" style="--i: 3">
+      @for (a of hero().actions; track a.id; let first = $first) {
+        @if (a.id === 'rejoindre') {
+          <app-wa-button [variant]="first ? 'brand' : 'light'" label="Nous rejoindre" />
+        } @else if (a.href) {
+          <a class="btn" [class.btn--gold]="first" [class.btn--on-dark]="!first" [href]="a.href">
+            <i class="ph {{ a.icon }}" aria-hidden="true"></i>{{ a.label }}
+          </a>
+        } @else {
+          <a
+            class="btn"
+            [class.btn--gold]="first"
+            [class.btn--on-dark]="!first"
+            [routerLink]="a.link"
+            [fragment]="a.fragment"
+          >
+            <i class="ph {{ a.icon }}" aria-hidden="true"></i>{{ a.label }}
+          </a>
+        }
       }
-      <h1 class="hero__title rise" style="--i: 1">{{ dahira().motto }}</h1>
-      <p class="hero__lead rise" style="--i: 2">
-        Le {{ dahira().name }}{{ dahira().guideName ? ', sous la guidance de ' + dahira().guideName : '' }}.
-      </p>
-      <app-wa-button class="hero__join rise" style="--i: 3" label="Nous rejoindre" />
     </div>
-    @if (heroEvent(); as event) {
-      <section class="hero__event rise" style="--i: 4" aria-labelledby="next-title">
-        <h2 id="next-title" class="hero__event-title">Prochain rendez-vous</h2>
-        <app-event-ticket [event]="event" />
-        <a class="hero__event-more" routerLink="/agenda">Tout l'agenda&nbsp;<span aria-hidden="true">→</span></a>
-      </section>
-    }
-  </div>
-</app-dark-hero>
+  }
+</ng-template>
+
+@switch (hero().model) {
+  @case ('plein') {
+    <app-dark-hero [photo]="hero().photo?.url">
+      <div class="hero hero--plein hero--{{ hero().position }}">
+        <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
+      </div>
+    </app-dark-hero>
+  }
+  @case ('cote') {
+    <app-dark-hero>
+      <div class="hero hero--cote">
+        <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
+        <figure class="hero__photo pop">
+          <img [ngSrc]="hero().photo!.url" [alt]="hero().photo!.alt" fill priority sizes="(min-width: 1024px) 45vw, 90vw" />
+        </figure>
+      </div>
+    </app-dark-hero>
+  }
+  @case ('banniere') {
+    <app-dark-hero>
+      <div class="hero hero--banniere">
+        <figure class="hero__banner">
+          <img [ngSrc]="hero().photo!.url" [alt]="hero().photo!.alt" fill priority sizes="100vw" />
+        </figure>
+        <img class="hero__logo pop" [ngSrc]="dahira().logoUrl" [alt]="dahira().logoAlt" width="104" height="104" />
+        <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
+      </div>
+    </app-dark-hero>
+  }
+  @case ('simple') {
+    <app-dark-hero>
+      <div class="hero hero--simple">
+        @if (hasLogo()) {
+          <img class="hero__logo pop" [ngSrc]="dahira().logoUrl" [alt]="dahira().logoAlt" width="104" height="104" priority />
+        }
+        <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
+      </div>
+    </app-dark-hero>
+  }
+  @default {
+    <!-- Médaillon (l'accueil d'origine) et Prochain rendez-vous -->
+    <app-dark-hero>
+      <div class="hero">
+        @if (!heroEvent()) {
+          <app-medallion
+            class="hero__medallion pop"
+            [logoUrl]="dahira().logoUrl"
+            [alt]="dahira().logoAlt"
+            [text]="style() === 'sobre' ? '' : dahira().ringText"
+            [size]="300"
+            [priority]="true"
+          />
+        }
+        <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
+        @if (heroEvent(); as event) {
+          <section class="hero__event rise" style="--i: 4" aria-labelledby="next-title">
+            <h2 id="next-title" class="hero__event-title">Prochain rendez-vous</h2>
+            <app-event-ticket [event]="event" />
+            <a class="hero__event-more" routerLink="/agenda">Tout l'agenda&nbsp;<span aria-hidden="true">→</span></a>
+          </section>
+        }
+      </div>
+    </app-dark-hero>
+  }
+}
 
 <div class="sheet container">
   <!-- Blocs dans l'ordre choisi par le dahira (bureau › Paramètres › Apparence) -->
@@ -125,7 +195,7 @@
       }
       @case ('soutien') {
         @if (hasSupport() && dahira().support; as support) {
-          <section class="block support" aria-labelledby="support-title" appReveal>
+          <section id="soutenir" class="block support" aria-labelledby="support-title" appReveal>
             <div class="support__intro">
               <h2 id="support-title" class="support__title">Soutenir le dahira</h2>
               <p class="support__text">{{ support.text }}</p>
