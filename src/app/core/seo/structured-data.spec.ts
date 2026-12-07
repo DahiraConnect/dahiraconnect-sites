@@ -27,5 +27,7 @@ describe('données structurées', () => {
     expect(ld['@type']).toBe('Event');
     expect(ld.startDate).toBe('2026-12-20');
     expect(ld.url).toBe('https://moutahabina.akkili.sn/agenda/ziar/');
+    expect(ld.endDate).toBe('2026-12-20');
+    expect(ld.performer.name).toBe('Dahira Moutahabina Fillahi');
   });
 });

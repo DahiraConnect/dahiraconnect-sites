@@ -23,12 +23,15 @@ export function organizationLd(dahira: Dahira, siteUrl: string) {
 /** schema.org Event : un rendez-vous du dahira (date seule si l'heure est à confirmer). */
 export function eventLd(event: DahiraEvent, dahira: Dahira, siteUrl: string) {
   const day = (iso: string) => iso.slice(0, 10);
+  const start = event.timeTbc ? day(event.startsAt) : event.startsAt;
+  // Google attend une fin : sans heure de fin connue, l'événement tient sur la journée de son début.
+  const end = event.endsAt ? (event.timeTbc ? day(event.endsAt) : event.endsAt) : day(event.startsAt);
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: event.title,
-    startDate: event.timeTbc ? day(event.startsAt) : event.startsAt,
-    endDate: event.endsAt,
+    startDate: start,
+    endDate: end,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: event.place, address: { '@type': 'PostalAddress', addressLocality: event.place, addressCountry: 'SN' } },
@@ -36,5 +39,7 @@ export function eventLd(event: DahiraEvent, dahira: Dahira, siteUrl: string) {
     description: event.description,
     url: absolute(siteUrl, `/agenda/${event.slug}/`),
     organizer: { '@type': 'Organization', name: dahira.name, url: siteUrl },
+    // Le dahira anime lui-même ses rendez-vous (chants, causeries).
+    performer: { '@type': 'PerformingGroup', name: dahira.name, url: siteUrl },
   };
 }
