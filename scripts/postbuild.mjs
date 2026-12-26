@@ -36,7 +36,7 @@ const site = (tenant.siteUrl ?? '').replace(/\/$/, '');
 const { routes } = JSON.parse(await readFile('dist/dahiraconnect/prerendered-routes.json', 'utf8'));
 const today = new Date().toISOString().slice(0, 10);
 const urls = Object.keys(routes)
-  .filter((r) => !/^\/404/.test(r))
+  .filter((r) => !/^\/404/.test(r) && r !== '/quiz') // /quiz renvoie vers /apprendre
   .sort()
   .map((r) => `  <url><loc>${site}${r === '/' ? '/' : `${r}/`}</loc><lastmod>${today}</lastmod></url>`);
 await writeFile(

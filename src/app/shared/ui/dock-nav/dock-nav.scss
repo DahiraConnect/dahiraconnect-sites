@@ -25,7 +25,10 @@
   background: var(--color-primary-deep);
   background: color-mix(in srgb, var(--color-primary-deep) 94%, transparent);
   backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-dock);
+  // Filet clair : la barre reste visible au-dessus du pied de page foncé
+  box-shadow:
+    var(--shadow-dock),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16);
 }
 
 .dock__item {
@@ -49,8 +52,15 @@
   }
 
   > .ph {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 28px;
+    border-radius: var(--radius-pill);
     font-size: 22px;
-    transition: transform var(--dur-base) var(--ease-spring);
+    transition:
+      transform var(--dur-base) var(--ease-spring),
+      background-color var(--dur-fast);
   }
 
   &:hover {
@@ -65,8 +75,10 @@
     color: var(--color-text-on-dark);
     font-weight: 700;
 
+    // Page ouverte : pastille de la deuxième couleur, visible sans lire le mot
     > .ph {
-      transform: translateY(-2px) scale(1.12);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
     }
   }
 

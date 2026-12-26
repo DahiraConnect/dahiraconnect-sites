@@ -20,7 +20,7 @@
   @if (board().executive.length) {
     <section class="block" aria-labelledby="exec-title">
       <h2 id="exec-title" class="block__title">Bureau exécutif</h2>
-      <ul class="executive">
+      <ul class="executive" tabindex="0" aria-labelledby="exec-title">
         @for (seat of board().executive; track seat.person.id; let i = $index) {
           <li appReveal [appRevealDelay]="i * 80">
             <app-member-card [seat]="seat" [tone]="tone(i)" />
