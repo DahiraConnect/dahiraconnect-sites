@@ -46,8 +46,6 @@
 
 .content__main {
   @include m.desktop {
-    position: sticky;
-    top: calc(var(--header-h) + var(--space-6));
     margin-top: -80px;
   }
 }
