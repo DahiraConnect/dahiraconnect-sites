@@ -47,9 +47,13 @@
     } @else {
       <div class="list list--wait" aria-hidden="true"></div>
     }
-    <p class="hint">
-      C’est le début de l’heure de chaque prière, par calcul. Votre mosquée peut prier plus tard&nbsp;: suivez son appel.
-    </p>
+    @if (times()?.calendar; as semaine) {
+      <p class="hint">Calendrier de prière au Sénégal, {{ semaine }}. Le lever du soleil est calculé.</p>
+    } @else {
+      <p class="hint">
+        C’est le début de l’heure de chaque prière, par calcul. Votre mosquée peut prier plus tard&nbsp;: suivez son appel.
+      </p>
+    }
   </section>
 
   <section class="poster" aria-labelledby="affiche">

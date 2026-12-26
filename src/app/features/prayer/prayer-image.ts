@@ -101,17 +101,19 @@ export async function drawPrayerImage(data: PrayerImage): Promise<Blob> {
   text('Heures de prière', cx, 486, display, 108, onDark);
   text(`${data.city} · ${data.date}`, cx, 566, (s) => body(s), 42, onDark);
 
-  // Carte des cinq prières
+  // Carte des prières : cinq par calcul, six avec le calendrier (Sobh)
   const left = 72;
   const top = 636;
-  const row = 176;
+  const count = data.day.prayers.length;
+  const row = Math.floor(880 / count);
+  const k = row / 176;
   const width = IMAGE_WIDTH - left * 2;
   ctx.save();
   ctx.shadowColor = 'rgb(0 0 0 / 0.14)';
   ctx.shadowBlur = 48;
   ctx.shadowOffsetY = 16;
   ctx.fillStyle = v('--color-surface-card');
-  box(ctx, left, top, width, row * 5 + 32, 44);
+  box(ctx, left, top, width, row * count + 32, 44);
   ctx.fill();
   ctx.restore();
 
@@ -123,14 +125,17 @@ export async function drawPrayerImage(data: PrayerImage): Promise<Blob> {
       ctx.fillStyle = v('--color-border-dashed');
       ctx.fillRect(left + 56, y, width - 112, 2);
     }
-    text(p.name, left + 56, y + 88, (s) => body(s, 700), 56, ink, 'left', 420);
-    text(p.wolof, left + 56, y + 136, (s) => body(s), 36, soft, 'left', 420);
-    text(fmtMinutes(p.minutes), left + width - 56, y + 120, (s) => body(s, 700), 92, ink, 'right', 400);
+    text(p.name, left + 56, y + 88 * k, (s) => body(s, 700), 56 * k, ink, 'left', 420);
+    text(p.wolof, left + 56, y + 136 * k, (s) => body(s), 36 * k, soft, 'left', 420);
+    text(fmtMinutes(p.minutes), left + width - 56, y + 120 * k, (s) => body(s, 700), 92 * k, ink, 'right', 400);
   });
 
-  const under = top + row * 5 + 32;
+  const under = top + row * count + 32;
   text(`Lever du soleil : ${fmtMinutes(data.day.sunrise)}`, cx, under + 78, (s) => body(s, 600), 38, ink);
-  text('Début de l’heure de chaque prière.', cx, under + 132, (s) => body(s), 32, soft);
+  const source = data.day.calendar
+    ? `Calendrier ${data.day.calendar}`
+    : 'Début de l’heure de chaque prière, par calcul';
+  text(source, cx, under + 132, (s) => body(s), 32, soft);
   text(data.site, cx, under + 180, (s) => body(s, 600), 32, soft);
 
   return new Promise((resolve, reject) =>

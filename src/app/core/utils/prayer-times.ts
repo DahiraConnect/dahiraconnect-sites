@@ -1,9 +1,11 @@
+import { CALENDAR, CALENDAR_OFFSETS } from './prayer-calendar';
+
 /**
  * Entrée de l'heure des prières, calculée sur l'appareil (aucun service extérieur).
  * Ligue islamique mondiale : Fajr à 18°, Icha à 17° sous l'horizon ; Asr : ombre égale à l'objet.
  * Le Sénégal est à UTC+0 toute l'année : les minutes UTC sont l'heure locale.
  */
-export type PrayerId = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
+export type PrayerId = 'fajr' | 'sobh' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 
 export interface City {
   id: string;
@@ -25,6 +27,8 @@ export interface Prayer {
 export interface PrayerDay {
   prayers: Prayer[];
   sunrise: number;
+  /** Semaine du calendrier publié ; absente : heures calculées. */
+  calendar?: string;
 }
 
 export const CITIES: readonly City[] = [
@@ -120,12 +124,31 @@ export function prayerDay(day: string, city: Pick<City, 'lat' | 'lng'>): PrayerD
   return {
     sunrise: min(when(() => -0.833, -1, 7)),
     prayers: [
-      { id: 'fajr', name: 'Fajr', wolof: 'Fajar', minutes: min(when(() => -18, -1, 6)) },
-      { id: 'dhuhr', name: 'Dohr', wolof: 'Tisbaar', minutes: min(noon(13)) },
-      { id: 'asr', name: 'Asr', wolof: 'Takkusaan', minutes: min(when(asrAltitude, 1, 16)) },
+      { id: 'fajr', name: 'Fajr', wolof: 'Fadjr', minutes: min(when(() => -18, -1, 6)) },
+      { id: 'dhuhr', name: 'Dohr', wolof: 'Tisbar', minutes: min(noon(13)) },
+      { id: 'asr', name: 'Asr', wolof: 'Takussan', minutes: min(when(asrAltitude, 1, 16)) },
       { id: 'maghrib', name: 'Maghrib', wolof: 'Timis', minutes: min(when(() => -0.833, 1, 19)) },
-      { id: 'isha', name: 'Icha', wolof: 'Gee', minutes: min(when(() => -17, 1, 20)) },
+      { id: 'isha', name: 'Icha', wolof: 'Guéé', minutes: min(when(() => -17, 1, 20)) },
     ],
+  };
+}
+
+const toMinutes = (time: string) => +time.slice(0, 2) * 60 + +time.slice(3);
+
+/** Heures du jour : le calendrier publié s'il couvre ce jour et cette ville, sinon le calcul. */
+export function prayerTimes(day: string, city: City): PrayerDay {
+  const computed = prayerDay(day, city);
+  const week = CALENDAR.find((w) => day >= w.from && day <= w.to);
+  const offset = CALENDAR_OFFSETS[city.id];
+  if (!week || offset === undefined) return computed;
+  const [fajr, ...others] = computed.prayers;
+  return {
+    sunrise: computed.sunrise,
+    calendar: week.label,
+    prayers: [fajr, { id: 'sobh' as const, name: 'Sobh', wolof: 'Soubbah', minutes: 0 }, ...others].map((p) => ({
+      ...p,
+      minutes: toMinutes(week.times[p.id]) + offset,
+    })),
   };
 }
 

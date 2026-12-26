@@ -15,7 +15,7 @@ import {
   addDays,
   cityFor,
   fmtMinutes,
-  prayerDay,
+  prayerTimes,
   prayerText,
   senegalDay,
 } from '../../core/utils/prayer-times';
@@ -62,7 +62,7 @@ export default class PrayerPage {
   });
   protected readonly times = computed(() => {
     const day = this.day();
-    return day ? prayerDay(day, this.city()) : null;
+    return day ? prayerTimes(day, this.city()) : null;
   });
   /** Prochaine prière, aujourd'hui seulement. */
   protected readonly nextId = computed(() => {
@@ -110,7 +110,7 @@ export default class PrayerPage {
         logoUrl: this.dahira().logoUrl,
         city: city.name,
         date: `${fmtWeekday(day)} ${fmtDate(day)}`,
-        day: prayerDay(day, city),
+        day: prayerTimes(day, city),
         site: new URL(this.tenant.absoluteUrl('/')).host,
       })
         .then((blob) => {
