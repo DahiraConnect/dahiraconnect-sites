@@ -548,3 +548,25 @@
   }
 }
 
+
+// Prochaine prière, en tête de l'accueil
+.prayer {
+  @include m.focus-ring;
+  display: block;
+  max-width: 560px;
+  margin-inline: var(--gutter);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  @include m.hover {
+    box-shadow: var(--shadow-float);
+  }
+
+  @include m.desktop {
+    margin-inline: auto;
+  }
+}

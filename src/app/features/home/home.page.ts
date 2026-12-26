@@ -14,6 +14,7 @@ import { CopyNumber } from '../../shared/ui/copy-number/copy-number';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { EventTicket } from '../../shared/ui/event-ticket/event-ticket';
 import { Medallion } from '../../shared/ui/medallion/medallion';
+import { NextPrayer } from '../../shared/ui/next-prayer/next-prayer';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { WaButton } from '../../shared/ui/wa-button/wa-button';
 import { groupPayments } from '../../core/utils/payments';
@@ -36,6 +37,7 @@ import { Reveal } from '../../shared/motion/reveal.directive';
     CopyNumber,
     Reveal,
     AnnouncementBanner,
+    NextPrayer,
   ],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',

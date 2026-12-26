@@ -1,0 +1,43 @@
+@use 'styles/mixins' as m;
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  min-height: 184px;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+}
+
+.sky {
+  flex: none;
+  width: clamp(76px, 25vw, 120px);
+  height: clamp(76px, 25vw, 120px);
+  color: var(--color-gold-soft);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.time {
+  font: 700 clamp(52px, 17vw, 76px) / 1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.wait {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+}

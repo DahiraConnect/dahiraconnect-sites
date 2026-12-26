@@ -102,6 +102,12 @@
 }
 
 <div class="sheet container">
+  <!-- Prochaine prière : utile chaque jour, se comprend sans lire -->
+  <a class="prayer" routerLink="/prieres">
+    <span class="sr-only">Heures de prière. Prochaine prière :</span>
+    <app-next-prayer />
+  </a>
+
   <!-- Blocs dans l'ordre choisi par le dahira (bureau › Paramètres › Apparence) -->
   @for (bloc of blocks(); track bloc) {
     @switch (bloc) {

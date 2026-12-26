@@ -1,4 +1,4 @@
-import { CITIES, addDays, cityFor, fmtMinutes, prayerDay, prayerText, prayerTimes } from './prayer-times';
+import { CITIES, addDays, cityFor, fmtMinutes, fmtWait, nextPrayer, prayerDay, prayerText, prayerTimes } from './prayer-times';
 
 const toMin = (s: string) => +s.slice(0, 2) * 60 + +s.slice(3);
 const order = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
@@ -48,6 +48,19 @@ describe('heures de prière', () => {
     expect(prayerTimes('2026-12-24', city('dakar')).calendar).toBeUndefined();
   });
 
+  it('annonce la prochaine prière, « c’est l’heure », puis le lendemain', () => {
+    const at = (time: string) => {
+      const n = nextPrayer(new Date(`${time}:00Z`), CITIES[0]);
+      return `${n.prayer.wolof} ${fmtWait(n.wait)}`;
+    };
+    expect(at('2026-12-26T14:30')).toBe('Takussan dans 2 h 15');
+    expect(at('2026-12-26T16:44')).toBe('Takussan dans 1 min');
+    expect(at('2026-12-26T16:45')).toBe('Takussan C’est l’heure');
+    expect(at('2026-12-26T16:55')).toBe('Timis dans 2 h 01');
+    expect(at('2026-12-26T23:18')).toBe('Fadjr dans 7 h');
+    expect(at('2026-12-31T23:00')).toContain('Fadjr dans 7 h 1');
+  });
+
   it('trouve la ville du dahira', () => {
     expect(cityFor('Yeumbeul, Dakar').id).toBe('yeumbeul');
     expect(cityFor(undefined, 'THIES').id).toBe('thies');
@@ -58,6 +71,6 @@ describe('heures de prière', () => {
   it('change d’année et écrit le texte partagé', () => {
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     const text = prayerText('Samedi 26 décembre 2026', 'Dakar', prayerDay('2026-12-26', CITIES[0]));
-    expect(text).toContain('Dohr (Tisbar) : 13:');
+    expect(text).toContain('Tisbar (Dohr) : 13:');
   });
 });

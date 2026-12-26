@@ -152,6 +152,33 @@ export function prayerTimes(day: string, city: City): PrayerDay {
   };
 }
 
+export interface NextPrayer {
+  prayer: Prayer;
+  /** Minutes à attendre ; 0 ou moins : c'est l'heure. */
+  wait: number;
+}
+
+/** « C'est l'heure » reste affiché quelques minutes. */
+const DUE_MINUTES = 10;
+
+/** Prochaine prière ; après la dernière du jour, la première du lendemain. */
+export function nextPrayer(now: Date, city: City): NextPrayer {
+  const day = senegalDay(now);
+  const minutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+  const today = prayerTimes(day, city).prayers.find((p) => p.minutes > minutes - DUE_MINUTES);
+  if (today) return { prayer: today, wait: today.minutes - minutes };
+  const first = prayerTimes(addDays(day, 1), city).prayers[0];
+  return { prayer: first, wait: first.minutes + 1440 - minutes };
+}
+
+/** 135 → 'dans 2 h 15', 12 → 'dans 12 min', 0 → 'C’est l’heure' */
+export function fmtWait(wait: number): string {
+  if (wait <= 0) return 'C’est l’heure';
+  if (wait < 60) return `dans ${wait} min`;
+  const m = wait % 60;
+  return `dans ${Math.floor(wait / 60)} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`;
+}
+
 /** 376 → '06:16' */
 export const fmtMinutes = (m: number) =>
   `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -169,6 +196,6 @@ export function prayerText(date: string, city: string, day: PrayerDay): string {
     `*Heures de prière, ${city}*`,
     date,
     '',
-    ...day.prayers.map((p) => `${p.name} (${p.wolof}) : ${fmtMinutes(p.minutes)}`),
+    ...day.prayers.map((p) => `${p.wolof} (${p.name}) : ${fmtMinutes(p.minutes)}`),
   ].join('\n');
 }

@@ -125,8 +125,8 @@ export async function drawPrayerImage(data: PrayerImage): Promise<Blob> {
       ctx.fillStyle = v('--color-border-dashed');
       ctx.fillRect(left + 56, y, width - 112, 2);
     }
-    text(p.name, left + 56, y + 88 * k, (s) => body(s, 700), 56 * k, ink, 'left', 420);
-    text(p.wolof, left + 56, y + 136 * k, (s) => body(s), 36 * k, soft, 'left', 420);
+    text(p.wolof, left + 56, y + 88 * k, (s) => body(s, 700), 56 * k, ink, 'left', 420);
+    text(p.name, left + 56, y + 136 * k, (s) => body(s), 36 * k, soft, 'left', 420);
     text(fmtMinutes(p.minutes), left + width - 56, y + 120 * k, (s) => body(s, 700), 92 * k, ink, 'right', 400);
   });
 
