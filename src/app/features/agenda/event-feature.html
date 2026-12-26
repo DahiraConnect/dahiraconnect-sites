@@ -27,7 +27,7 @@
         @for (img of images().slice(0, 3); track img.url; let i = $index) {
           <li>
             <button type="button" class="feature__thumb" (click)="viewing.set(i)">
-              <img [ngSrc]="img.url" [alt]="img.alt" fill sizes="(min-width: 1024px) 8vw, 20vw" [priority]="i === 0" />
+              <img [ngSrc]="img.url" [alt]="img.alt" fill sizes="52px" />
             </button>
           </li>
         }

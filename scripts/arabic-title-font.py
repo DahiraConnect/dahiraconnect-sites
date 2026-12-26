@@ -21,7 +21,8 @@ options.layout_features = ['*']  # formes initiales, médianes, finales, ligatur
 options.name_IDs = ['*']
 font = subset.load_font(str(FONTS / 'amiri-arabic-700-normal.woff2'), options)
 sub = subset.Subsetter(options)
-sub.populate(text=text + ' ')
+# Les voyelles brèves en plus : une seule absente fait charger la police complète (98 Ko)
+sub.populate(text=text + ' ' + ''.join(map(chr, range(0x64B, 0x653))))
 sub.subset(font)
 out = FONTS / 'amiri-titre.woff2'
 subset.save_font(font, str(out), options)

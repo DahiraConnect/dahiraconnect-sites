@@ -7,7 +7,6 @@
       </a>
       <h1 class="hero__title">{{ g.name }}</h1>
     } @else {
-      <p class="overline hero__overline rise">Écouter, puis jouer</p>
       <h1 class="hero__title rise" style="--i: 1">Apprendre</h1>
       @if (quiz(); as q) {
         <p class="hero__lead rise" style="--i: 2">{{ q.intro }}</p>

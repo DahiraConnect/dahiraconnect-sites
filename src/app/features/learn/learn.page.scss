@@ -11,10 +11,6 @@
   }
 }
 
-.hero__overline {
-  color: var(--color-gold-line);
-}
-
 .hero__title {
   @include m.display(var(--fs-hero-xl), 0.95);
 }

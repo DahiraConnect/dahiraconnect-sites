@@ -59,10 +59,10 @@ $bp-desktop: 1024px;
   }
 }
 
+// Petit intitulé au-dessus d'un titre
 @mixin overline($color: var(--color-gold-text)) {
-  font: 700 var(--fs-overline) / 1 var(--font-body);
-  letter-spacing: var(--ls-overline);
-  text-transform: uppercase;
+  // Minuscules : plus facile à lire que des capitales espacées
+  font: 700 var(--fs-body) / 1.25 var(--font-body);
   color: $color;
 }
 

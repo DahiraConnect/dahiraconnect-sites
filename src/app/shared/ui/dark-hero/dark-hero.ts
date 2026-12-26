@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TenantService } from '../../../core/tenant/tenant.service';
 
 /**
- * Haut de page + motif étoilé + topbar (logo, nom court, « Rappels »).
+ * Haut de page + motif étoilé + topbar (logo, nom court, « Prières »).
  * Vert sur l'accueil (`green`), crème ailleurs : le vert reste un repère, pas un décor partout.
  * Contenu projeté : surtitre, h1, texte, CTA. La section suivante utilise `m.overlap-sheet`.
  */

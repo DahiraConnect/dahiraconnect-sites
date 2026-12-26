@@ -114,10 +114,9 @@
 }
 
 .footer__heading {
-  font: 700 var(--fs-overline) / 1 var(--font-body);
-  letter-spacing: var(--ls-overline);
-  text-transform: uppercase;
-  color: var(--color-gold-line);
+  font: 700 var(--fs-body-lg) / 1.25 var(--font-body);
+  letter-spacing: 0;
+  color: var(--color-text-primary);
 }
 
 .footer__contact {

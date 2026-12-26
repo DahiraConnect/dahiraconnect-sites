@@ -139,7 +139,7 @@
   justify-self: end;
 }
 
-.header__remind {
+.header__pray {
   @include m.focus-ring;
   @include m.flex-row(8px);
   height: var(--tap-min);
@@ -159,10 +159,6 @@
   @include m.hover {
     color: var(--color-text-on-dark);
     background: color-mix(in srgb, currentcolor 12%, transparent);
-
-    .ph {
-      animation: ring 0.6s var(--ease-out);
-    }
   }
 }
 
@@ -181,18 +177,6 @@
     color: var(--color-on-brand);
     filter: brightness(1.08);
     transform: translateY(-1px);
-  }
-}
-
-@keyframes ring {
-  20%,
-  60% {
-    transform: rotate(14deg);
-  }
-
-  40%,
-  80% {
-    transform: rotate(-14deg);
   }
 }
 
