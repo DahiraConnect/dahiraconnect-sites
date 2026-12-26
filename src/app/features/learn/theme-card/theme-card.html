@@ -1,7 +1,7 @@
 @let t = theme();
 <article class="theme" [attr.aria-labelledby]="'theme-' + t.id">
   <div class="theme__head">
-    <span class="theme__icon" aria-hidden="true"><i class="ph {{ t.icon || 'ph-question' }}"></i></span>
+    <span class="theme__icon" aria-hidden="true">{{ number() }}</span>
     <div class="theme__body">
       <h2 class="theme__title" [id]="'theme-' + t.id">{{ t.title }}</h2>
       @if (t.ar) {

@@ -1,7 +1,11 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
 import { LessonLang, hasLesson } from '../../core/models';
 import { lessonLangs } from '../../core/utils/lesson';
+import { plural } from '../../core/utils/plural';
+import { ThemeGroup, themeGroups } from '../../core/utils/theme-groups';
 import { Reveal } from '../../shared/motion/reveal.directive';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { LANG_NAMES } from './lesson-i18n';
@@ -15,12 +19,12 @@ const LANG_NOTES: Record<LessonLang, string> = {
 };
 
 /**
- * Rubrique « Apprendre » : thèmes à écouter et à jouer, filtrables par catégorie,
+ * Rubrique « Apprendre » : on choisit un groupe (pureté, prière…), puis une leçon à écouter et à jouer,
  * avec une liste déroulante pour la langue des leçons et des quiz (gardée sur le téléphone).
  */
 @Component({
   selector: 'app-learn-page',
-  imports: [DarkHero, Reveal, ThemeCard],
+  imports: [DarkHero, Reveal, RouterLink, ThemeCard],
   templateUrl: './learn.page.html',
   styleUrl: './learn.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,14 +34,18 @@ export default class LearnPage {
   protected readonly quiz = this.quizService.quiz;
   private readonly themes = this.quizService.themes;
 
-  /** Catégories, dans l'ordre où elles apparaissent ('' = tout) */
-  protected readonly categories = computed(() => [
-    ...new Set(this.themes().flatMap((t) => (t.category ? [t.category] : []))),
-  ]);
-  protected readonly category = signal('');
+  protected readonly plural = plural;
+  /** Les groupes (« Set · La pureté »…) ; inutiles s'il n'y en a qu'un */
+  protected readonly groups = computed(() => themeGroups(this.themes()));
+  private readonly slug = signal('');
+  protected readonly group = computed(() => this.groups().find((g) => g.slug === this.slug()));
+  /** Leçons à montrer ; aucune tant qu'on doit choisir un groupe */
   protected readonly shown = computed(() =>
-    this.category() ? this.themes().filter((t) => t.category === this.category()) : this.themes(),
+    this.groups().length > 1 ? (this.group()?.themes ?? []) : this.themes(),
   );
+  /** Leçons déjà écoutées, lues dans le navigateur seulement */
+  private readonly listened = signal<ReadonlySet<string>>(new Set());
+  protected readonly doneIn = (g: ThemeGroup) => g.themes.filter((t) => this.listened().has(t.id)).length;
 
   /** Langue des leçons et des quiz (français tant qu'on n'a rien choisi) */
   protected readonly language = signal<LessonLang>('fr');
@@ -52,7 +60,17 @@ export default class LearnPage {
   protected readonly noteLang = computed(() => (this.note() ? (this.language() === 'ar' ? 'ar' : 'fr') : null));
 
   constructor() {
-    afterNextRender(() => this.language.set(this.quizService.preferredLessonLang()));
+    const params = inject(ActivatedRoute).queryParamMap;
+    const destroyRef = inject(DestroyRef);
+    // Après le premier affichage : la page préparée d'avance ne connaît ni le groupe, ni le téléphone
+    afterNextRender(() => {
+      this.language.set(this.quizService.preferredLessonLang());
+      this.listened.set(new Set(this.themes().flatMap((t) => (this.quizService.lessonDone(t.id) ? [t.id] : []))));
+      params.pipe(takeUntilDestroyed(destroyRef)).subscribe((p) => {
+        this.slug.set(p.get('groupe') ?? '');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
   }
 
   protected choose(lang: LessonLang): void {

@@ -25,14 +25,15 @@
   color: var(--color-text-on-dark-soft);
 }
 
-.hero__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.chip {
-  @include m.chip-on-dark;
+.hero__back {
+  @include m.flex-row(var(--space-2));
+  @include m.focus-ring;
+  align-self: flex-start;
+  min-height: var(--tap-min);
+  color: var(--color-text-on-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .sheet {
@@ -110,4 +111,65 @@
 .empty {
   font-size: var(--fs-body-lg);
   color: var(--color-text-secondary);
+}
+
+// ——— Groupes : une grande ligne à toucher, tout tient sur un écran de téléphone ———
+.groups {
+  display: grid;
+  gap: var(--space-3);
+
+  @include m.desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.group {
+  @include m.flex-row(var(--space-4));
+  @include m.focus-ring;
+  height: 100%;
+  min-height: 88px;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  text-decoration: none;
+
+  @include m.desktop {
+    padding: var(--space-6);
+  }
+}
+
+.group__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-gold-line);
+  font-size: 28px;
+}
+
+.group__body {
+  flex: 1;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.group__name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.group__meta {
+  color: var(--color-text-secondary);
+}
+
+.group__go {
+  font-size: 24px;
+  color: var(--color-gold-text);
 }

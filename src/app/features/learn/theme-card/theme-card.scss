@@ -42,7 +42,8 @@
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-gold-line);
-  font-size: 28px;
+  font-size: 26px;
+  font-weight: 700;
 
   @include m.desktop {
     width: 72px;

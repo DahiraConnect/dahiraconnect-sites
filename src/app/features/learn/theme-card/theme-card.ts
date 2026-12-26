@@ -17,6 +17,8 @@ export class ThemeCard {
   private readonly quiz = inject(QuizService);
 
   readonly theme = input.required<QuizTheme>();
+  /** Place dans la liste : par où commencer se voit tout de suite */
+  readonly number = input.required<number>();
 
   protected readonly plural = plural;
   protected readonly lesson = computed(() => hasLesson(this.theme()));

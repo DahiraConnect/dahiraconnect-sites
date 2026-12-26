@@ -1,45 +1,67 @@
 <app-dark-hero>
   <div class="hero">
-    <p class="overline hero__overline rise">Écouter, puis jouer</p>
-    <h1 class="hero__title rise" style="--i: 1">Apprendre</h1>
-    @if (quiz(); as q) {
-      <p class="hero__lead rise" style="--i: 2">{{ q.intro }}</p>
-    }
-    @if (categories().length > 1) {
-      <div class="hero__chips rise" style="--i: 3" role="group" aria-label="Filtrer par catégorie">
-        <button type="button" class="chip" [attr.aria-pressed]="category() === ''" (click)="category.set('')">Tout</button>
-        @for (c of categories(); track c) {
-          <button type="button" class="chip" [attr.aria-pressed]="category() === c" (click)="category.set(c)">{{ c }}</button>
-        }
-      </div>
+    @if (group(); as g) {
+      <a class="hero__back" routerLink="/apprendre">
+        <i class="ph ph-arrow-left" aria-hidden="true"></i>
+        Tous les thèmes
+      </a>
+      <h1 class="hero__title">{{ g.name }}</h1>
+    } @else {
+      <p class="overline hero__overline rise">Écouter, puis jouer</p>
+      <h1 class="hero__title rise" style="--i: 1">Apprendre</h1>
+      @if (quiz(); as q) {
+        <p class="hero__lead rise" style="--i: 2">{{ q.intro }}</p>
+      }
     }
   </div>
 </app-dark-hero>
 
 <div class="sheet container">
-  <div class="lang-select">
-    <label class="lang-select__label" for="langue">
-      <i class="ph ph-globe-simple" aria-hidden="true"></i>
-      Langue
-    </label>
-    <select id="langue" class="lang-select__field" [value]="language()" (change)="choose($any($event.target).value)">
-      @for (l of offered(); track l) {
-        <option [value]="l" [selected]="l === language()">{{ names[l] }}</option>
-      }
-    </select>
-  </div>
-  <!-- Après un changement : on confirme ce qui va se passer, dans la langue choisie -->
-  <p class="lang-select__note" role="status" [attr.lang]="noteLang()" [attr.dir]="noteLang() === 'ar' ? 'rtl' : null">{{ note() }}</p>
-
-  @if (shown().length) {
-    <ul class="themes">
-      @for (t of shown(); track t.id; let i = $index) {
-        <li appReveal [appRevealDelay]="i * 90">
-          <app-theme-card [theme]="t" />
+  @if (groups().length > 1 && !group()) {
+    <ul class="groups">
+      @for (g of groups(); track g.slug) {
+        <li>
+          <a class="group" routerLink="/apprendre" [queryParams]="{ groupe: g.slug }">
+            <span class="group__icon" aria-hidden="true"><i class="ph {{ g.icon }}"></i></span>
+            <span class="group__body">
+              <span class="group__name">{{ g.name }}</span>
+              <span class="group__meta">
+                {{ plural(g.themes.length, 'leçon') }}
+                @if (doneIn(g); as n) {
+                  · <i class="ph ph-check-circle" aria-hidden="true"></i> {{ plural(n, 'écoutée') }}
+                }
+              </span>
+            </span>
+            <i class="ph ph-caret-right group__go" aria-hidden="true"></i>
+          </a>
         </li>
       }
     </ul>
   } @else {
-    <p class="empty">Les leçons arrivent bientôt.</p>
+    <div class="lang-select">
+      <label class="lang-select__label" for="langue">
+        <i class="ph ph-globe-simple" aria-hidden="true"></i>
+        Langue
+      </label>
+      <select id="langue" class="lang-select__field" [value]="language()" (change)="choose($any($event.target).value)">
+        @for (l of offered(); track l) {
+          <option [value]="l" [selected]="l === language()">{{ names[l] }}</option>
+        }
+      </select>
+    </div>
+    <!-- Après un changement : on confirme ce qui va se passer, dans la langue choisie -->
+    <p class="lang-select__note" role="status" [attr.lang]="noteLang()" [attr.dir]="noteLang() === 'ar' ? 'rtl' : null">{{ note() }}</p>
+
+    @if (shown().length) {
+      <ul class="themes">
+        @for (t of shown(); track t.id; let i = $index) {
+          <li appReveal [appRevealDelay]="i * 90">
+            <app-theme-card [theme]="t" [number]="i + 1" />
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">Les leçons arrivent bientôt.</p>
+    }
   }
 </div>

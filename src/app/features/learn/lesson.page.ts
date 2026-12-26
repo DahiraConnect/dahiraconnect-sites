@@ -17,6 +17,7 @@ import { QuizService } from '../../core/data/quiz.service';
 import { LessonLang, hasQuiz } from '../../core/models';
 import { cardIn, lessonLangs, lessonOutline } from '../../core/utils/lesson';
 import { buildWaShare } from '../../core/utils/whatsapp';
+import { groupSlug } from '../../core/utils/theme-groups';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { LANG_NAMES, LESSON_TEXT } from './lesson-i18n';
@@ -37,6 +38,7 @@ import { SOURCE_AR } from '../quiz/quiz-i18n';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class LessonPage {
+  protected readonly groupSlug = groupSlug;
   private readonly quiz = inject(QuizService);
   private readonly injector = inject(Injector);
   private readonly tenant = inject(TenantService);

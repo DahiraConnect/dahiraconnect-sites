@@ -1,7 +1,7 @@
 @if (data(); as d) {
   <app-dark-hero>
     <div class="hero" [class.is-switching]="switching()">
-      <a class="hero__back" routerLink="/apprendre">
+      <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">
         <i class="ph ph-arrow-left" aria-hidden="true"></i>
         {{ t().back }}
       </a>
@@ -103,7 +103,7 @@
                 </a>
               } @else {
                 <p class="end__text">{{ t().doneHint }}</p>
-                <a class="btn btn--dark end__quiz" routerLink="/apprendre">{{ t().finish }}</a>
+                <a class="btn btn--dark end__quiz" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">{{ t().finish }}</a>
               }
               <a class="btn end__share" [href]="shareUrl()" target="_blank" rel="noopener">
                 <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>

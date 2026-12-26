@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Phosphor';
-  src: url('/assets/fonts/phosphor-regular.eca799ec.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-regular.96caf9e0.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -120,6 +120,9 @@
 .ph.ph-megaphone-simple::before {
   content: "\e642";
 }
+.ph.ph-moon-stars::before {
+  content: "\e58e";
+}
 .ph.ph-mosque::before {
   content: "\ecee";
 }
@@ -158,6 +161,9 @@
 }
 .ph.ph-speaker-simple-slash::before {
   content: "\e456";
+}
+.ph.ph-star::before {
+  content: "\e46a";
 }
 .ph.ph-stop::before {
   content: "\e46c";
@@ -201,7 +207,7 @@
 
 @font-face {
   font-family: 'Phosphor Fill';
-  src: url('/assets/fonts/phosphor-fill.197983bf.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-fill.241eb40f.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -318,6 +324,9 @@
 }
 .ph-fill.ph-megaphone-simple::before {
   content: "\e642";
+}
+.ph-fill.ph-moon-stars::before {
+  content: "\e58e";
 }
 .ph-fill.ph-mosque::before {
   content: "\ecee";

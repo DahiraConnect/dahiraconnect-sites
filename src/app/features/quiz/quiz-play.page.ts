@@ -16,6 +16,7 @@ import { QuizService } from '../../core/data/quiz.service';
 import { QuizSoundService } from '../../core/data/quiz-sounds.service';
 import { QuizLang, hasArabic, hasLesson } from '../../core/models';
 import { QUIZ_TEXT, SOURCE_AR } from './quiz-i18n';
+import { groupSlug } from '../../core/utils/theme-groups';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { plural } from '../../core/utils/plural';
 import { PlayableQuestion, preparePlay, scoreMessage } from '../../core/utils/quiz';
@@ -38,6 +39,7 @@ type Step = 'intro' | 'question' | 'done';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class QuizPlayPage {
+  protected readonly groupSlug = groupSlug;
   private readonly quiz = inject(QuizService);
   private readonly tenant = inject(TenantService);
   private readonly injector = inject(Injector);

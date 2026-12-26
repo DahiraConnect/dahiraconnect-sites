@@ -31,6 +31,13 @@ WEIGHTS = {
 }
 
 
+# Icônes proposées dans le bureau (dahiraconnect-bureau, ICONES_APPRENDRE) : elles arrivent par la base, pas par le code
+BUREAU = {
+    'book-open-text', 'mosque', 'hands-praying', 'drop', 'drop-half', 'moon-stars', 'users', 'users-three', 'clock',
+    'scroll', 'shield-check', 'hand-heart', 'star',
+}
+
+
 def used_icons():
     """Icônes citées dans le code (gabarits, TS) et dans les données (src/assets/mock/*.json).
 
@@ -41,6 +48,7 @@ def used_icons():
     text = '\n'.join(p.read_text(encoding='utf-8') for p in files)
     regular = set(re.findall(r"(?:\bph |['\"])ph-([a-z0-9-]+)", text)) - {'fill'}
     fill = set(re.findall(r'\bph-fill ph-([a-z0-9-]+)', text))
+    regular |= BUREAU
     # Toute icône utilisée existe aussi en plein : une icône choisie dynamiquement ne disparaît jamais
     fill |= regular
     return regular, fill
