@@ -14,7 +14,7 @@
   color: var(--color-text-on-dark);
   overflow: hidden;
 
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
 
   @include m.dialog-motion(none, 320ms);
 
@@ -31,6 +31,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 1;
   padding: var(--space-3) var(--space-4);
   padding-top: max(var(--space-3), env(safe-area-inset-top));
 }
@@ -57,11 +59,18 @@
 
 .lightbox__img {
   max-width: 100%;
-  max-height: calc(100dvh - 160px);
+  // Place gardée pour la barre du haut et la légende : une photo en hauteur ne couvre jamais les boutons
+  max-height: calc(100dvh - 180px - env(safe-area-inset-top));
   width: auto;
   height: auto;
   border-radius: var(--radius-md);
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.4);
+
+  // … et pour les flèches du bas
+  @include m.mobile-only {
+    max-height: calc(100dvh - 250px - env(safe-area-inset-top));
+  }
+
   animation: lb-photo 420ms var(--ease-out);
 }
 
