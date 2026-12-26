@@ -23,6 +23,13 @@ import { PrayerSky } from '../../shared/ui/next-prayer/prayer-sky';
 import { CityPicker } from './city-picker/city-picker';
 import { drawPrayerImage } from './prayer-image';
 
+/** Attend que le navigateur soit libre (Safari n'a pas requestIdleCallback). */
+const afterIdle = (): Promise<void> =>
+  new Promise((done) => {
+    if ('requestIdleCallback' in window) requestIdleCallback(() => done(), { timeout: 1500 });
+    else setTimeout(done, 300);
+  });
+
 /** La prochaine prière en grand ; toutes les heures et l'image à envoyer, sans rien ouvrir. */
 @Component({
   selector: 'app-prayer-page',
@@ -76,6 +83,8 @@ export default class PrayerPage {
   protected readonly image = signal<{ file: File; url: string } | null>(null);
   protected readonly imageError = signal(false);
   protected readonly message = signal('');
+  /** Le bouton du haut confirme lui-même : le message du bas est hors de l'écran. */
+  protected readonly saved = signal(false);
 
   constructor() {
     effect((onCleanup) => {
@@ -91,17 +100,25 @@ export default class PrayerPage {
       this.image.set(null);
       this.imageError.set(false);
       this.message.set('');
-      drawPrayerImage({
-        dahira: this.dahira().name,
-        logoUrl: this.dahira().logoUrl,
-        city: city.name,
-        date: `${fmtWeekday(day)} ${fmtDate(day)}`,
-        day: prayerTimes(day, city),
-        site: new URL(this.tenant.absoluteUrl('/')).host,
-      })
+      this.saved.set(false);
+      // Après l'affichage : dessiner l'image ne doit pas retarder les heures sur un petit téléphone
+      afterIdle()
+        .then(() => {
+          if (cancelled) return null;
+          return drawPrayerImage({
+            dahira: this.dahira().name,
+            logoUrl: this.dahira().logoUrl,
+            city: city.name,
+            date: `${fmtWeekday(day)} ${fmtDate(day)}`,
+            day: prayerTimes(day, city),
+            site: new URL(this.tenant.absoluteUrl('/')).host,
+          });
+        })
         .then((blob) => {
-          if (cancelled) return;
-          const file = new File([blob], `heures-priere-${city.id}-${day}.png`, { type: 'image/png' });
+          if (cancelled || !blob) return;
+          const file = new File([blob], `heures-priere-${city.id}-${day}.png`, {
+            type: 'image/png',
+          });
           url = URL.createObjectURL(blob);
           this.image.set({ file, url });
         })
@@ -123,6 +140,7 @@ export default class PrayerPage {
     a.download = image.file.name;
     a.click();
     this.message.set('Image téléchargée.');
+    this.saved.set(true);
   }
 
   protected async share(): Promise<void> {

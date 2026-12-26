@@ -1,7 +1,30 @@
 <app-dark-hero>
   <div class="hero">
     <h1 class="hero__title">Heures de prière</h1>
-    <app-city-picker />
+    <div class="hero__tools">
+      <app-city-picker />
+      <!-- Téléphone : en haut, sinon on ne sait pas que l'image existe -->
+      <button
+        type="button"
+        class="btn btn--dark hero__icon"
+        data-track="image_priere"
+        [attr.aria-label]="saved() ? 'Image téléchargée' : 'Télécharger l’image'"
+        [disabled]="!image()"
+        (click)="download()"
+      >
+        <i class="ph" [class.ph-download-simple]="!saved()" [class.ph-check]="saved()" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn--outline hero__icon hero__icon--share"
+        data-track="partage_priere"
+        aria-label="Partager les heures"
+        [disabled]="!image()"
+        (click)="share()"
+      >
+        <i class="ph ph-share-network" aria-hidden="true"></i>
+      </button>
+    </div>
   </div>
 </app-dark-hero>
 
@@ -48,7 +71,7 @@
       <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
       Envoyer sur WhatsApp
     </button>
-    <button type="button" class="btn btn--outline action" data-track="image_priere" [disabled]="!image()" (click)="download()">
+    <button type="button" class="btn btn--outline action action--save" data-track="image_priere" [disabled]="!image()" (click)="download()">
       <i class="ph ph-download-simple" aria-hidden="true"></i>
       Télécharger l’image
     </button>

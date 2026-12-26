@@ -23,6 +23,34 @@
   }
 }
 
+.hero__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero__icon {
+  flex: none;
+  width: 52px;
+  min-height: 52px; // comme le lieu, à côté
+  padding: 0;
+
+  .ph {
+    font-size: 24px;
+  }
+
+  // Second choix : en contour, comme « Partager » sur les albums
+  &--share:not(:hover) {
+    background: var(--color-surface-card);
+  }
+
+  // Ordinateur : les boutons du bas sont déjà visibles sans défiler
+  @include m.desktop {
+    display: none;
+  }
+}
+
 .sheet {
   position: relative;
   display: flex;
@@ -63,6 +91,13 @@
 
   .ph {
     font-size: 28px;
+  }
+
+  // Téléphone : « Télécharger » est déjà en haut
+  &--save {
+    @include m.mobile-only {
+      display: none;
+    }
   }
 
   &--wa {

@@ -16,6 +16,11 @@
   font: 700 var(--fs-body-lg) / 1.2 var(--font-body);
   cursor: pointer;
 
+  @include m.mobile-only {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
   .ph {
     font-size: 20px;
   }
