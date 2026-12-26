@@ -160,6 +160,8 @@ export default class LessonPage {
   }
 
   private open(): void {
+    // Un texte ouvert depuis une leçon : on reviendra à la leçon
+    if (!this.from()) this.quiz.rememberTheme(this.theme());
     this.listening = false;
     this.stop();
     this.done.set(false);

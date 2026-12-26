@@ -74,6 +74,89 @@
   color: var(--color-text-secondary);
 }
 
+// ——— La suite : toute la carte se touche ———
+.go {
+  @include m.focus-ring;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  text-decoration: none;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  @include m.desktop {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+.go__top {
+  @include m.flex-row(var(--space-4));
+}
+
+.go__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-on-accent);
+  color: var(--color-accent);
+  font-size: 30px;
+}
+
+.go__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.go__name {
+  @include m.display(var(--fs-h2), 1.1);
+}
+
+.go__bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-on-accent) 22%, transparent);
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-on-accent);
+  }
+
+  @include m.desktop {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.go__btn {
+  @include m.btn-base(var(--btn-h-lg));
+  background: var(--color-on-accent);
+  color: var(--color-accent);
+  font-size: 20px;
+
+  @include m.desktop {
+    min-width: 260px;
+  }
+}
+
+.choose {
+  @include m.display(var(--fs-h2), 1.1);
+  margin: var(--space-7) 0 var(--space-4);
+}
+
 // ——— Groupes : une grande ligne à toucher, tout tient sur un écran de téléphone ———
 .groups {
   display: grid;

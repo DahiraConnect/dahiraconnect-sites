@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
 import { LessonLang, hasLesson } from '../../core/models';
 import { lessonLangs } from '../../core/utils/lesson';
+import { nextStep } from '../../core/utils/learn-path';
 import { plural } from '../../core/utils/plural';
 import { ThemeGroup, themeGroups } from '../../core/utils/theme-groups';
 import { Reveal } from '../../shared/motion/reveal.directive';
@@ -49,6 +50,10 @@ export default class LearnPage {
   private readonly listened = signal<ReadonlySet<string>>(new Set());
   protected readonly doneIn = (g: ThemeGroup) => g.themes.filter((t) => this.listened().has(t.id)).length;
 
+  protected readonly themeCount = computed(() => this.themes().length);
+  /** La suite, en un toucher. Avant de lire le téléphone : la première leçon */
+  protected readonly step = signal(nextStep(this.themes(), () => ({ heard: false, position: 0, played: false })));
+
   /** Langue des leçons et des quiz (français tant qu'on n'a rien choisi) */
   protected readonly language = signal<LessonLang>('fr');
   /** Langues proposées : français et arabe ; wolof dès qu'une leçon a ses enregistrements */
@@ -68,6 +73,7 @@ export default class LearnPage {
     afterNextRender(() => {
       this.language.set(this.quizService.preferredLessonLang());
       this.listened.set(new Set(this.themes().flatMap((t) => (this.quizService.lessonDone(t.id) ? [t.id] : []))));
+      this.step.set(this.quizService.nextStep());
       params.pipe(takeUntilDestroyed(destroyRef)).subscribe((p) => {
         this.slug.set(p.get('groupe') ?? '');
         window.scrollTo({ top: 0, behavior: 'instant' });

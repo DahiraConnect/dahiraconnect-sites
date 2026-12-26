@@ -549,6 +549,13 @@
   margin-top: var(--space-2);
 }
 
+// La suite : le geste principal, en premier
+.done__next {
+  width: 100%;
+  max-width: 420px;
+  min-height: var(--btn-h-lg);
+}
+
 .done__share {
   background: var(--color-brand);
   color: var(--color-on-brand);

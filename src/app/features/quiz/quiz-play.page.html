@@ -174,6 +174,21 @@
           @if (best() !== null) {
             <p class="done__best">{{ t()['best'] }} : {{ best() }}/{{ total() }}</p>
           }
+          <!-- Score faible : réécouter d'abord, la suite reste juste en dessous -->
+          @if (!celebrate() && lesson()) {
+            <a class="btn btn--dark done__next" [routerLink]="['/apprendre', d.id]">
+              <i class="ph ph-speaker-high" aria-hidden="true"></i>
+              {{ t()['relisten'] }}
+            </a>
+          }
+          @if (after(); as next) {
+            @if (next.state !== 'again') {
+              <a class="btn done__next" [class.btn--dark]="celebrate() || !lesson()" [class.btn--outline]="!celebrate() && lesson()" [routerLink]="[next.kind === 'quiz' ? '/quiz' : '/apprendre', next.theme.id]">
+                <i class="ph-fill ph-play" aria-hidden="true"></i>
+                {{ t()['continue'] }}{{ isAr() ? ': ' : ' : ' }}{{ afterTitle() }}
+              </a>
+            }
+          }
           <div class="done__actions">
             <a class="btn done__share" [href]="shareUrl()" target="_blank" rel="noopener">
               <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
@@ -183,7 +198,7 @@
               <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
               {{ t()['replay'] }}
             </button>
-            @if (lesson()) {
+            @if (celebrate() && lesson()) {
               <a class="btn btn--outline" [routerLink]="['/apprendre', d.id]">
                 <i class="ph ph-speaker-high" aria-hidden="true"></i>
                 {{ t()['relisten'] }}

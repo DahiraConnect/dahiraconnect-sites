@@ -32,6 +32,37 @@
 </app-dark-hero>
 
 <div class="sheet container">
+  @if (!group() && themeCount() > 1) {
+    @if (step(); as s) {
+      <!-- Un seul chemin : on touche, on apprend ; les thèmes restent en dessous pour choisir -->
+      <a class="go" [routerLink]="[s.kind === 'quiz' ? '/quiz' : '/apprendre', s.theme.id]" data-track="apprendre_continuer">
+        <span class="go__top">
+          <span class="go__icon" aria-hidden="true"><i class="ph {{ s.kind === 'quiz' ? 'ph-question' : 'ph-speaker-high' }}"></i></span>
+          <span class="go__body">
+            <span class="go__name">{{ s.theme.title }}</span>
+            <span class="go__meta">
+              @if (s.kind === 'quiz') {
+                Quiz · {{ plural(s.theme.questions.length, 'question') }}
+              } @else if (s.position) {
+                Carte {{ s.position + 1 }} sur {{ s.theme.lesson!.cards.length }}
+              } @else {
+                Leçon à écouter
+              }
+            </span>
+          </span>
+        </span>
+        @if (s.position) {
+          <span class="go__bar" aria-hidden="true"><span [style.width.%]="((s.position + 1) / s.theme.lesson!.cards.length) * 100"></span></span>
+        }
+        <span class="go__btn">
+          <i class="ph-fill ph-play" aria-hidden="true"></i>
+          {{ s.state === 'begin' ? 'Commencer' : s.state === 'again' ? 'Réécouter' : s.kind === 'quiz' ? 'Faire le quiz' : 'Continuer' }}
+        </span>
+      </a>
+      <h2 class="choose">Choisir un thème</h2>
+    }
+  }
+
   @if (groups().length > 1 && !group()) {
     <ul class="groups">
       @for (g of groups(); track g.slug) {

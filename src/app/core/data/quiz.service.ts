@@ -1,5 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { LessonLang, QuizLang, QuizTheme, hasLesson, hasQuiz } from '../models';
+import { LearnStep, nextStep } from '../utils/learn-path';
 import { TenantService } from '../tenant/tenant.service';
 
 const LANG_KEY = 'dc-langue';
@@ -79,6 +80,36 @@ export class QuizService {
     } catch {
       /* pas de stockage : on recommencera au début */
     }
+  }
+
+  /** Dernier thème ouvert : le bouton « Continuer » repart de là */
+  rememberTheme(themeId: string): void {
+    try {
+      localStorage.setItem(this.key('dernier'), themeId);
+    } catch {
+      /* pas de stockage : on repartira du début */
+    }
+  }
+
+  /**
+   * Quoi faire maintenant (à appeler dans le navigateur ; au rendu serveur : la première leçon).
+   * `finished` : thème qu'on vient de jouer, à ne pas proposer encore.
+   */
+  nextStep(finished?: string): LearnStep | null {
+    let last: string | null = null;
+    try {
+      last = localStorage.getItem(this.key('dernier'));
+    } catch {
+      /* pas de stockage */
+    }
+    return nextStep(
+      this.themes(),
+      (id) =>
+        id === finished
+          ? { heard: true, position: 0, played: true }
+          : { heard: this.lessonDone(id), position: this.lessonPosition(id), played: this.bestScore(id) !== null },
+      last,
+    );
   }
 
   /**

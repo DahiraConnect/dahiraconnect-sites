@@ -20,6 +20,7 @@ import { QuizLang, hasArabic, hasLesson } from '../../core/models';
 import { QUIZ_TEXT, SOURCE_AR } from './quiz-i18n';
 import { groupSlug } from '../../core/utils/theme-groups';
 import { TenantService } from '../../core/tenant/tenant.service';
+import { LearnStep } from '../../core/utils/learn-path';
 import { plural } from '../../core/utils/plural';
 import { PlayableQuestion, preparePlay, scoreMessage } from '../../core/utils/quiz';
 import { buildWaShare } from '../../core/utils/whatsapp';
@@ -114,6 +115,13 @@ export default class QuizPlayPage {
     return buildWaShare(text, this.tenant.absoluteUrl(`/quiz/${d.id}`));
   });
 
+  /** Quiz fini : la leçon suivante, en un toucher */
+  protected readonly after = signal<LearnStep | null>(null);
+  protected readonly afterTitle = computed(() => {
+    const next = this.after()?.theme;
+    return (this.isAr() ? next?.ar?.title : null) ?? next?.title ?? '';
+  });
+
   private readonly continueBtn = viewChild<ElementRef<HTMLElement>>('continueBtn');
   private readonly heading = viewChild<ElementRef<HTMLElement>>('questionHeading');
 
@@ -134,6 +142,7 @@ export default class QuizPlayPage {
   protected start(): void {
     const d = this.data();
     if (!d) return;
+    this.quiz.rememberTheme(this.theme());
     this.sound.preload();
     this.questions.set(preparePlay(d.questions, Math.random, !!d.keepOrder, this.lang()));
     this.picks.set(d.questions.map(() => null));
@@ -160,6 +169,7 @@ export default class QuizPlayPage {
       this.quiz.saveScore(this.theme(), this.score());
       this.best.set(this.quiz.bestScore(this.theme()));
       this.step.set('done');
+      this.after.set(this.quiz.nextStep(this.theme()));
       this.countUp();
       // Bon score (au moins la moitié) : salve d'applaudissements
       if (this.celebrate()) this.sound.cheer();
