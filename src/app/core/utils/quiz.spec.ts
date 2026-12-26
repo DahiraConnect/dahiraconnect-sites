@@ -55,6 +55,6 @@ describe('quiz', () => {
     expect(scoreMessage(8, 8)).toBe('Sans faute, bravo !');
     expect(scoreMessage(6, 8)).toBe('Très bien !');
     expect(scoreMessage(4, 8)).toContain('Bien joué');
-    expect(scoreMessage(1, 8)).toContain('Continuez');
+    expect(scoreMessage(1, 8)).toContain('Écoutez encore');
   });
 });

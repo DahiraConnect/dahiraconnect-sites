@@ -14,6 +14,10 @@
   }
 }
 
+.hero__top {
+  @include m.hero-top;
+}
+
 .hero__back {
   @include m.back-button;
 }
@@ -35,15 +39,19 @@
 
 .progress {
   @include m.progress;
+
+  // Même largeur que la carte en dessous (sans le panneau de droite)
+  @include m.desktop {
+    max-width: calc(100% - 320px - var(--space-8));
+  }
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-6) var(--space-3) var(--space-11);
+  position: relative;
+  padding: var(--space-7) var(--space-3) var(--space-11);
 
   @include m.desktop {
-    margin-top: -64px;
-    padding: 64px var(--gutter) 112px;
+    padding: var(--space-6) var(--gutter) 112px;
   }
 }
 
@@ -222,12 +230,6 @@
   }
 }
 
-// Choix de la langue : Français, العربية, Wolof (selon ce qui existe)
-.lang {
-  align-self: center;
-  width: fit-content;
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -242,6 +244,8 @@
   text-align: center;
 
   @include m.desktop {
+    // Alignée sur le titre
+    max-width: none;
     padding: var(--space-10);
   }
 }
@@ -265,6 +269,7 @@
 
 .card__title {
   @include m.display(26px, 1.2);
+  text-wrap: balance;
   outline: none;
 
   @include m.desktop {
@@ -289,8 +294,9 @@
   padding: 0 var(--space-6);
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-primary);
+  // Le geste principal de la page : bouton plein
+  background: var(--color-primary);
+  color: var(--color-surface-card);
   font-size: 20px;
   font-weight: 700;
   cursor: pointer;
@@ -303,7 +309,7 @@
   }
 
   &:hover {
-    background: var(--color-surface-muted);
+    background: var(--color-primary-mid);
   }
 
   &:active {
@@ -311,8 +317,8 @@
   }
 
   &.is-on {
-    background: var(--color-primary);
-    color: var(--color-text-on-dark);
+    background: var(--color-surface);
+    color: var(--color-primary);
   }
 }
 
@@ -359,6 +365,20 @@
     flex: 1;
     min-height: var(--btn-h);
   }
+
+  // Ordinateur : « Suivant » toujours à droite, même taille
+  @include m.desktop {
+    justify-content: space-between;
+    max-width: none;
+
+    .btn {
+      flex: 0 0 220px;
+    }
+
+    .steps__next {
+      margin-left: auto;
+    }
+  }
 }
 
 // ——— Fin de la leçon ———
@@ -368,8 +388,8 @@
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-gold-line);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 44px;
 }
 
@@ -387,12 +407,13 @@
 .end__share,
 .panel__share {
   gap: var(--space-2);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  background: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--color-border);
 
   &:hover {
-    color: var(--color-on-brand);
-    filter: brightness(1.08);
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
   }
 
   .ph {

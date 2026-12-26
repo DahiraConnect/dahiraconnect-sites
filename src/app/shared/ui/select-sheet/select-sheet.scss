@@ -62,6 +62,11 @@
   cursor: pointer;
   transition: background-color var(--transition-base);
 
+  @media (max-width: 767px) {
+    min-width: 64px;
+    padding: 0 10px;
+  }
+
   &[lang='ar'] {
     font-family: var(--font-arabic-text);
     font-size: 22px;
@@ -69,7 +74,7 @@
 
   &[aria-pressed='true'] {
     background: var(--color-primary);
-    color: var(--color-text-on-dark);
+    color: var(--color-surface-card);
   }
 }
 

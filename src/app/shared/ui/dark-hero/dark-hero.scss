@@ -1,9 +1,10 @@
 @use 'styles/mixins' as m;
 
 :host {
-  @include m.dark-hero;
   display: block;
   overflow: hidden;
+
+  @include m.dark-hero;
 
   @include m.desktop {
     padding-top: var(--space-11);
@@ -11,17 +12,36 @@
   }
 }
 
+// Pages intérieures : un seul fond du haut en bas, le contenu suit le titre
+// Contour de focus visible sur la couleur principale
+:host(:not(.is-light)) {
+  --focus-ring-color: var(--color-text-on-dark);
+}
+
 :host(.is-light) {
   @include m.light-zone;
+  background: var(--color-surface);
+  // Place pour le bas des lettres (g, p, j)
+  padding-bottom: var(--space-3);
 }
 
 .dark-hero__inner {
   position: relative;
 }
 
-// Photo de fond : le motif s'efface, un voile sombre (plus dense en bas) garde le texte lisible
-:host(.dark-hero--photo)::before {
-  display: none;
+// Une seule grande étoile, coupée par le bord, sous le menu. Ordinateur seulement :
+// sur téléphone, elle passerait derrière le texte.
+@include m.desktop {
+  :host(.dark-hero--star)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    background: url('/assets/patterns/star-large.svg') right var(--star-right, -120px) top
+      calc(var(--header-h) + 24px) / 440px no-repeat;
+    pointer-events: none;
+  }
 }
 
 .dark-hero__photo {
@@ -92,11 +112,11 @@
 
   &:hover {
     color: var(--color-text-on-dark);
-    background: rgb(244 239 227 / 0.1);
+    background: rgb(255 255 255 / 0.1);
   }
 
   &:active {
-    background: rgb(244 239 227 / 0.18);
+    background: rgb(255 255 255 / 0.18);
   }
 }
 

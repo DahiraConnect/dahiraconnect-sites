@@ -19,7 +19,7 @@
 }
 
 :host(.arch--blue) {
-  background: var(--color-accent-blue);
+  background: var(--color-primary);
 }
 
 :host(.arch--sage) {
@@ -28,6 +28,8 @@
 
 img {
   object-fit: cover;
+  // Les visages sont en haut des photos : on ne les coupe pas
+  object-position: 50% 15%;
   z-index: 0;
   transition: transform 1.2s var(--ease-out);
 }

@@ -26,7 +26,7 @@ export function buildManifest(profil: Dahira) {
     logoUrl: profil.logoUrl || '/assets/logo-attente.svg',
   };
   const icons = tenantIconBase(dahira.slug);
-  const primary = dahira.theme['color-primary'] ?? '#0A3A1B';
+  const primary = dahira.theme['color-primary'] ?? '#125C38';
   return {
     id: '/',
     name: dahira.name,

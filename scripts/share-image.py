@@ -1,6 +1,6 @@
 """Image de partage par défaut d'un dahira (aperçu WhatsApp / Facebook), 1200 × 630.
 
-Fond vert profond + motif étoilé or discret, logo dans un anneau, nom, devise et adresse du site.
+Fond de la couleur principale + motif étoilé discret, logo dans un anneau, nom, devise et adresse du site.
 Usage : python3 scripts/share-image.py [slug]   (nécessite Pillow, fonttools, brotli)
 Écrit src/assets/tenants/<slug>/partage.jpg
 """
@@ -17,9 +17,9 @@ slug = sys.argv[1] if len(sys.argv) > 1 else 'moutahabina'
 tenant = json.loads((ROOT / 'src/assets/mock/tenant.json').read_text())
 theme = tenant.get('theme') or {}
 PRIMARY = theme.get('color-primary', '#0A3A1B')
-GOLD = theme.get('color-gold', '#E2B743')
-IVORY = '#F4EFE3'
-SOFT = '#CFE0D3'
+GOLD = theme.get('color-accent') or theme.get('color-gold', '#E2B743')
+IVORY = '#FFFFFF'
+SOFT = '#DBE9DF'
 W, H = 1200, 630
 
 

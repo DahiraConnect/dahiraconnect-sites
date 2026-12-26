@@ -10,16 +10,19 @@
   "slug": "moutahabina",
   "motto": "S'aimer pour Dieu, servir ensemble.",
   "theme": {
-    "color-gold": "#E2B743",
-    "color-brand": "#1BB13E",
-    "color-primary": "#0A3A1B",
-    "color-on-brand": "#072612",
-    "color-gold-line": "#D7AE40",
-    "color-gold-text": "#796224",
-    "focus-ring-color": "#A38430",
-    "color-primary-mid": "#275236",
-    "color-primary-deep": "#072612",
-    "color-text-primary": "#0A3A1B"
+    "color-primary": "#125C38",
+    "color-primary-deep": "#0C3C24",
+    "color-primary-mid": "#2E7050",
+    "color-text-primary": "#051C11",
+    "color-brand": "#17804A",
+    "color-on-brand": "#FFFFFF",
+    "color-accent": "#F2C24B",
+    "color-accent-deep": "#0C3C24",
+    "color-on-accent": "#0C3C24",
+    "color-gold": "#FBEDC9",
+    "color-gold-line": "#F8DD9C",
+    "color-gold-text": "#125C38",
+    "focus-ring-color": "#125C38"
   },
   "social": [
     {

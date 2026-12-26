@@ -4,14 +4,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: 18px 22px 0;
+  padding: var(--space-4) var(--gutter) 0;
 
   @include m.desktop {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     align-items: end;
     gap: var(--space-10);
-    padding: var(--space-10) var(--gutter) 0;
+    padding: var(--space-6) var(--gutter) 0;
   }
 }
 
@@ -24,11 +24,7 @@
 
 .hero__title {
   @include m.display(var(--fs-hero), var(--lh-tight));
-  max-width: 11ch;
-
-  @include m.desktop {
-    font-size: 80px;
-  }
+  max-width: 18ch;
 }
 
 .hero__arabic {
@@ -48,12 +44,11 @@
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-9) 0 var(--space-10);
+  position: relative;
+  padding: var(--space-7) 0 var(--space-10);
 
   @include m.desktop {
-    margin-top: -64px;
-    padding: 72px 0 96px;
+    padding: var(--space-10) 0 96px;
   }
 }
 
@@ -80,7 +75,7 @@
   }
 
   &--padded {
-    padding-inline: 22px;
+    padding-inline: var(--gutter);
 
     @include m.desktop {
       padding-inline: var(--gutter) 0;
@@ -99,7 +94,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: var(--space-1) var(--space-4);
-  padding-inline: 22px;
+  padding-inline: var(--gutter);
 
   @include m.desktop {
     padding-inline: var(--gutter);
@@ -134,8 +129,8 @@
   gap: var(--space-5);
   padding: var(--space-6) var(--space-5);
   border-radius: 30px;
-  background: var(--color-primary);
-  color: var(--color-text-on-dark);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 
   @include m.desktop {
     flex-direction: column;
@@ -163,7 +158,7 @@
 }
 
 .guide__overline {
-  color: var(--color-gold-line);
+  color: inherit;
 }
 
 .guide__name {
@@ -179,8 +174,8 @@
   @include m.btn-base(var(--tap-min));
   margin-top: var(--space-2);
   padding: 0 var(--space-5);
-  background: var(--color-surface);
-  color: var(--color-primary);
+  background: var(--color-on-accent);
+  color: var(--color-accent);
   font-size: var(--fs-body);
 
   .ph {
@@ -189,7 +184,7 @@
   }
 
   &:hover {
-    color: var(--color-primary);
+    color: var(--color-accent-deep);
     background: var(--color-gold);
 
     .ph {
@@ -277,7 +272,7 @@
   @include m.h-scroll;
 
   & {
-    padding-inline: 22px;
+    padding-inline: var(--gutter);
   }
 
   @include m.desktop {

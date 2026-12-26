@@ -1,10 +1,24 @@
 @if (data(); as d) {
   <app-dark-hero>
     <div class="hero">
-      <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }" [attr.lang]="lang()" [attr.dir]="isAr() ? 'rtl' : null">
-        <i class="ph {{ isAr() ? 'ph-arrow-right' : 'ph-arrow-left' }}" aria-hidden="true"></i>
-        {{ t()['back'] }}
-      </a>
+      <div class="hero__top">
+        <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }" [attr.lang]="lang()" [attr.dir]="isAr() ? 'rtl' : null">
+          <i class="ph {{ isAr() ? 'ph-arrow-right' : 'ph-arrow-left' }}" aria-hidden="true"></i>
+          {{ t()['back'] }}
+        </a>
+        @if (step() === 'intro' && arabicAvailable()) {
+          <app-select-sheet
+            class="lang"
+            heading="Langue"
+            [label]="t()['language']"
+            icon="ph-globe-simple"
+            [light]="true"
+            [options]="langOptions"
+            [value]="lang()"
+            (picked)="setLang($any($event))"
+          />
+        }
+      </div>
       <h1 class="hero__title" [attr.lang]="lang()" [attr.dir]="isAr() ? 'rtl' : null">{{ title() }}</h1>
       @if (step() === 'question') {
         <div class="progress">
@@ -28,18 +42,6 @@
       @case ('intro') {
         <section class="card intro">
           <span class="intro__icon" aria-hidden="true"><i class="ph {{ d.icon || 'ph-question' }}"></i></span>
-          @if (arabicAvailable()) {
-            <app-select-sheet
-              class="lang"
-              heading="Langue"
-              [label]="t()['language']"
-              icon="ph-globe-simple"
-              [light]="true"
-              [options]="langOptions"
-              [value]="lang()"
-              (picked)="setLang($any($event))"
-            />
-          }
           <p class="intro__desc">{{ description() }}</p>
           <ol class="intro__how">
             <li><i class="ph ph-hand-tap" aria-hidden="true"></i> {{ t()['how1'] }}</li>

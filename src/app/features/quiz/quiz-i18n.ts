@@ -3,9 +3,9 @@ import { QuizLang } from '../../core/models';
 /** Libellés de l'écran de jeu, en français et en arabe. */
 export const QUIZ_TEXT: Record<QuizLang, Record<string, string>> = {
   fr: {
-    back: 'Tous les thèmes',
+    back: 'Thèmes',
     how1: 'Touchez la bonne réponse.',
-    how2: 'Vous voyez tout de suite si c’est juste.',
+    how2: 'Vous voyez si c’est juste.',
     how3: 'Touchez « Continuer ».',
     question: 'question',
     questions: 'questions',
@@ -27,11 +27,11 @@ export const QUIZ_TEXT: Record<QuizLang, Record<string, string>> = {
     soundOn: 'Son',
     soundOff: 'Muet',
     soundLabel: 'Couper ou remettre le son',
-    lesson: 'Écouter la leçon d’abord',
+    lesson: 'Écouter la leçon',
     relisten: 'Réécouter la leçon',
   },
   ar: {
-    back: 'كل المواضيع',
+    back: 'المواضيع',
     how1: 'المس الإجابة الصحيحة.',
     how2: 'تعرف فورا إن كانت صحيحة.',
     how3: 'المس «استمر».',

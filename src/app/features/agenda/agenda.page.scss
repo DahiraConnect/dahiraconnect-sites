@@ -4,22 +4,18 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 18px var(--gutter) 0;
+  padding: var(--space-4) var(--gutter) 0;
 
   @include m.desktop {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    padding-top: var(--space-10);
+    padding-top: var(--space-6);
   }
 }
 
 .hero__title {
-  @include m.display(var(--fs-hero-xl), 0.95);
-
-  @include m.desktop {
-    font-size: 96px;
-  }
+  @include m.display(var(--fs-hero), var(--lh-tight));
 }
 
 .hero__chips {
@@ -33,27 +29,21 @@
 }
 
 .content {
-  padding-bottom: var(--space-10);
+  padding: var(--space-7) 0 var(--space-10);
 
   @include m.desktop {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: 56px;
-    padding: 0 var(--gutter) 96px;
-  }
-}
-
-.content__main {
-  @include m.desktop {
-    margin-top: -80px;
+    padding: var(--space-10) var(--gutter) 96px;
   }
 }
 
 .content__feature {
   position: relative;
   display: block;
-  margin: -40px var(--space-4) 0;
+  margin: 0 var(--space-4);
 
   @include m.desktop {
     margin: 0;
@@ -75,7 +65,7 @@
   display: grid;
   justify-items: center;
   gap: var(--space-2);
-  margin: var(--space-6) var(--gutter) 0;
+  margin: 0 var(--gutter);
   padding: var(--space-8) var(--space-5);
   border-radius: var(--radius-card);
   background: var(--color-surface-card);
@@ -89,8 +79,7 @@
   }
 
   @include m.desktop {
-    // Annule la remontée de la colonne, prévue pour la carte d'un événement
-    margin: calc(80px + var(--space-6)) 0 0;
+    margin: 0;
   }
 }
 
@@ -175,7 +164,7 @@
   margin: var(--space-8) var(--gutter) 0;
 
   @include m.desktop {
-    margin: var(--space-6) 0 0;
+    margin: 0;
   }
 }
 

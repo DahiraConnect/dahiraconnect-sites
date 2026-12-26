@@ -12,6 +12,10 @@
         {{ index()! + 1 }} / {{ photos().length }}
       }
     </p>
+    <button type="button" class="lightbox__save" (click)="download()">
+      <i class="ph ph-download-simple" aria-hidden="true"></i>
+      Télécharger
+    </button>
     <button type="button" class="lightbox__btn" (click)="index.set(null)" aria-label="Fermer">
       <i class="ph ph-x" aria-hidden="true"></i>
     </button>

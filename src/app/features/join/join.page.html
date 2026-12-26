@@ -10,7 +10,7 @@
     />
     <div class="hero__text">
       <h1 class="hero__title rise" style="--i: 0">Rejoignez<br />la famille.</h1>
-      <p class="hero__lead rise" style="--i: 1">{{ content().intro || 'Écrivez-nous : nous vous répondrons.' }}</p>
+      <p class="hero__lead rise" style="--i: 1">{{ content().intro || 'Écrivez-nous sur WhatsApp.' }}</p>
       <app-wa-button class="hero__cta rise" style="--i: 2" size="lg" />
       @if (tel()) {
         <a class="btn btn--on-dark hero__call rise" style="--i: 3" [href]="tel()">
@@ -31,7 +31,7 @@
           <blockquote class="chat__bubble">{{ dahira().join.prefilledMessage }}</blockquote>
           <figcaption class="chat__hint">
             <i class="ph ph-check" aria-hidden="true"></i>
-            Il suffit d'appuyer sur Envoyer
+            Appuyez sur Envoyer
           </figcaption>
         </figure>
       </section>
@@ -52,8 +52,8 @@
       <a class="charter-link" routerLink="/le-dahira/charte">
         <i class="ph ph-scroll" aria-hidden="true"></i>
         <span>
-          <strong>Lire la charte du dahira</strong>
-          <span>Nos engagements et le déroulement d'une soirée.</span>
+          <strong>Lire la charte</strong>
+          <span>Nos règles de vie</span>
         </span>
         <i class="ph ph-arrow-right" aria-hidden="true"></i>
       </a>
@@ -65,7 +65,6 @@
   @if (dahira().social?.length) {
     <section class="block block--social" aria-labelledby="social-title" appReveal>
       <h2 id="social-title" class="block__title">Suivez-nous aussi</h2>
-      <p class="block__intro">Nos vidéos, récitals et annonces sur les réseaux sociaux.</p>
       <app-social-links variant="list" tone="light" />
     </section>
   }

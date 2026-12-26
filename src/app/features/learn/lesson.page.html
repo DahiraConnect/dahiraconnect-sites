@@ -1,10 +1,24 @@
 @if (data(); as d) {
   <app-dark-hero>
     <div class="hero" [class.is-switching]="switching()">
-      <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">
-        <i class="ph ph-arrow-left" aria-hidden="true"></i>
-        {{ t().back }}
-      </a>
+      <div class="hero__top">
+        <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">
+          <i class="ph ph-arrow-left" aria-hidden="true"></i>
+          {{ t().back }}
+        </a>
+        @if (!recite() && langs().length > 1) {
+          <app-select-sheet
+            class="lang"
+            heading="Langue"
+            [label]="t().language"
+            icon="ph-globe-simple"
+            [light]="true"
+            [options]="langOptions()"
+            [value]="lang()"
+            (picked)="setLang($any($event))"
+          />
+        }
+      </div>
       <h1 class="hero__title" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">{{ title() }}</h1>
       @if (!recite()) {
         <div class="progress">
@@ -40,19 +54,6 @@
     <div class="sheet container" [class.is-ar]="isAr()" [class.is-switching]="switching()">
       <div class="layout">
         <div class="main">
-          @if (langs().length > 1) {
-            <app-select-sheet
-              class="lang"
-              heading="Langue"
-              [label]="t().language"
-              icon="ph-globe-simple"
-              [light]="true"
-              [options]="langOptions()"
-              [value]="lang()"
-              (picked)="setLang($any($event))"
-            />
-          }
-
           @if (resumed() && !done()) {
             <p class="resume" role="status">
               <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>
@@ -89,7 +90,7 @@
                     {{ t().previous }}
                   </button>
                 }
-                <button type="button" class="btn btn--dark steps__next" (click)="next()">
+                <button type="button" class="btn btn--outline steps__next" (click)="next()">
                   {{ t().next }}
                   <i class="ph ph-arrow-right" aria-hidden="true"></i>
                 </button>

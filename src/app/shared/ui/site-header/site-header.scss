@@ -9,6 +9,18 @@
     top: 0;
     z-index: 60;
     view-transition-name: site-header;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+}
+
+// On descend : le menu laisse la place ; on remonte : il revient
+:host(.is-hidden) {
+  transform: translateY(-120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
   }
 }
 
@@ -111,7 +123,7 @@
     bottom: 6px;
     height: 2px;
     border-radius: 2px;
-    background: var(--color-gold);
+    background: var(--color-primary);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-base) var(--ease-out);
@@ -209,6 +221,40 @@
   &:active {
     background: color-mix(in srgb, currentcolor 26%, transparent);
   }
+}
+
+// Traditionnel : une pilule posée sur le haut de page, qui reste visible au défilement
+:host([data-layout='traditionnel']) {
+  @include m.desktop {
+    padding: 12px var(--gutter) 0;
+    // Le haut de page passe dessous (voir _themes.scss)
+    margin-bottom: calc(-1 * var(--header-h));
+    pointer-events: none;
+  }
+
+  .header {
+    max-width: calc(var(--container-max) - 2 * var(--gutter) + 2 * var(--space-6));
+    margin-inline: auto;
+    border-radius: var(--radius-pill);
+    // Blanc sur les pages crème, ivoire sur le vert de l'accueil (voir _themes.scss)
+    background: var(--header-bg, var(--color-surface-card));
+    box-shadow: 0 4px 20px rgb(16 28 20 / 0.07);
+    pointer-events: auto;
+  }
+
+  .header__inner {
+    height: 64px;
+    padding-inline: var(--space-4) var(--space-2);
+  }
+
+  .header__pray {
+    box-shadow: none;
+  }
+}
+
+:host([data-layout='traditionnel'].is-scrolled) .header {
+  background: var(--header-bg, var(--color-surface-card));
+  box-shadow: var(--shadow-float);
 }
 
 // Solennel : logo et nom complet centrés, menu sur une deuxième ligne

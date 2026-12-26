@@ -17,10 +17,6 @@
 
 .hero__title {
   @include m.display(var(--fs-hero), var(--lh-tight));
-
-  @include m.desktop {
-    font-size: 80px;
-  }
 }
 
 .hero__lead {
@@ -71,12 +67,11 @@
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-8) 0 var(--space-11);
+  position: relative;
+  padding: var(--space-7) 0 var(--space-11);
 
   @include m.desktop {
-    margin-top: -64px;
-    padding: 64px var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) 112px;
   }
 }
 

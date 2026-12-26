@@ -58,7 +58,7 @@ function action(id: HeroAction, dahira: Pick<Dahira, 'join' | 'contact'>, ctx: H
         ? { id, label: 'Soutenir le dahira', link: '/', fragment: 'soutenir', icon: 'ph-hand-heart' }
         : null;
     case 'apprendre':
-      return ctx.hasQuiz ? { id, label: 'Apprendre', link: '/apprendre', icon: 'ph-speaker-high' } : null;
+      return ctx.hasQuiz ? { id, label: 'Écouter une leçon', link: '/apprendre', icon: 'ph-speaker-high' } : null;
     case 'appeler': {
       const href = callHref(dahira);
       return href ? { id, label: 'Appeler', href, icon: 'ph-phone' } : null;
@@ -69,7 +69,8 @@ function action(id: HeroAction, dahira: Pick<Dahira, 'join' | 'contact'>, ctx: H
 /**
  * Haut de page de l'accueil tel qu'il sera affiché. Un choix impossible retombe sur un choix sûr :
  * pas de photo → Médaillon (ou Simple sans logo), pas de rendez-vous à venir → idem,
- * bouton sans destination → retiré, aucun bouton → « Nous rejoindre ».
+ * bouton sans destination → retiré, aucun bouton → « Écouter une leçon » (« Rejoindre » est déjà
+ * dans le menu), ou « Nous rejoindre » si le dahira n'a pas de leçon.
  */
 export function homeHero(
   dahira: Pick<Dahira, 'apparence' | 'logoUrl' | 'join' | 'contact'>,
@@ -100,6 +101,6 @@ export function homeHero(
     model,
     photo: PHOTO_MODELS.includes(model) && url ? { url, alt: settings.photo?.alt ?? '' } : undefined,
     position: settings.position ?? 'bas',
-    actions: actions.length ? actions : [action('rejoindre', dahira, ctx)!],
+    actions: actions.length ? actions : [(action('apprendre', dahira, ctx) ?? action('rejoindre', dahira, ctx))!],
   };
 }

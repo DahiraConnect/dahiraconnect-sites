@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AlbumService } from '../../core/data/album.service';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { fmtDate } from '../../core/utils/dates';
+import { downloadAll } from '../../core/utils/download-image';
 import { buildWaShare } from '../../core/utils/whatsapp';
 import { ArchPhoto } from '../../shared/ui/arch-photo/arch-photo';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
@@ -47,6 +48,35 @@ export default class AlbumPage {
   });
   /** Photo ouverte dans la visionneuse (null = fermée) */
   protected readonly viewing = signal<number | null>(null);
+  /** Téléchargement de tout l'album : photos déjà prêtes (null = rien en cours) */
+  protected readonly saving = signal<number | null>(null);
+  protected readonly saveNote = signal('');
+  /** iPhone : photos prêtes, à enregistrer d'un seul geste */
+  protected readonly ready = signal<File[]>([]);
+
+  protected async saveAll(): Promise<void> {
+    const a = this.data();
+    if (!a || this.saving() !== null) return;
+    this.saveNote.set('');
+    this.saving.set(0);
+    const urls = this.photos().map((p) => p.url);
+    const { files, failed } = await downloadAll(urls, a.title, (n) => this.saving.set(n));
+    this.saving.set(null);
+    this.ready.set(files);
+    if (failed === urls.length) this.saveNote.set('Pas de connexion. Réessayez.');
+    else if (failed) this.saveNote.set(`${failed} photo${failed > 1 ? 's' : ''} en moins. Réessayez.`);
+    else if (!files.length) this.saveNote.set('Photos enregistrées.');
+  }
+
+  protected async saveReady(): Promise<void> {
+    try {
+      await navigator.share({ files: this.ready() });
+      this.ready.set([]);
+    } catch {
+      // Fenêtre fermée : le bouton reste, on peut recommencer
+    }
+  }
+
   /** Albums voisins pour continuer la visite */
   protected readonly others = computed(() =>
     this.albums

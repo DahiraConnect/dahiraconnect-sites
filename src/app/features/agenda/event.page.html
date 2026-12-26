@@ -34,6 +34,12 @@
               </li>
             }
           </ul>
+          @if (images().length === 1) {
+            <button type="button" class="btn btn--outline media__save" (click)="saveImage(images()[0].url, e.title)">
+              <i class="ph ph-download-simple" aria-hidden="true"></i>
+              Télécharger l'image
+            </button>
+          }
         </section>
         <app-lightbox [photos]="images()" [title]="e.title" [(index)]="viewing" />
       }

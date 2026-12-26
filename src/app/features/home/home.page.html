@@ -16,13 +16,13 @@
         @if (a.id === 'rejoindre') {
           <app-wa-button [variant]="first ? 'brand' : 'light'" label="Nous rejoindre" />
         } @else if (a.href) {
-          <a class="btn" [class.btn--gold]="first" [class.btn--on-dark]="!first" [href]="a.href">
+          <a class="btn" [class.btn--light]="first" [class.btn--on-dark]="!first" [href]="a.href">
             <i class="ph {{ a.icon }}" aria-hidden="true"></i>{{ a.label }}
           </a>
         } @else {
           <a
             class="btn"
-            [class.btn--gold]="first"
+            [class.btn--light]="first"
             [class.btn--on-dark]="!first"
             [routerLink]="a.link"
             [fragment]="a.fragment"
@@ -76,7 +76,7 @@
   }
   @default {
     <!-- Médaillon (l'accueil d'origine) et Prochain rendez-vous -->
-    <app-dark-hero green>
+    <app-dark-hero green [star]="!heroEvent()">
       <div class="hero">
         @if (!heroEvent()) {
           <app-medallion
@@ -130,7 +130,7 @@
             <app-section-heading class="next__head" headingId="next-title" title="Prochain rendez-vous" />
             <div class="next__empty">
               <i class="ph ph-calendar-blank" aria-hidden="true"></i>
-              <p>Aucun rendez-vous annoncé pour le moment.</p>
+              <p>Pas de rendez-vous pour le moment.</p>
               <a class="link-more" routerLink="/agenda" fragment="rappels">Être prévenu&nbsp;<span aria-hidden="true">→</span></a>
             </div>
           </section>
@@ -189,7 +189,7 @@
               <span class="quiz__icon" aria-hidden="true"><i class="ph ph-speaker-high"></i></span>
               <div>
                 <h2 id="quiz-title" class="quiz__title">Apprendre</h2>
-                <p class="quiz__text">Des leçons courtes à écouter, en français et en arabe.</p>
+                <p class="quiz__text">En français et en arabe.</p>
               </div>
             </div>
             <a class="btn btn--light quiz__play" routerLink="/apprendre">

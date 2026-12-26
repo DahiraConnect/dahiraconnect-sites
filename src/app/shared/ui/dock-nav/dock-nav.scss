@@ -21,6 +21,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   border-radius: var(--radius-pill);
+  --focus-ring-color: var(--color-text-on-dark);
   background: var(--color-primary-deep);
   background: color-mix(in srgb, var(--color-primary-deep) 94%, transparent);
   backdrop-filter: blur(12px);
@@ -61,7 +62,7 @@
   }
 
   &.is-active {
-    color: var(--color-brand);
+    color: var(--color-text-on-dark);
     font-weight: 700;
 
     > .ph {

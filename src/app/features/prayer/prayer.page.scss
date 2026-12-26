@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: var(--space-2) var(--gutter) 0;
+  padding: var(--space-4) var(--gutter) 0;
 
   @include m.desktop {
     flex-direction: row;
@@ -15,19 +15,20 @@
 }
 
 .hero__title {
-  @include m.display(34px, 1.05);
+  @include m.display(var(--fs-hero), var(--lh-tight));
 
-  @include m.desktop {
-    font-size: 52px;
+  // Sur une ligne au téléphone : l'heure doit se voir sans défiler
+  @media (max-width: 767px) {
+    font-size: 34px;
   }
 }
 
 .sheet {
-  @include m.overlap-sheet;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: var(--space-5) var(--gutter) var(--space-10);
+  padding: var(--space-7) var(--gutter) var(--space-10);
 
   // Prochaine prière et partage à gauche, toutes les heures à droite
   @include m.desktop {

@@ -8,8 +8,8 @@ import {
   viewChild,
 } from '@angular/core';
 
-/** Couleurs de la charte : or, vert vif, vert profond, ivoire */
-const COLORS = ['#E2B743', '#1BB13E', '#0A3A1B', '#F4EFE3', '#D9B24C'];
+/** Couleurs de la charte : verts du logo et blanc */
+const COLORS = ['#125C38', '#1BB13E', '#F2C24B', '#FFFFFF', '#FBEDC9'];
 
 interface Piece {
   x: number;

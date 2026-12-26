@@ -147,6 +147,6 @@ export default class PrayerPage {
       'noopener',
     );
     this.download();
-    this.message.set('L’image est téléchargée : ajoutez-la à votre message WhatsApp.');
+    this.message.set('Image enregistrée. Ajoutez-la sur WhatsApp.');
   }
 }

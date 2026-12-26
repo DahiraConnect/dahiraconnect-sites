@@ -35,7 +35,7 @@ export class NotifyOptin {
       return {
         url: channel,
         track: 'suivre_chaine',
-        text: 'Suivez la chaîne WhatsApp du dahira : chaque rendez-vous y est annoncé.',
+        text: 'Recevez les dates sur WhatsApp.',
         button: 'Suivre la chaîne',
       };
     }
@@ -43,14 +43,14 @@ export class NotifyOptin {
       return {
         url: d.join.groupInviteUrl,
         track: 'rejoindre_groupe',
-        text: 'Entrez dans le groupe WhatsApp du dahira : les rendez-vous y sont annoncés.',
+        text: 'Recevez les dates sur WhatsApp.',
         button: 'Entrer dans le groupe',
       };
     }
     return {
       url: buildWaLink(d.join.whatsappNumber, 'Assalamou aleykoum, je voudrais recevoir les annonces du dahira.'),
       track: 'demande_annonces',
-      text: 'Écrivez-nous sur WhatsApp : nous vous enverrons les annonces des rendez-vous.',
+      text: 'Recevez les dates sur WhatsApp.',
       button: 'Recevoir les annonces',
     };
   });

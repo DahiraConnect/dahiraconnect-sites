@@ -15,9 +15,9 @@ import { ThemeCard } from './theme-card/theme-card';
 
 /** Confirmation après le choix, dans la langue choisie */
 const LANG_NOTES: Record<LessonLang, string> = {
-  fr: 'Les leçons et les quiz s’ouvriront en français.',
-  ar: 'ستُفتح الدروس والاختبارات بالعربية.',
-  wo: 'Les leçons s’ouvriront en wolof (à écouter).',
+  fr: 'Leçons en français.',
+  ar: 'الدروس بالعربية.',
+  wo: 'Leçons en wolof.',
 };
 
 /**

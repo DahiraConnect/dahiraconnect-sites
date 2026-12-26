@@ -47,7 +47,7 @@ export function preparePlay(
 }
 
 const MESSAGES: Record<QuizLang, [string, string, string, string]> = {
-  fr: ['Sans faute, bravo !', 'Très bien !', 'Bien joué, encore un effort.', 'Continuez d’apprendre, vous ferez mieux la prochaine fois.'],
+  fr: ['Sans faute, bravo !', 'Très bien !', 'Bien joué !', 'Écoutez encore la leçon.'],
   ar: ['ممتاز، بلا خطأ!', 'أحسنت!', 'جيد، واصل الجهد.', 'واصل التعلم، وستتحسن في المرة القادمة.'],
 };
 

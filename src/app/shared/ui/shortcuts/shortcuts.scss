@@ -55,8 +55,8 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--color-surface-muted);
-  color: var(--color-gold-text);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 26px;
 }
 
@@ -85,8 +85,8 @@
 
 .shortcut__photo {
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-sm);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   object-fit: cover;
 }

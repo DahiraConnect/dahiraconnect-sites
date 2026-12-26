@@ -10,12 +10,28 @@
           <h1 class="hero__title rise" style="--i: 0">{{ a.title }}</h1>
           <p class="hero__meta rise" style="--i: 1">{{ meta() }}</p>
         </div>
-        <a class="btn btn--light btn--sm hero__share rise" style="--i: 2" [href]="shareUrl()" target="_blank" rel="noopener">
-          <i class="ph ph-share-network" aria-hidden="true"></i>
-          Partager l'album
-          <span class="sr-only">sur WhatsApp</span>
-        </a>
+        <div class="hero__actions">
+          @if (photos().length > 1) {
+            @if (ready().length) {
+              <button type="button" class="btn btn--dark btn--sm" (click)="saveReady()">
+                <i class="ph ph-download-simple" aria-hidden="true"></i>
+                Enregistrer les photos
+              </button>
+            } @else {
+              <button type="button" class="btn btn--dark btn--sm" [attr.aria-disabled]="saving() !== null" (click)="saveAll()">
+                <i class="ph ph-download-simple" aria-hidden="true"></i>
+                {{ saving() === null ? 'Tout télécharger' : saving() + ' / ' + photos().length }}
+              </button>
+            }
+          }
+          <a class="btn btn--light btn--sm hero__share rise" style="--i: 2" [href]="shareUrl()" target="_blank" rel="noopener">
+            <i class="ph ph-share-network" aria-hidden="true"></i>
+            Partager
+            <span class="sr-only">sur WhatsApp</span>
+          </a>
+        </div>
       </div>
+      <p class="hero__note" role="status">{{ saveNote() }}</p>
     </div>
   }
 </app-dark-hero>

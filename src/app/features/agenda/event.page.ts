@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AlbumService } from '../../core/data/album.service';
+import { downloadImage } from '../../core/utils/download-image';
 import { EventService } from '../../core/data/event.service';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { EventSignup } from './event-signup/event-signup';
@@ -26,6 +27,7 @@ export default class EventPage {
   protected readonly event = computed(() => this.events.bySlug(this.slug()));
   protected readonly images = computed(() => this.event()?.images ?? []);
   protected readonly viewing = signal<number | null>(null);
+  protected readonly saveImage = downloadImage;
   /** Album lié, seulement s'il existe vraiment */
   protected readonly album = computed(() => {
     const slug = this.event()?.albumSlug;

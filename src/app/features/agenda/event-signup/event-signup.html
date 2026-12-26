@@ -22,11 +22,11 @@
   } @else if (status() && !status()!.open) {
     <p class="signup__closed">
       <i class="ph ph-lock-simple" aria-hidden="true"></i>
-      {{ status()!.reason === 'full' ? 'C’est complet : il n’y a plus de place.' : 'Les inscriptions sont fermées.' }}
+      {{ status()!.reason === 'full' ? 'C’est complet.' : 'Les inscriptions sont fermées.' }}
     </p>
   } @else {
     <p class="signup__lead">
-      Inscrivez-vous en quelques secondes, pour que le bureau prévoie la place.
+      Inscrivez-vous ici.
       <span class="signup__when">Jusqu’au {{ closesLabel() }}.</span>
       @if (status()?.remaining != null) {
         <strong class="signup__left">Encore {{ status()!.remaining }} place{{ status()!.remaining! > 1 ? 's' : '' }}.</strong>

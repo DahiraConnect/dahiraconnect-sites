@@ -90,7 +90,9 @@ html[data-style='solennel'] app-dark-hero {
 
 // Sobre : fond uni, sans motif, moins haut
 html[data-style='sobre'] app-dark-hero {
-  padding-bottom: 60px;
+  &:not(.is-light) {
+    padding-bottom: 60px;
+  }
 
   &::before {
     display: none;
@@ -99,15 +101,14 @@ html[data-style='sobre'] app-dark-hero {
 
 // Chaleureux : motif adouci
 html[data-style='chaleureux'] app-dark-hero::before {
-  opacity: 0.1;
+  opacity: 0.25;
 }
 
 // Événementiel : haut des pages plus serré, titres moins grands
 html[data-style='evenementiel'] {
   --fs-hero: 40px;
-  --fs-hero-xl: 46px;
 
-  app-dark-hero {
+  app-dark-hero:not(.is-light) {
     padding-bottom: 60px;
   }
 }
@@ -115,13 +116,15 @@ html[data-style='evenementiel'] {
 @media (min-width: 1024px) {
   html[data-style='evenementiel'] {
     --fs-hero: 54px;
-    --fs-hero-xl: 62px;
   }
 
   html[data-style='sobre'] app-dark-hero,
   html[data-style='evenementiel'] app-dark-hero {
     padding-top: var(--space-8);
-    padding-bottom: 96px;
+
+    &:not(.is-light) {
+      padding-bottom: 96px;
+    }
   }
 }
 
@@ -133,5 +136,31 @@ html[data-style='evenementiel'] {
 
   html[data-style='chaleureux'] app-home-page .hero__medallion {
     order: 0;
+  }
+}
+
+// Accueil vert : un menu ivoire, plus doux que le blanc pur
+html:has(app-home-page) {
+  --header-bg: var(--color-surface);
+}
+
+// Au clavier, un menu caché par le défilement revient dès qu'on y entre
+app-site-header.is-hidden:has(:focus-visible) {
+  transform: none;
+}
+
+// Traditionnel : l'en-tête flotte sur le haut de page, qui lui laisse la place
+@media (min-width: 1024px) {
+  html:not([data-style]) app-dark-hero {
+    padding-top: calc(var(--header-h) + var(--space-8));
+  }
+
+  html:not([data-style]) app-announcement:not(:empty) {
+    display: block;
+    padding-top: calc(var(--header-h) + var(--space-3));
+  }
+
+  html:not([data-style]) app-announcement:has(*) + app-dark-hero {
+    padding-top: var(--space-10);
   }
 }

@@ -11,7 +11,7 @@
   @include m.desktop {
     flex-direction: row;
     gap: 72px;
-    padding-top: var(--space-10);
+    padding-top: var(--space-6);
     text-align: left;
   }
 }
@@ -72,11 +72,10 @@
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-8) var(--gutter) var(--space-11);
+  position: relative;
+  padding: var(--space-7) var(--gutter) var(--space-11);
 
   @include m.desktop {
-    margin-top: -64px;
-    padding: 64px var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) 112px;
   }
 }

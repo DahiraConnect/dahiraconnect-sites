@@ -3,32 +3,33 @@
 
 :root {
   /* Couleurs */
-  --color-primary: #0a3a1b; // vert profond : hero, cartes sombres, texte
-  --color-primary-deep: #062711; // footer, dock
-  --color-primary-mid: #0f5c27; // aplats photo, liens hover
-  --color-brand: #1bb13e; // vert du logo : bouton WhatsApp, actif dock
-  --color-on-brand: #062711; // texte sur vert vif
-  --color-gold: #e2b743; // aplats or (soutien, badges, chips actifs)
-  --color-gold-deep: #b8901f; // aplat or foncé (cartes membres)
-  --color-gold-line: #d9b24c; // filets, anneau, motif étoilé, fils de frise
-  --color-gold-text: #7D5F0F; // 5,2:1 sur l'ivoire // or lisible sur ivoire (surtitres)
-  --color-gold-soft: #e8d9a8; // texte or pâle sur fond sombre
-  --color-accent-blue: #2c3ba8; // aplats vidéo (bleu du boubou)
-  --color-accent-blue-soft: #dce0f7; // texte secondaire sur bleu
+  --color-primary: #125c38; // couleur principale : haut de l’accueil, boutons, titres
+  --color-primary-deep: #0c3c24; // barre du téléphone, visionneuse
+  --color-primary-mid: #2e7050; // aplats photo, liens survolés
+  --color-brand: #17804a; // vert vif : bouton WhatsApp, actif dock
+  --color-on-brand: #ffffff; // texte sur vert vif
+  --color-gold: #ddf3e2; // accent clair (cartes, ronds, badges) ; « gold » = nom d’origine
+  --color-gold-line: #cce8d3; // filets, anneau, fils de frise
+  --color-gold-text: #125c38; // accent lisible sur fond clair
+  --color-gold-soft: color-mix(in srgb, var(--color-gold) 60%, #fff); // accent très clair
+  // Deuxième couleur : grands blocs et repères ; sans réglage, la couleur principale
+  --color-accent: var(--color-primary);
+  --color-accent-deep: var(--color-primary-deep); // pied de page
+  --color-on-accent: #ffffff;
   --color-sage: #c9ddc9; // aplat vert sauge
-  --color-surface: #f4efe3; // ivoire (fond)
+  --color-surface: #f8f3e7; // fond
   --color-surface-card: #ffffff;
-  --color-surface-muted: #efe8d6;
+  --color-surface-muted: #ede6d6;
   --color-surface-veil: rgb(255 255 255 / 0.55); // lignes sur carte or
-  --color-border: #d8cdb2;
-  --color-border-dashed: #e9dfc4;
-  --color-border-on-dark: rgb(244 239 227 / 0.35);
-  --color-text-primary: #0a3a1b;
-  --color-text-secondary: #3d5444;
-  --color-text-muted: #6a6152;
-  --color-text-on-dark: #f4efe3;
-  --color-text-on-dark-soft: #cfe0d3;
-  --color-text-on-dark-faint: #8fb39a;
+  --color-border: #d6cdb9;
+  --color-border-dashed: #d9d0bd;
+  --color-border-on-dark: rgb(255 255 255 / 0.35);
+  --color-text-primary: #051c11;
+  --color-text-secondary: #434b45;
+  --color-text-muted: #5d665f;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-soft: color-mix(in srgb, #fff 85%, var(--color-primary));
+  --color-text-on-dark-faint: color-mix(in srgb, #fff 68%, var(--color-primary));
   --color-danger: #c0392b; // mauvaise réponse (quiz)
   --color-danger-text: #a93226; // texte d'erreur lisible sur clair
   --color-danger-soft: #fbe9e7; // fond « mauvaise réponse »
@@ -47,8 +48,7 @@
   --font-arabic: 'Amiri Titre', 'Amiri', 'Geeza Pro', serif; // titres (nom du dahira)
   --font-arabic-text: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', serif; // lecture (quiz)
 
-  --fs-hero: 46px; // h1 pages
-  --fs-hero-xl: 54px; // h1 Agenda / Galerie
+  --fs-hero: 40px; // h1 pages
   --fs-h2: 26px;
   --fs-h2-lg: 30px;
   --fs-title: 20px;
@@ -88,13 +88,13 @@
   --radius-arch: 999px 999px 20px 20px;
 
   /* Ombres / transitions */
-  --shadow-float: 0 18px 40px rgb(10 58 27 / 0.12);
-  --shadow-dock: 0 10px 30px rgb(6 39 17 / 0.35);
+  --shadow-float: 0 18px 40px rgb(16 28 20 / 0.1);
+  --shadow-dock: 0 10px 30px rgb(16 28 20 / 0.3);
   --transition-base: 0.15s ease;
 
   /* Focus */
   --focus-ring-width: 3px;
-  --focus-ring-color: #A87A12; // ≥ 3:1 sur l'ivoire, le blanc et le vert foncé
+  --focus-ring-color: #125c38; // sur fond clair ; blanc sur fond sombre (voir dark-hero, dock, visionneuse)
   --focus-ring-offset: 2px;
 
   /* Tailles tactiles */
@@ -129,8 +129,7 @@
 @media (min-width: 1024px) {
   :root {
     --gutter: 40px;
-    --fs-hero: 64px;
-    --fs-hero-xl: 76px;
+    --fs-hero: 60px;
     --fs-h2: 36px;
     --fs-h2-lg: 42px;
     --fs-body-lg: 18px;

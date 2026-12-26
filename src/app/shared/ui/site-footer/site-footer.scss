@@ -1,7 +1,9 @@
 @use 'styles/mixins' as m;
 
 .footer {
-  @include m.light-zone;
+  --focus-ring-color: var(--color-text-on-dark);
+  background: var(--color-accent-deep);
+  color: var(--color-text-on-dark);
   overflow: hidden;
   color: var(--color-text-on-dark-soft);
   font-size: 15px;
@@ -33,7 +35,7 @@
   justify-content: space-between;
   gap: var(--space-5);
   padding-bottom: var(--space-8);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border-on-dark);
 }
 
 .footer__brand {
@@ -116,7 +118,7 @@
 .footer__heading {
   font: 700 var(--fs-body-lg) / 1.25 var(--font-body);
   letter-spacing: 0;
-  color: var(--color-text-primary);
+  color: var(--color-text-on-dark);
 }
 
 .footer__contact {
@@ -174,7 +176,7 @@
   align-items: center;
   gap: var(--space-2) var(--space-6);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border-on-dark);
   font-size: var(--fs-small);
   color: var(--color-text-on-dark-faint);
 }
@@ -218,7 +220,7 @@
   }
 
   @include m.hover {
-    background: rgb(244 239 227 / 0.1);
+    background: rgb(255 255 255 / 0.1);
 
     .ph {
       transform: translateY(-3px);

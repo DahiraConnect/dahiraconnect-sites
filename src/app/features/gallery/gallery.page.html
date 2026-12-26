@@ -35,7 +35,7 @@
       <ul class="videos" aria-label="Vidéos">
         @for (video of videos(); track video.id) {
           <li appReveal [appRevealDelay]="$index * 100">
-            <a class="video" [routerLink]="['/galerie', video.slug]">
+            <a class="video" [class.video--plain]="!albumCover(video)" [routerLink]="['/galerie', video.slug]">
               @if (albumCover(video); as cover) {
                 <img class="video__img" [ngSrc]="cover" alt="" fill sizes="(min-width: 1024px) 86vw, (min-width: 720px) 50vw, 100vw" />
               }

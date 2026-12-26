@@ -29,7 +29,7 @@ export class CityPicker {
     if (this.locating()) return;
     this.error.set('');
     if (!('geolocation' in navigator)) {
-      this.error.set('Ce téléphone ne donne pas sa position. Choisissez votre ville.');
+      this.error.set('Choisissez votre ville.');
       return;
     }
     this.locating.set(true);
@@ -42,14 +42,14 @@ export class CityPicker {
         if (city) {
           this.choose(city.id);
           this.sheet().close();
-        } else this.error.set('Vous semblez être hors du Sénégal. Choisissez une ville.');
+        } else this.error.set('Vous êtes loin du Sénégal. Choisissez une ville.');
       },
       (e) => {
         this.locating.set(false);
         this.error.set(
           e.code === e.PERMISSION_DENIED
-            ? 'La position est bloquée sur ce téléphone. Choisissez votre ville.'
-            : 'Position introuvable. Réessayez, ou choisissez votre ville.',
+            ? 'Position bloquée. Choisissez votre ville.'
+            : 'Pas de position. Choisissez votre ville.',
         );
       },
       { enableHighAccuracy: false, timeout: 12_000, maximumAge: 0 },

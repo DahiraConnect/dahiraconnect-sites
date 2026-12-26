@@ -15,6 +15,7 @@ import { fmtDayMonth, fmtWeekday } from '../../../core/utils/dates';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.is-scrolled]': 'scrolled()',
+    '[class.is-hidden]': 'hidden() && !menuOpen()',
     '(window:scroll)': 'onScroll()',
     '(document:keydown.escape)': 'menuOpen.set(false)',
     '(document:click)': 'closeOutside($event)',
@@ -24,6 +25,9 @@ import { fmtDayMonth, fmtWeekday } from '../../../core/utils/dates';
 export class SiteHeader {
   protected readonly dahira = inject(TenantService).dahira;
   protected readonly scrolled = signal(false);
+  /** Caché quand on descend, de retour dès qu'on remonte. */
+  protected readonly hidden = signal(false);
+  private lastY = 0;
   /** Disposition de l'en-tête, liée au thème du site. */
   protected readonly style = computed(() => siteStyle(this.dahira()));
   /** Thème « Événementiel » : bandeau du prochain rendez-vous. */
@@ -51,7 +55,12 @@ export class SiteHeader {
   }
 
   protected onScroll(): void {
-    const scrolled = window.scrollY > 24;
-    if (scrolled !== this.scrolled()) this.scrolled.set(scrolled);
+    const y = Math.max(0, window.scrollY);
+    this.scrolled.set(y > 24);
+    if (y < 120) this.hidden.set(false);
+    // Petits mouvements ignorés : le menu ne clignote pas
+    else if (Math.abs(y - this.lastY) < 8) return;
+    else this.hidden.set(y > this.lastY);
+    this.lastY = y;
   }
 }

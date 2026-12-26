@@ -7,12 +7,12 @@
   padding: var(--space-4) var(--gutter) 0;
 
   @include m.desktop {
-    padding-top: var(--space-10);
+    padding-top: var(--space-6);
   }
 }
 
 .hero__title {
-  @include m.display(var(--fs-hero-xl), 0.95);
+  @include m.display(var(--fs-hero), var(--lh-tight));
 }
 
 .hero__lead {
@@ -21,30 +21,30 @@
   color: var(--color-text-on-dark-soft);
 }
 
+.hero__top {
+  @include m.hero-top;
+}
+
 .hero__back {
   @include m.back-button;
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-8) var(--gutter) var(--space-11);
+  position: relative;
+  padding: var(--space-7) var(--gutter) var(--space-11);
 
   @include m.desktop {
-    margin-top: -64px;
-    padding: 64px var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) 112px;
   }
 }
 
 // ——— Langue : la liste de choix du site ———
 .lang {
-  align-self: center;
-  width: fit-content;
-  margin: 0 auto var(--space-5);
+  margin-left: auto;
 }
 
 .lang-note {
-  margin: calc(-1 * var(--space-3)) 0 var(--space-5);
-  text-align: center;
+  margin: 0 0 var(--space-5);
   font-size: var(--fs-small);
   font-weight: 600;
   color: var(--color-primary-mid);
@@ -108,8 +108,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-gold-line);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 28px;
 }
 

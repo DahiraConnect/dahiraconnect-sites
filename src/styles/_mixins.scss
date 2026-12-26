@@ -191,7 +191,7 @@ $bp-desktop: 1024px;
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--color-gold);
+    background: var(--color-primary);
     transition: width var(--dur-slow) var(--ease-out);
   }
 
@@ -219,13 +219,13 @@ $bp-desktop: 1024px;
     color var(--transition-base);
 
   &:hover {
-    background: rgb(244 239 227 / 0.1);
+    background: rgb(255 255 255 / 0.1);
   }
 
   &[aria-pressed='true'] {
     border-color: transparent;
-    background: var(--color-gold);
-    color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-surface-card);
     font-weight: 700;
   }
 }
@@ -293,6 +293,15 @@ $bp-desktop: 1024px;
 }
 
 // Zone claire : les textes prévus pour un fond vert passent en vert sur crème
+// Haut d'une leçon ou d'un quiz : retour à gauche, langue à droite
+@mixin hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 @mixin light-zone {
   --color-text-on-dark: var(--color-text-primary);
   --color-text-on-dark-soft: var(--color-text-secondary);
@@ -306,7 +315,9 @@ $bp-desktop: 1024px;
 
 // Haut de page vert (accueil) + raccord arrondi de la section suivante
 @mixin dark-hero {
-  @include pattern-star;
+  position: relative;
+  isolation: isolate;
+
   background: var(--color-primary);
   color: var(--color-text-on-dark);
   padding-bottom: 76px;

@@ -6,13 +6,13 @@ import { TenantService } from '../../../core/tenant/tenant.service';
 import { fmtDate, fmtTime } from '../../../core/utils/dates';
 
 const MESSAGES: Record<Exclude<RegisterResult, 'ok'>, string> = {
-  duplicate: 'Ce nom est déjà inscrit. Pas besoin de recommencer.',
+  duplicate: 'Vous êtes déjà inscrit.',
   closed: 'Les inscriptions sont fermées.',
   full: 'Il n’y a plus assez de places.',
   invalid: 'Vérifiez le prénom, le nom et le numéro de téléphone.',
-  disabled: 'Les inscriptions ne sont pas ouvertes pour cet événement.',
+  disabled: 'Les inscriptions sont fermées.',
   unknown: 'Cet événement n’existe plus.',
-  error: 'Pas de connexion. Réessayez dans un instant.',
+  error: 'Pas de connexion. Réessayez.',
 };
 
 /** Carte « Vous venez ? » : inscription en quelques secondes, sans compte. */

@@ -7,7 +7,8 @@
   padding: 0 var(--gutter);
 
   @include m.desktop {
-    max-width: 760px;
+    // Même largeur que la carte en dessous
+    max-width: calc(760px + 2 * var(--gutter));
     margin-inline: auto;
     padding-top: 0;
   }
@@ -41,6 +42,10 @@
   }
 }
 
+.hero__top {
+  @include m.hero-top;
+}
+
 .hero__back {
   @include m.back-button;
 }
@@ -56,11 +61,15 @@
 
 .progress {
   @include m.progress;
+
+  @include m.desktop {
+    max-width: none;
+  }
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-6) var(--space-3) var(--space-11);
+  position: relative;
+  padding: var(--space-7) var(--space-3) var(--space-11);
 
   // Place pour le bandeau « Continuer » en bas de l'écran
   &--answered {
@@ -68,8 +77,7 @@
   }
 
   @include m.desktop {
-    margin-top: -64px;
-    padding: 64px var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) 112px;
 
     &--answered {
       padding-bottom: 200px;
@@ -132,12 +140,6 @@
   letter-spacing: 0;
 }
 
-// Choix de la langue (thèmes malikites)
-.lang {
-  align-self: center;
-  width: fit-content;
-}
-
 // ——— Intro ———
 .intro {
   align-items: center;
@@ -150,8 +152,8 @@
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-gold-line);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 44px;
 }
 
@@ -418,7 +420,7 @@
   padding: var(--space-5) var(--gutter) calc(var(--space-5) + env(safe-area-inset-bottom));
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   background: var(--color-danger-soft);
-  box-shadow: 0 -12px 40px rgb(6 39 17 / 0.18);
+  box-shadow: 0 -12px 40px rgb(16 28 20 / 0.18);
 
   .is-right & {
     background: var(--color-success-soft);

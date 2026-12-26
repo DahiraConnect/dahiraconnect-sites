@@ -10,10 +10,14 @@ const ctx = { hasNextEvent: true, hasSupport: true, hasQuiz: true };
 const ids = (h: ReturnType<typeof homeHero>) => h.actions.map((a) => a.id);
 
 describe('homeHero', () => {
-  it('garde l’accueil actuel sans choix : médaillon et « Nous rejoindre »', () => {
+  it('sans choix : médaillon et « Écouter une leçon »', () => {
     const h = homeHero(base, ctx);
     expect(h.model).toBe('medaillon');
-    expect(ids(h)).toEqual(['rejoindre']);
+    expect(ids(h)).toEqual(['apprendre']);
+  });
+
+  it('sans choix ni leçon : « Nous rejoindre »', () => {
+    expect(ids(homeHero(base, { ...ctx, hasQuiz: false }))).toEqual(['rejoindre']);
   });
 
   it('prend « Simple » sans logo', () => {

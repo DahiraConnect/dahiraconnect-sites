@@ -12,7 +12,8 @@ interface Shortcut {
   path: string[];
   icon: string;
   title: string;
-  text: string;
+  /** Seulement pour un rendez-vous : son nom et sa date */
+  text?: string;
   photo?: string;
 }
 
@@ -50,17 +51,15 @@ export class Shortcuts {
         path: ['/apprendre'],
         icon: 'ph-book-open-text',
         title: 'Apprendre',
-        text: 'Des leçons courtes à écouter',
       },
       !!album && {
         path: ['/galerie'],
         icon: 'ph-images',
         title: 'Galerie',
-        text: 'Photos et vidéos de nos moments',
         photo: albumCover(album),
       },
-      { path: ['/prieres'], icon: 'ph-clock', title: 'Heures de prière', text: 'À voir, télécharger ou partager' },
-      { path: ['/le-dahira'], icon: 'ph-users-three', title: 'Le dahira', text: 'Notre histoire, notre guide, le bureau' },
+      { path: ['/prieres'], icon: 'ph-clock', title: 'Prières' },
+      { path: ['/le-dahira'], icon: 'ph-users-three', title: 'Le dahira' },
     ];
     return all.filter((s): s is Shortcut => !!s && s.path[0] !== this.except());
   });

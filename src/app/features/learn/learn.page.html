@@ -1,10 +1,26 @@
 <app-dark-hero>
   <div class="hero">
+    @if (groups().length <= 1 || group()) {
+      <div class="hero__top">
+        @if (group()) {
+          <a class="hero__back" routerLink="/apprendre">
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            Thèmes
+          </a>
+        }
+        <app-select-sheet
+          class="lang"
+          heading="Langue"
+          label="Langue des leçons"
+          icon="ph-globe-simple"
+          [light]="true"
+          [options]="options()"
+          [value]="language()"
+          (picked)="choose($any($event))"
+        />
+      </div>
+    }
     @if (group(); as g) {
-      <a class="hero__back" routerLink="/apprendre">
-        <i class="ph ph-arrow-left" aria-hidden="true"></i>
-        Tous les thèmes
-      </a>
       <h1 class="hero__title">{{ g.name }}</h1>
     } @else {
       <h1 class="hero__title rise" style="--i: 1">Apprendre</h1>
@@ -37,16 +53,6 @@
       }
     </ul>
   } @else {
-    <app-select-sheet
-      class="lang"
-      heading="Langue"
-      label="Langue des leçons"
-      icon="ph-globe-simple"
-      [light]="true"
-      [options]="options()"
-      [value]="language()"
-      (picked)="choose($any($event))"
-    />
     <!-- Après un changement : on confirme ce qui va se passer, dans la langue choisie -->
     <p class="lang-note" role="status" [attr.lang]="noteLang()" [attr.dir]="noteLang() === 'ar' ? 'rtl' : null">{{ note() }}</p>
 

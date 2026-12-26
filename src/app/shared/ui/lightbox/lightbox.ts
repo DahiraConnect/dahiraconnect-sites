@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Photo } from '../../../core/models';
+import { downloadImage } from '../../../core/utils/download-image';
 
 /**
  * Visionneuse plein écran (<dialog> natif) : flèches, clavier ←/→, glisser du doigt, Échap.
@@ -52,6 +53,14 @@ export class Lightbox {
     if (i === null) return;
     const count = this.photos().length;
     this.index.set((i + step + count) % count);
+  }
+
+  /** Enregistre la photo affichée sur le téléphone. */
+  protected download(): void {
+    const photo = this.current();
+    if (!photo) return;
+    const number = this.photos().length > 1 ? ` ${this.index()! + 1}` : '';
+    void downloadImage(photo.url, `${this.title() || 'photo'}${number}`);
   }
 
   protected onKeydown(event: KeyboardEvent): void {

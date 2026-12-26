@@ -4,7 +4,7 @@
   padding: var(--space-6) var(--gutter) 0;
 
   &__title {
-    @include m.display(var(--fs-hero));
+    @include m.display(var(--fs-hero), var(--lh-tight));
     color: var(--color-text-on-dark);
   }
 
@@ -17,14 +17,18 @@
 }
 
 .sheet {
-  @include m.overlap-sheet;
-  padding: var(--space-8) var(--gutter) 140px;
+  position: relative;
+  padding: var(--space-7) var(--gutter) 140px;
 }
 
 .legal {
   display: grid;
   gap: var(--space-8);
-  max-width: 760px;
+
+  // Aligné sur le titre, lignes courtes
+  > * {
+    max-width: 680px;
+  }
 
   h2 {
     @include m.display(var(--fs-h2));

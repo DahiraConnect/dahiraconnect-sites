@@ -6,13 +6,15 @@
     <li appReveal [appRevealDelay]="i * 80">
       <a class="shortcut" [routerLink]="s.path">
         @if (s.photo) {
-          <img class="shortcut__photo" [ngSrc]="s.photo" alt="" width="64" height="64" />
+          <img class="shortcut__photo" [ngSrc]="s.photo" alt="" width="52" height="52" />
         } @else {
           <span class="shortcut__icon" aria-hidden="true"><i class="ph {{ s.icon }}"></i></span>
         }
         <span class="shortcut__text">
           <span class="shortcut__title">{{ s.title }}</span>
-          <span class="shortcut__desc">{{ s.text }}</span>
+          @if (s.text) {
+            <span class="shortcut__desc">{{ s.text }}</span>
+          }
         </span>
         <i class="ph ph-arrow-right shortcut__arrow" aria-hidden="true"></i>
       </a>
