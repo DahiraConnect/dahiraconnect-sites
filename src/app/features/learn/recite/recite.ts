@@ -12,7 +12,8 @@ import {
   viewChildren,
 } from '@angular/core';
 import { LessonCard, Recitation } from '../../../core/models';
-import { activeLine, isTimed } from '../../../core/utils/lesson';
+import { activeLine, isTimed, tasbihSteps } from '../../../core/utils/lesson';
+import { Chapelet } from '../chapelet/chapelet';
 
 /**
  * Texte à réciter, pour apprendre par cœur : l'arabe, la lecture en lettres françaises et le sens.
@@ -20,6 +21,7 @@ import { activeLine, isTimed } from '../../../core/utils/lesson';
  */
 @Component({
   selector: 'app-recite',
+  imports: [Chapelet],
   templateUrl: './recite.html',
   styleUrl: './recite.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +29,7 @@ import { activeLine, isTimed } from '../../../core/utils/lesson';
 export class Recite {
   readonly cards = input.required<LessonCard[]>();
   readonly recitation = input.required<Recitation>();
+  readonly theme = input.required<string>();
   /** Le texte a été écouté jusqu'au bout */
   readonly finished = output<void>();
 
@@ -34,6 +37,10 @@ export class Recite {
   private readonly starts = computed(() => this.cards().map((c) => c.start));
   /** Les phrases sont calées sur la voix : on peut les allumer et les écouter une par une */
   protected readonly timed = computed(() => this.canListen() && isTimed(this.starts()));
+
+  /** Il y a quelque chose à compter : on propose le chapelet */
+  protected readonly toCount = computed(() => tasbihSteps(this.cards()).some((s) => s.count !== 1));
+  protected readonly counting = signal(false);
 
   protected readonly playing = signal(false);
   protected readonly failed = signal(false);
@@ -53,6 +60,11 @@ export class Recite {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.close());
+  }
+
+  protected openChapelet(): void {
+    this.voice?.pause();
+    this.counting.set(true);
   }
 
   private lastTap = -1;

@@ -70,3 +70,24 @@ export function activeLine(starts: (number | undefined)[], time: number): number
 export function isTimed(starts: (number | undefined)[]): boolean {
   return starts.length > 0 && starts.every((s, i) => s !== undefined && (i === 0 || s > starts[i - 1]!));
 }
+
+/** Une étape du chapelet : ce qu'on dit, et combien de fois (null : autant qu'on veut) */
+export interface TasbihStep {
+  name: string;
+  count: number | null;
+  cards: LessonCard[];
+}
+
+/** Les parties d'un texte à réciter, lues dans leur titre : « 3. Astaghfiroullâh · 100 fois » */
+export function tasbihSteps(cards: LessonCard[]): TasbihStep[] {
+  const steps: TasbihStep[] = [];
+  for (const card of cards) {
+    if (card.chapter || !steps.length) {
+      const [name, ...rest] = (card.chapter ?? card.title).replace(/^\d+\.\s*/, '').split('·');
+      const times = /(\d+)\s*fois/i.exec(rest.join('·'));
+      steps.push({ name: name.trim(), count: times ? Number(times[1]) : rest.length ? null : 1, cards: [] });
+    }
+    steps[steps.length - 1].cards.push(card);
+  }
+  return steps;
+}

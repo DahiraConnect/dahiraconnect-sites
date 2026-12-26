@@ -41,7 +41,7 @@
 
   @if (recite(); as r) {
     <div class="sheet container">
-      <app-recite [cards]="cards()" [recitation]="r" (finished)="reciteDone()" />
+      <app-recite [cards]="cards()" [recitation]="r" [theme]="d.id" (finished)="reciteDone()" />
       <div class="recite-end">
         @if (withQuiz()) {
           <a class="btn btn--gold end__quiz" [routerLink]="['/quiz', d.id]">

@@ -1,0 +1,165 @@
+<dialog #dialog class="chapelet" aria-label="Chapelet" (close)="closed.emit()">
+  <header class="top">
+    <button type="button" class="top__close" (click)="dialog.close()">
+      <i class="ph ph-x" aria-hidden="true"></i>
+      Fermer
+    </button>
+    @if (!finished() && !choosing()) {
+      <p class="top__step">{{ index() + 1 }} / {{ steps().length }}</p>
+      <button type="button" class="top__close" (click)="choosing.set(true)">
+        Changer<span class="sr-only"> de chapelet</span>
+      </button>
+    }
+  </header>
+
+  @if (choosing()) {
+    <h2 class="name">Choisissez votre chapelet</h2>
+    <div class="models">
+      @for (m of models; track m.id) {
+        <button type="button" class="model" (click)="choose(m.id)">
+          <svg class="model__pic" viewBox="0 0 120 88" aria-hidden="true">
+            @switch (m.id) {
+              @case ('perles') {
+                <path class="cord" d="M0 34Q60 66 120 34" />
+                <g class="yellow">
+                  <circle cx="12" cy="40" r="10" />
+                  <circle cx="31" cy="47" r="10" />
+                  <circle cx="50" cy="50" r="10" />
+                </g>
+                <g class="green">
+                  <circle cx="89" cy="47" r="10" />
+                  <circle cx="108" cy="40" r="10" />
+                </g>
+              }
+              @case ('rond') {
+                <circle class="track" cx="60" cy="44" r="36" />
+                <path class="ring" d="M60 8A36 36 0 0 1 60 80" />
+                <circle class="green" cx="60" cy="44" r="29" />
+                <text class="light" x="60" y="54">50</text>
+              }
+              @case ('compteur') {
+                <path
+                  class="green"
+                  d="M60 2C86 2 96 14 94 34C92 52 90 86 60 86S28 52 26 34C24 14 34 2 60 2Z"
+                />
+                <rect class="lcd" x="38" y="12" width="44" height="26" rx="5" />
+                <text class="dark" x="60" y="32">50</text>
+                <circle class="yellow" cx="60" cy="60" r="15" />
+              }
+            }
+          </svg>
+          <span class="model__name">{{ m.name }}</span>
+          <i class="model__go ph ph-arrow-right" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+  } @else if (!finished()) {
+    <h2 class="name">{{ step().name }}</h2>
+    <div
+      #text
+      class="text"
+      [class.text--short]="short()"
+      tabindex="0"
+      role="group"
+      [attr.aria-label]="step().name"
+    >
+      @for (c of step().cards; track $index) {
+        <p class="text__line">
+          @if (c.ar?.title; as ar) {
+            <span class="text__ar" lang="ar" dir="rtl">{{ ar }}</span>
+          }
+          <!-- Déjà écrit en titre : on ne le répète pas -->
+          @if (!c.ar?.title || c.title !== step().name) {
+            <span class="text__read">{{ c.title }}</span>
+          }
+        </p>
+      }
+    </div>
+
+    <div class="count">
+      @if (model() === 'perles' && step().count !== 1) {
+        <div class="beads" aria-hidden="true" (click)="tap()">
+          <svg class="beads__string" viewBox="-280 0 560 72"><path d="M-280 17Q0 85 280 17" /></svg>
+          @for (b of beads(); track b.id) {
+            <span class="beads__bead" [class.is-said]="b.said" [style.transform]="b.move"></span>
+          }
+        </div>
+      }
+      <button
+        type="button"
+        class="count__btn"
+        [class.is-full]="full() || step().count === 1"
+        [class.count__btn--big]="model() === 'rond'"
+        [class.count__btn--device]="model() === 'compteur'"
+        [style.--turn]="turn() + 'deg'"
+        (click)="tap()"
+      >
+        @if (model() === 'compteur') {
+          <span class="screen">
+            @if (full() || step().count === 1) {
+              <span class="screen__next">Suivant</span>
+            } @else {
+              <span class="count__n">{{ count() }}</span>
+              @if (step().count; as total) {
+                <span class="count__of"
+                  ><span class="sr-only">sur </span><span aria-hidden="true">/ </span
+                  >{{ total }}</span
+                >
+              }
+            }
+          </span>
+          <span class="knob" aria-hidden="true">
+            <i
+              class="ph"
+              [class.ph-check]="full() || step().count === 1"
+              [class.ph-hand-tap]="!full() && step().count !== 1"
+            ></i>
+          </span>
+        } @else if (full() || step().count === 1) {
+          <span class="count__next"><i class="ph ph-check" aria-hidden="true"></i>Suivant</span>
+        } @else if (count() === 0) {
+          <i class="count__hand ph ph-hand-tap" aria-hidden="true"></i>
+          <span class="count__start">Touchez</span>
+          @if (step().count; as total) {
+            <span class="count__of">{{ total }} fois</span>
+          }
+        } @else {
+          <span class="count__n">{{ count() }}</span>
+          @if (step().count; as total) {
+            <span class="count__of"
+              ><span class="sr-only">sur </span><span aria-hidden="true">/ </span>{{ total }}</span
+            >
+          } @else {
+            <span class="count__of">fois</span>
+          }
+        }
+      </button>
+      <div class="tools">
+        @if (count() > 0) {
+          <button type="button" class="tool" (click)="undo()">
+            <i class="ph ph-minus" aria-hidden="true"></i>
+            Enlever 1
+          </button>
+        } @else if (index() > 0) {
+          <button type="button" class="tool" (click)="previous()">
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            Avant
+          </button>
+        }
+        @if (step().count === null && count() > 0) {
+          <button type="button" class="tool" (click)="next()">
+            Suivant
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="end" role="status">
+      <span class="end__icon" aria-hidden="true"><i class="ph ph-check"></i></span>
+      <p class="end__title">C’est fini.</p>
+      <button type="button" class="btn btn--gold" (click)="dialog.close()">Fermer</button>
+      <button type="button" class="btn btn--outline" (click)="restart()">Recommencer</button>
+    </div>
+  }
+</dialog>

@@ -1,0 +1,601 @@
+@use 'styles/mixins' as m;
+
+.chapelet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-4) var(--space-5) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border: 0;
+  overflow-x: hidden; // les perles vont d’un bord à l’autre
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    animation: arrive 260ms var(--ease-out);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapelet[open] {
+    animation: none;
+  }
+
+  .beads__bead {
+    transition: none;
+  }
+}
+
+.top {
+  @include m.flex-row(var(--space-3));
+  justify-content: space-between;
+  width: 100%;
+  max-width: 760px;
+}
+
+.top__close,
+.tool {
+  @include m.focus-ring;
+  @include m.flex-row(var(--space-2));
+  min-height: 48px;
+  padding-inline: var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.top__step {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.name {
+  margin: 0;
+  font-size: 28px;
+  text-align: center;
+}
+
+// Le texte défile s'il est long ; le bouton reste toujours sous le pouce
+.text {
+  @include m.focus-ring;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  text-align: center;
+}
+
+// Centré s’il est court ; un texte long défile depuis le début
+.text__line {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  margin: 0;
+
+  &:first-child {
+    margin-top: auto;
+  }
+
+  &:last-child {
+    margin-bottom: auto;
+  }
+
+  & + & {
+    margin-top: var(--space-4);
+  }
+}
+
+.text__ar {
+  font-family: var(--font-arabic-text);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.text__read {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.text--short .text__ar {
+  font-size: 48px;
+  line-height: 1.6;
+}
+
+.text--short .text__read {
+  font-size: 24px;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+// Un vrai chapelet : à chaque toucher, une perle glisse de droite à gauche
+.beads {
+  position: relative;
+  width: 560px;
+  max-width: 100vw;
+  height: 72px;
+  margin-inline: calc(-1 * var(--space-5));
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.beads__string {
+  position: absolute;
+  left: 50%;
+  width: 560px;
+  max-width: none;
+  height: 72px;
+  margin-left: -280px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-accent) 55%, var(--color-text-primary));
+  stroke-width: 3;
+}
+
+.beads__bead {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  // Lumière en haut, ombre en bas : la perle est ronde. La couleur, dessous, change en glissant.
+  background: var(--color-primary)
+    radial-gradient(
+      circle at 36% 28%,
+      rgb(255 255 255 / 0.42),
+      rgb(255 255 255 / 0) 42%,
+      rgb(0 0 0 / 0) 58%,
+      rgb(0 0 0 / 0.26)
+    );
+  box-shadow: 0 3px 5px rgb(5 28 17 / 0.2);
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms;
+
+  &.is-said {
+    background-color: var(--color-accent);
+  }
+}
+
+// L'anneau jaune se remplit à chaque toucher
+.count__btn {
+  @include m.focus-ring;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 216px;
+  height: 216px;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--color-primary) 86%, transparent 87%),
+    conic-gradient(var(--color-accent) var(--turn, 0deg), var(--color-border) 0);
+  color: var(--color-text-on-dark);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &.is-full {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+.count__btn--big {
+  width: 280px;
+  height: 280px;
+
+  .count__n {
+    font-size: 108px;
+  }
+}
+
+// Le petit compteur qu'on tient dans la main : un écran, un gros bouton
+.count__btn--device,
+.count__btn--device.is-full {
+  gap: var(--space-4);
+  width: 236px;
+  height: 272px;
+  border-radius: 50% / 36% 36% 64% 64%;
+  background: var(--color-primary);
+  box-shadow:
+    inset 0 -8px 0 rgb(0 0 0 / 0.2),
+    0 8px 18px rgb(5 28 17 / 0.2);
+
+  .count__n {
+    font-size: 56px;
+  }
+}
+
+.screen {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 172px;
+  padding-block: var(--space-2);
+  border: 3px solid var(--color-primary-deep);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.screen__next {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 56px;
+}
+
+.knob {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.28);
+  color: var(--color-on-accent);
+  font-size: 56px;
+}
+
+.count__btn--device:active .knob {
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.28);
+  transform: translateY(5px);
+}
+
+.count__n {
+  font-size: 80px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.count__of {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.count__hand {
+  font-size: 64px;
+}
+
+.count__start {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.count__next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 700;
+
+  i {
+    font-size: 60px;
+  }
+}
+
+.tools {
+  @include m.flex-row(var(--space-3));
+  justify-content: center;
+  min-height: 48px;
+}
+
+// Le choix du modèle : trois grandes images, un seul toucher
+.models {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 420px;
+  min-height: 0;
+}
+
+.model {
+  @include m.focus-ring;
+  @include m.flex-row(var(--space-4));
+  flex: 0 1 152px;
+  min-height: 104px;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  .green {
+    fill: var(--color-primary);
+  }
+
+  .yellow {
+    fill: var(--color-accent);
+  }
+
+  .lcd {
+    fill: var(--color-surface);
+  }
+
+  .cord,
+  .ring,
+  .track {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 7;
+  }
+
+  .cord {
+    stroke-width: 2.5;
+  }
+
+  .track {
+    stroke: var(--color-border);
+  }
+
+  text {
+    fill: var(--color-text-primary);
+    font-size: 22px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  .light {
+    fill: var(--color-text-on-dark);
+    font-size: 28px;
+  }
+}
+
+.model__pic {
+  flex: none;
+  width: 124px;
+  height: 91px;
+}
+
+.model__name {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.model__go {
+  font-size: 24px;
+}
+
+.end {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 340px;
+}
+
+.end__icon {
+  display: grid;
+  align-self: center;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 60px;
+}
+
+.end__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  text-align: center;
+}
+
+// Grand écran : le fil s'efface aux deux bouts au lieu d'être coupé
+@media (min-width: 600px) {
+  .beads {
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+}
+
+@media (max-width: 345px) {
+  .top {
+    gap: var(--space-2);
+  }
+
+  .top__close {
+    padding-inline: var(--space-3);
+  }
+
+  .model__go {
+    display: none;
+  }
+}
+
+// Petit écran, ou téléphone couché : le bouton se met à côté du texte
+@media (max-height: 660px) {
+  .count__btn {
+    width: 168px;
+    height: 168px;
+  }
+
+  .models {
+    gap: var(--space-2);
+  }
+
+  .model {
+    padding-block: var(--space-1);
+  }
+
+  .count__btn--big {
+    width: 216px;
+    height: 216px;
+
+    .count__n {
+      font-size: 80px;
+    }
+  }
+
+  .count__btn--device,
+  .count__btn--device.is-full {
+    gap: var(--space-2);
+    width: 200px;
+    height: 208px;
+
+    .count__n {
+      font-size: 40px;
+    }
+  }
+
+  .screen {
+    width: 148px;
+    padding-block: var(--space-1);
+  }
+
+  .screen__next {
+    font-size: 26px;
+    line-height: 40px;
+  }
+
+  .knob {
+    width: 84px;
+    height: 84px;
+    font-size: 44px;
+  }
+
+  .count__n {
+    font-size: 62px;
+  }
+
+  .count__hand {
+    font-size: 44px;
+  }
+
+  .count__start {
+    font-size: 26px;
+  }
+
+  .count__of {
+    font-size: 20px;
+  }
+
+  .text--short .text__ar {
+    font-size: 40px;
+  }
+
+  .count {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .chapelet[open] {
+    display: grid;
+    grid-template: auto auto 1fr / 1fr auto;
+    justify-items: center;
+  }
+
+  .top {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .text {
+    align-self: stretch;
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .count {
+    grid-row: 2 / 4;
+    grid-column: 2;
+  }
+
+  .beads {
+    display: none;
+  }
+
+  .models {
+    flex-direction: row;
+    grid-row: 3;
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .model {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .model__name {
+    flex: none;
+  }
+
+  .model__go {
+    display: none;
+  }
+
+  .end {
+    grid-row: 2 / 4;
+    grid-column: 1 / -1;
+  }
+
+  .end__icon {
+    display: none;
+  }
+}

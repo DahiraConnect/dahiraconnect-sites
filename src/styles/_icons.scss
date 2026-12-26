@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Phosphor';
-  src: url('/assets/fonts/phosphor-regular.5b9436c2.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-regular.2e4be7cf.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -63,9 +63,6 @@
 .ph.ph-clock::before {
   content: "\e19a";
 }
-.ph.ph-clock-counter-clockwise::before {
-  content: "\e1a0";
-}
 .ph.ph-download-simple::before {
   content: "\e20c";
 }
@@ -116,6 +113,9 @@
 }
 .ph.ph-megaphone-simple::before {
   content: "\e642";
+}
+.ph.ph-minus::before {
+  content: "\e32a";
 }
 .ph.ph-moon-stars::before {
   content: "\e58e";
@@ -204,7 +204,7 @@
 
 @font-face {
   font-family: 'Phosphor Fill';
-  src: url('/assets/fonts/phosphor-fill.bc663e64.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-fill.9147ca35.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -265,9 +265,6 @@
 .ph-fill.ph-clock::before {
   content: "\e19a";
 }
-.ph-fill.ph-clock-counter-clockwise::before {
-  content: "\e1a0";
-}
 .ph-fill.ph-download-simple::before {
   content: "\e20c";
 }
@@ -318,6 +315,9 @@
 }
 .ph-fill.ph-megaphone-simple::before {
   content: "\e642";
+}
+.ph-fill.ph-minus::before {
+  content: "\e32a";
 }
 .ph-fill.ph-moon-stars::before {
   content: "\e58e";

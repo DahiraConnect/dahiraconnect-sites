@@ -1,5 +1,5 @@
 import { Lesson } from '../models';
-import { activeLine, cardIn, isTimed, lessonLangs, lessonOutline, repetitions } from './lesson';
+import { activeLine, cardIn, isTimed, lessonLangs, lessonOutline, repetitions, tasbihSteps } from './lesson';
 
 const lesson = (cards: Lesson['cards']): Lesson => ({ cards });
 
@@ -59,5 +59,25 @@ describe('lesson', () => {
     expect(activeLine([0.7, undefined, 10], 12)).toBe(-1);
     expect(isTimed([1, 5, 3])).toBeFalse();
     expect(isTimed([])).toBeFalse();
+  });
+});
+
+describe('tasbihSteps', () => {
+  it('lit les étapes et le nombre de fois dans les titres', () => {
+    const steps = tasbihSteps([
+      { title: 'A', chapter: '1. Pour commencer · 1 fois' },
+      { title: 'B', chapter: '2. Salatoul Fatihi · 100 fois' },
+      { title: 'C' },
+      { title: 'D', chapter: '3. Lâ ilâha illallâh · environ 1 heure' },
+    ]);
+    expect(steps.map((s) => [s.name, s.count, s.cards.length])).toEqual([
+      ['Pour commencer', 1, 1],
+      ['Salatoul Fatihi', 100, 2],
+      ['Lâ ilâha illallâh', null, 1],
+    ]);
+  });
+
+  it('un texte sans parties se dit une fois', () => {
+    expect(tasbihSteps([{ title: 'A' }, { title: 'B' }]).map((s) => s.count)).toEqual([1]);
   });
 });

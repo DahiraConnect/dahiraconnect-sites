@@ -77,4 +77,16 @@
       }
     </ol>
   </div>
+
+  @if (toCount()) {
+    <div class="beads">
+      <button type="button" class="btn btn--gold beads__btn" (click)="fresh($event) && openChapelet()">
+        <i class="ph ph-hand-tap" aria-hidden="true"></i>
+        Chapelet
+      </button>
+    </div>
+  }
+  @if (counting()) {
+    <app-chapelet [cards]="cards()" [theme]="theme()" (closed)="counting.set(false)" />
+  }
 </div>
