@@ -3,11 +3,15 @@
 :host {
   display: flex;
   flex-direction: column;
-  min-height: 340px;
+  min-height: 362px; // hauteur de la carte remplie : rien ne bouge à l'arrivée des heures
   border-radius: var(--radius-card);
   background: var(--color-surface-card);
   color: var(--color-text-primary);
   overflow: hidden;
+
+  @include m.desktop {
+    min-height: 492px;
+  }
 
   &.is-wide {
     @include m.desktop {

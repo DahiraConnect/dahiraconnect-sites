@@ -172,6 +172,12 @@
     color: var(--color-text-on-dark);
     background: color-mix(in srgb, currentcolor 12%, transparent);
   }
+
+  // Page ouverte : même repère jaune que la barre du bas
+  &.is-active {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
 }
 
 .header__join {

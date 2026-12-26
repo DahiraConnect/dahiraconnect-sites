@@ -9,7 +9,7 @@
       <img [ngSrc]="dahira().logoSmallUrl ?? dahira().logoUrl" alt="" width="40" height="40" />
       <span class="dark-hero__name">{{ dahira().shortName }}</span>
     </a>
-    <a class="dark-hero__pray" routerLink="/prieres">
+    <a class="dark-hero__pray" routerLink="/prieres" routerLinkActive="is-active" ariaCurrentWhenActive="page">
       <i class="ph ph-clock" aria-hidden="true"></i>
       Prières
     </a>

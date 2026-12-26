@@ -127,6 +127,10 @@
   border-radius: var(--radius-lg);
   background: var(--color-surface-card);
   list-style: none;
+
+  &--wait {
+    min-height: 448px; // six lignes de 72 px + marges
+  }
 }
 
 .list__row {

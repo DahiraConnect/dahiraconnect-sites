@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, booleanAttribute, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TenantService } from '../../../core/tenant/tenant.service';
 
 /**
@@ -10,7 +10,7 @@ import { TenantService } from '../../../core/tenant/tenant.service';
  */
 @Component({
   selector: 'app-dark-hero',
-  imports: [RouterLink, NgOptimizedImage],
+  imports: [RouterLink, RouterLinkActive, NgOptimizedImage],
   templateUrl: './dark-hero.html',
   styleUrl: './dark-hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

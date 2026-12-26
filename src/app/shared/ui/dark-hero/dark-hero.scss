@@ -118,6 +118,13 @@
   &:active {
     background: rgb(255 255 255 / 0.18);
   }
+
+  // Page ouverte : même repère jaune que la barre du bas
+  &.is-active {
+    border-color: transparent;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
 }
 
 .dark-hero__brand {

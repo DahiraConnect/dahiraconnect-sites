@@ -37,7 +37,9 @@
           </li>
         }
       </ul>
-      <p class="hint">Heures estimées pour {{ city().name }}. Suivez l’appel de votre mosquée.</p>
+    } @else {
+      <!-- Même hauteur que la liste : rien ne bouge quand les heures arrivent -->
+      <div class="list list--wait" aria-hidden="true"></div>
     }
   </section>
 
@@ -48,10 +50,11 @@
     </button>
     <button type="button" class="btn btn--outline action" data-track="image_priere" [disabled]="!image()" (click)="download()">
       <i class="ph ph-download-simple" aria-hidden="true"></i>
-      Garder l’image
+      Télécharger l’image
     </button>
     <p class="message" role="status">
       {{ imageError() ? 'Pas d’image. Rechargez la page.' : message() }}
     </p>
+    <p class="hint">Heures estimées pour {{ city().name }}. Suivez l’appel de votre mosquée.</p>
   </div>
 </div>
