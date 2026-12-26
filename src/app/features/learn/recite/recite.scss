@@ -111,6 +111,18 @@
   list-style: none;
 }
 
+// « Salatoul Fatihi · 100 fois »
+.part {
+  margin-top: var(--space-4);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
 .line {
   // Sur téléphone : place pour la voix en haut et la barre de navigation en bas
   scroll-margin-block: 180px 100px;

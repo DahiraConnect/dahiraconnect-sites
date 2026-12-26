@@ -45,6 +45,9 @@
     }
     <ol class="lines">
       @for (c of cards(); track $index) {
+        @if (c.chapter) {
+          <li class="part">{{ c.chapter }}</li>
+        }
         <li
           #line
           class="line"
