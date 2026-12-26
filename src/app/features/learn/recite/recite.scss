@@ -1,0 +1,166 @@
+@use 'styles/mixins' as m;
+
+.recite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+// La voix reste sous les yeux pendant que le texte défile
+.voice {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-float);
+
+  @include m.desktop {
+    top: calc(var(--header-h) + var(--space-2));
+  }
+}
+
+.voice__play,
+.voice__option {
+  @include m.focus-ring;
+  @include m.flex-row(10px);
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice__play {
+  min-height: 60px;
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+  font-size: 20px;
+
+  i {
+    font-size: 26px;
+  }
+}
+
+.voice__track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--color-gold);
+  }
+}
+
+.voice__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.voice__option {
+  min-height: 48px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface-card);
+  color: var(--color-text-secondary);
+  font-size: 17px;
+
+  i {
+    font-size: 22px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-primary);
+  }
+}
+
+.voice__error {
+  font-weight: 600;
+  text-align: center;
+}
+
+.text__hint {
+  @include m.flex-row(var(--space-2));
+  justify-content: center;
+  margin-bottom: var(--space-3);
+  color: var(--color-text-secondary);
+
+  .ph {
+    font-size: 24px;
+  }
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  // Sur téléphone : place pour la voix en haut et la barre de navigation en bas
+  scroll-margin-block: 180px 100px;
+}
+
+.line__btn {
+  @include m.focus-ring;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: center;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  .is-active & {
+    border-color: var(--color-gold);
+    background: color-mix(in srgb, var(--color-gold) 22%, var(--color-surface-card));
+  }
+}
+
+.line__ar {
+  font-family: var(--font-arabic-text);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.9;
+
+  @include m.desktop {
+    font-size: 38px;
+  }
+}
+
+.line__read {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.line__fr {
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}

@@ -1,5 +1,5 @@
 import { Lesson } from '../models';
-import { cardIn, lessonLangs, lessonOutline } from './lesson';
+import { activeLine, cardIn, isTimed, lessonLangs, lessonOutline } from './lesson';
 
 const lesson = (cards: Lesson['cards']): Lesson => ({ cards });
 
@@ -42,5 +42,16 @@ describe('lesson', () => {
     const card = { title: 'Un', chapter: 'Partie', ar: { title: 'واحد', chapter: 'جزء' }, wo: { audio: '/wo.m4a' } };
     expect(cardIn(card, 'ar').chapter).toBe('جزء');
     expect(cardIn(card, 'wo').chapter).toBe('Partie');
+  });
+
+  it('trouve la phrase récitée', () => {
+    const starts = [0.7, 4, 10.2];
+    expect([0, 0.7, 3.9, 4, 30].map((t) => activeLine(starts, t))).toEqual([-1, 0, 0, 1, 2]);
+  });
+
+  it('n’allume rien si une phrase n’est pas calée', () => {
+    expect(activeLine([0.7, undefined, 10], 12)).toBe(-1);
+    expect(isTimed([1, 5, 3])).toBeFalse();
+    expect(isTimed([])).toBeFalse();
   });
 });

@@ -20,6 +20,7 @@ import { buildWaShare } from '../../core/utils/whatsapp';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { LANG_NAMES, LESSON_TEXT } from './lesson-i18n';
+import { Recite } from './recite/recite';
 import { SOURCE_AR } from '../quiz/quiz-i18n';
 
 /**
@@ -30,7 +31,7 @@ import { SOURCE_AR } from '../quiz/quiz-i18n';
  */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, DarkHero, NgOptimizedImage],
+  imports: [RouterLink, DarkHero, NgOptimizedImage, Recite],
   templateUrl: './lesson.page.html',
   styleUrl: './lesson.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,6 +45,8 @@ export default class LessonPage {
 
   protected readonly data = computed(() => this.quiz.withLesson(this.theme()));
   protected readonly cards = computed(() => this.data()?.lesson?.cards ?? []);
+  /** Texte à réciter (Salatul Fatihi…) : tout sur une page, la phrase s'allume avec la voix */
+  protected readonly recite = computed(() => this.data()?.lesson?.recite ?? null);
   protected readonly langs = computed(() => {
     const lesson = this.data()?.lesson;
     return lesson ? lessonLangs(lesson) : (['fr'] as LessonLang[]);
@@ -60,6 +63,12 @@ export default class LessonPage {
     const d = this.data();
     if (!d) return '';
     const name = this.tenant.dahira().name;
+    if (this.recite()) {
+      return buildWaShare(
+        `Apprends « ${d.title} » avec le ${name} : en arabe, en lettres françaises, avec le sens et la voix.`,
+        this.tenant.absoluteUrl(`/apprendre/${d.id}`),
+      );
+    }
     const text = this.isAr()
       ? `استمع إلى درس «${this.title()}» – ${name}. درس قصير، يُقرأ لك بصوت عالٍ.`
       : `Écoute la leçon « ${d.title} » du ${name}. C'est court, et le téléphone la lit pour toi.`;
@@ -112,6 +121,8 @@ export default class LessonPage {
   constructor() {
     afterNextRender(() => {
       const preferred = this.quiz.preferredLessonLang();
+      // Texte à réciter : l'arabe et le français sont déjà ensemble, rien à choisir
+      if (this.recite()) return;
       if (this.langs().includes(preferred)) this.lang.set(preferred);
       this.canSpeak.set(typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined');
       // Reprendre à la carte où l'on s'était arrêté
@@ -126,6 +137,10 @@ export default class LessonPage {
       this.listening = false;
       this.stop();
     });
+  }
+
+  protected reciteDone(): void {
+    this.quiz.markLessonDone(this.theme());
   }
 
   protected setLang(lang: LessonLang): void {

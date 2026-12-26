@@ -51,3 +51,16 @@ export function lessonOutline(titles: string[], chapters: (string | undefined)[]
   });
   return outline;
 }
+
+/**
+ * Phrase en cours de lecture à la seconde `time` (-1 : aucune).
+ * Rien ne s'allume tant que toutes les phrases n'ont pas leur début, dans l'ordre.
+ */
+export function activeLine(starts: (number | undefined)[], time: number): number {
+  return isTimed(starts) ? starts.filter((s) => s! <= time).length - 1 : -1;
+}
+
+/** Toutes les phrases ont-elles leur début, dans l'ordre ? */
+export function isTimed(starts: (number | undefined)[]): boolean {
+  return starts.length > 0 && starts.every((s, i) => s !== undefined && (i === 0 || s > starts[i - 1]!));
+}

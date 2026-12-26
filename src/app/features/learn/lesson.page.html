@@ -6,140 +6,163 @@
         {{ t().back }}
       </a>
       <h1 class="hero__title" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">{{ title() }}</h1>
-      <div class="progress">
-        <div class="progress__track" role="progressbar" [attr.aria-valuenow]="index() + 1" aria-valuemin="1" [attr.aria-valuemax]="total()" [attr.aria-label]="t().card + ' ' + (index() + 1) + ' ' + t().of + ' ' + total()">
-          <span class="progress__bar" [style.width.%]="progress()"></span>
+      @if (!recite()) {
+        <div class="progress">
+          <div class="progress__track" role="progressbar" [attr.aria-valuenow]="index() + 1" aria-valuemin="1" [attr.aria-valuemax]="total()" [attr.aria-label]="t().card + ' ' + (index() + 1) + ' ' + t().of + ' ' + total()">
+            <span class="progress__bar" [style.width.%]="progress()"></span>
+          </div>
+          <span class="progress__count" aria-hidden="true">{{ index() + 1 }} / {{ total() }}</span>
         </div>
-        <span class="progress__count" aria-hidden="true">{{ index() + 1 }} / {{ total() }}</span>
-      </div>
+      }
     </div>
   </app-dark-hero>
 
-  <div class="sheet container" [class.is-ar]="isAr()" [class.is-switching]="switching()">
-    <div class="layout">
-      <div class="main">
-        @if (langs().length > 1) {
-          <div class="lang" role="group" [attr.aria-label]="t().language" [style.--lang-count]="langs().length">
-            @for (l of langs(); track l) {
-              <button type="button" class="lang__btn" [attr.lang]="l === 'ar' ? 'ar' : l === 'wo' ? 'wo' : 'fr'" [attr.dir]="l === 'ar' ? 'rtl' : 'ltr'" [attr.aria-pressed]="lang() === l" (click)="setLang(l)">
-                {{ langNames[l] }}
-              </button>
-            }
-          </div>
-        }
-
-        @if (resumed() && !done()) {
-          <p class="resume" role="status">
-            <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>
-            <span>{{ t().resumed }} {{ index() + 1 }}.</span>
-            <button type="button" class="resume__btn" (click)="restart()">{{ t().fromStart }}</button>
-          </p>
-        }
-
-        @if (!done()) {
-          @if (card(); as c) {
-            <article class="card" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">
-              @if (c.chapter) {
-                <p class="card__chapter">{{ c.chapter }}</p>
-              }
-              @if (c.image) {
-                <img class="card__img" [ngSrc]="c.image" [alt]="c.imageAlt ?? ''" width="240" height="240" />
-              }
-              <h2 #cardHeading class="card__title" tabindex="-1" [attr.lang]="lang() === 'wo' ? 'fr' : null">{{ c.title }}</h2>
-              @if (c.text) {
-                <p class="card__text" [attr.lang]="lang() === 'wo' ? 'fr' : null">{{ c.text }}</p>
-              }
-              @if (canListen()) {
-                <button type="button" class="listen" [class.is-on]="playing()" [attr.aria-pressed]="playing()" (click)="toggleListen()">
-                  <i class="ph {{ playing() ? 'ph-stop' : 'ph-speaker-high' }}" aria-hidden="true"></i>
-                  {{ playing() ? t().stop : t().listen }}
-                </button>
-              }
-            </article>
-
-            <nav class="steps" [attr.aria-label]="t().card + ' ' + (index() + 1) + ' ' + t().of + ' ' + total()">
-              @if (index() > 0) {
-                <button type="button" class="btn btn--outline steps__prev" (click)="previous()">
-                  <i class="ph ph-arrow-left" aria-hidden="true"></i>
-                  {{ t().previous }}
-                </button>
-              }
-              <button type="button" class="btn btn--dark steps__next" (click)="next()">
-                {{ t().next }}
-                <i class="ph ph-arrow-right" aria-hidden="true"></i>
-              </button>
-            </nav>
-          }
-        } @else {
-          <section class="card end" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">
-            <span class="end__icon" aria-hidden="true"><i class="ph {{ d.icon || 'ph-question' }}"></i></span>
-            @if (withQuiz()) {
-              <p class="end__text">{{ t().quizHint }}</p>
-              <a class="btn btn--gold end__quiz" [routerLink]="['/quiz', d.id]">
-                <i class="ph-fill ph-play" aria-hidden="true"></i>
-                {{ t().quiz }}
-              </a>
-            } @else {
-              <p class="end__text">{{ t().doneHint }}</p>
-              <a class="btn btn--dark end__quiz" routerLink="/apprendre">{{ t().finish }}</a>
-            }
-            <a class="btn end__share" [href]="shareUrl()" target="_blank" rel="noopener">
-              <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-              {{ t().share }}
-            </a>
-            <button type="button" class="end__restart" (click)="restart()">
-              <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
-              {{ t().restart }}
-            </button>
-          </section>
-        }
-
-        @if (source()) {
-          <p class="source" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">{{ t().source }} {{ source() }}.</p>
-        }
-      </div>
-
-      <!-- Ordinateur : sommaire et quiz toujours à portée (masqué sur téléphone) -->
-      <aside class="panel" [attr.aria-label]="t().contents">
-        <p class="panel__title">{{ t().contents }}</p>
-        <div class="panel__list">
-          @for (part of outline(); track $index) {
-            @if (part.chapter) {
-              <p class="panel__chapter">{{ part.chapter }}</p>
-            }
-            <ol class="panel__items">
-              @for (item of part.items; track item.index) {
-                <li>
-                  <button
-                    type="button"
-                    class="panel__item"
-                    [class.is-current]="!done() && item.index === index()"
-                    [attr.aria-current]="!done() && item.index === index() ? 'step' : null"
-                    (click)="goTo(item.index)"
-                  >
-                    <span class="panel__mark" aria-hidden="true">
-                      @if (seen().has(item.index) && (done() || item.index !== index())) {
-                        <i class="ph ph-check"></i>
-                      }
-                    </span>
-                    <span class="panel__label" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">{{ item.title }}</span>
-                  </button>
-                </li>
-              }
-            </ol>
-          }
-        </div>
-        <a class="btn panel__share" [href]="shareUrl()" target="_blank" rel="noopener">
-          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-          {{ t().share }}
-        </a>
+  @if (recite(); as r) {
+    <div class="sheet container">
+      <app-recite [cards]="cards()" [recitation]="r" (finished)="reciteDone()" />
+      <div class="recite-end">
         @if (withQuiz()) {
-          <a class="btn btn--gold panel__quiz" [routerLink]="['/quiz', d.id]">
+          <a class="btn btn--gold end__quiz" [routerLink]="['/quiz', d.id]">
             <i class="ph-fill ph-play" aria-hidden="true"></i>
             {{ t().quiz }}
           </a>
         }
-      </aside>
+        <a class="btn end__share" [href]="shareUrl()" target="_blank" rel="noopener">
+          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+          {{ t().share }}
+        </a>
+        @if (source()) {
+          <p class="source">{{ t().source }} {{ source() }}.</p>
+        }
+      </div>
     </div>
-  </div>
+  } @else {
+    <div class="sheet container" [class.is-ar]="isAr()" [class.is-switching]="switching()">
+      <div class="layout">
+        <div class="main">
+          @if (langs().length > 1) {
+            <div class="lang" role="group" [attr.aria-label]="t().language" [style.--lang-count]="langs().length">
+              @for (l of langs(); track l) {
+                <button type="button" class="lang__btn" [attr.lang]="l === 'ar' ? 'ar' : l === 'wo' ? 'wo' : 'fr'" [attr.dir]="l === 'ar' ? 'rtl' : 'ltr'" [attr.aria-pressed]="lang() === l" (click)="setLang(l)">
+                  {{ langNames[l] }}
+                </button>
+              }
+            </div>
+          }
+
+          @if (resumed() && !done()) {
+            <p class="resume" role="status">
+              <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>
+              <span>{{ t().resumed }} {{ index() + 1 }}.</span>
+              <button type="button" class="resume__btn" (click)="restart()">{{ t().fromStart }}</button>
+            </p>
+          }
+
+          @if (!done()) {
+            @if (card(); as c) {
+              <article class="card" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">
+                @if (c.chapter) {
+                  <p class="card__chapter">{{ c.chapter }}</p>
+                }
+                @if (c.image) {
+                  <img class="card__img" [ngSrc]="c.image" [alt]="c.imageAlt ?? ''" width="240" height="240" />
+                }
+                <h2 #cardHeading class="card__title" tabindex="-1" [attr.lang]="lang() === 'wo' ? 'fr' : null">{{ c.title }}</h2>
+                @if (c.text) {
+                  <p class="card__text" [attr.lang]="lang() === 'wo' ? 'fr' : null">{{ c.text }}</p>
+                }
+                @if (canListen()) {
+                  <button type="button" class="listen" [class.is-on]="playing()" [attr.aria-pressed]="playing()" (click)="toggleListen()">
+                    <i class="ph {{ playing() ? 'ph-stop' : 'ph-speaker-high' }}" aria-hidden="true"></i>
+                    {{ playing() ? t().stop : t().listen }}
+                  </button>
+                }
+              </article>
+
+              <nav class="steps" [attr.aria-label]="t().card + ' ' + (index() + 1) + ' ' + t().of + ' ' + total()">
+                @if (index() > 0) {
+                  <button type="button" class="btn btn--outline steps__prev" (click)="previous()">
+                    <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                    {{ t().previous }}
+                  </button>
+                }
+                <button type="button" class="btn btn--dark steps__next" (click)="next()">
+                  {{ t().next }}
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </nav>
+            }
+          } @else {
+            <section class="card end" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">
+              <span class="end__icon" aria-hidden="true"><i class="ph {{ d.icon || 'ph-question' }}"></i></span>
+              @if (withQuiz()) {
+                <p class="end__text">{{ t().quizHint }}</p>
+                <a class="btn btn--gold end__quiz" [routerLink]="['/quiz', d.id]">
+                  <i class="ph-fill ph-play" aria-hidden="true"></i>
+                  {{ t().quiz }}
+                </a>
+              } @else {
+                <p class="end__text">{{ t().doneHint }}</p>
+                <a class="btn btn--dark end__quiz" routerLink="/apprendre">{{ t().finish }}</a>
+              }
+              <a class="btn end__share" [href]="shareUrl()" target="_blank" rel="noopener">
+                <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+                {{ t().share }}
+              </a>
+              <button type="button" class="end__restart" (click)="restart()">
+                <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+                {{ t().restart }}
+              </button>
+            </section>
+          }
+
+          @if (source()) {
+            <p class="source" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">{{ t().source }} {{ source() }}.</p>
+          }
+        </div>
+
+        <!-- Ordinateur : sommaire et quiz toujours à portée (masqué sur téléphone) -->
+        <aside class="panel" [attr.aria-label]="t().contents">
+          <p class="panel__title">{{ t().contents }}</p>
+          <div class="panel__list">
+            @for (part of outline(); track $index) {
+              @if (part.chapter) {
+                <p class="panel__chapter">{{ part.chapter }}</p>
+              }
+              <ol class="panel__items">
+                @for (item of part.items; track item.index) {
+                  <li>
+                    <button
+                      type="button"
+                      class="panel__item"
+                      [class.is-current]="!done() && item.index === index()"
+                      [attr.aria-current]="!done() && item.index === index() ? 'step' : null"
+                      (click)="goTo(item.index)"
+                    >
+                      <span class="panel__mark" aria-hidden="true">
+                        @if (seen().has(item.index) && (done() || item.index !== index())) {
+                          <i class="ph ph-check"></i>
+                        }
+                      </span>
+                      <span class="panel__label" [attr.lang]="isAr() ? 'ar' : null" [attr.dir]="isAr() ? 'rtl' : null">{{ item.title }}</span>
+                    </button>
+                  </li>
+                }
+              </ol>
+            }
+          </div>
+          <a class="btn panel__share" [href]="shareUrl()" target="_blank" rel="noopener">
+            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+            {{ t().share }}
+          </a>
+          @if (withQuiz()) {
+            <a class="btn btn--gold panel__quiz" [routerLink]="['/quiz', d.id]">
+              <i class="ph-fill ph-play" aria-hidden="true"></i>
+              {{ t().quiz }}
+            </a>
+          }
+        </aside>
+      </div>
+    </div>
+  }
 }

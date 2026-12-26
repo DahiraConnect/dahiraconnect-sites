@@ -39,11 +39,25 @@ export interface LessonCard {
   chapter?: string;
   ar?: LessonVersion;
   wo?: LessonVersion;
+  /** Texte à réciter : seconde où la voix commence cette phrase */
+  start?: number;
+}
+
+/**
+ * Texte à réciter (Salatul Fatihi…) : une seule voix pour tout le texte, et une carte par phrase.
+ * Sur la carte : `ar.title` = l'arabe, `title` = la lecture en lettres françaises, `text` = le sens.
+ */
+export interface Recitation {
+  /** La voix : un enregistrement ajouté depuis le bureau */
+  audio?: string;
+  /** Seconde où s'arrêter (l'enregistrement peut répéter le texte) */
+  end?: number;
 }
 
 /** Leçon à écouter avant le quiz (facultative) */
 export interface Lesson {
   cards: LessonCard[];
+  recite?: Recitation;
 }
 
 /** Un thème de la rubrique « Apprendre » : une leçon, un quiz, ou les deux. */

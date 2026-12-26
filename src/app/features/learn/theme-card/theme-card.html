@@ -10,7 +10,7 @@
       <p class="theme__desc">{{ t.description }}</p>
       <p class="theme__meta">
         @if (lesson()) {
-          {{ plural(t.lesson!.cards.length, 'carte') }}
+          {{ plural(t.lesson!.cards.length, t.lesson!.recite ? 'phrase' : 'carte') }}
           @if (chapters() > 1) {
             · {{ chapters() }} parties
           }

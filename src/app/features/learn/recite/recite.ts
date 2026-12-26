@@ -1,0 +1,176 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+  viewChildren,
+} from '@angular/core';
+import { LessonCard, Recitation } from '../../../core/models';
+import { activeLine, isTimed } from '../../../core/utils/lesson';
+
+/**
+ * Texte à réciter, pour apprendre par cœur : l'arabe, la lecture en lettres françaises et le sens.
+ * La phrase récitée s'allume avec la voix ; toucher une phrase la fait entendre seule.
+ */
+@Component({
+  selector: 'app-recite',
+  templateUrl: './recite.html',
+  styleUrl: './recite.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Recite {
+  readonly cards = input.required<LessonCard[]>();
+  readonly recitation = input.required<Recitation>();
+  /** Le texte a été écouté jusqu'au bout */
+  readonly finished = output<void>();
+
+  protected readonly canListen = computed(() => !!this.recitation().audio);
+  private readonly starts = computed(() => this.cards().map((c) => c.start));
+  /** Les phrases sont calées sur la voix : on peut les allumer et les écouter une par une */
+  protected readonly timed = computed(() => this.canListen() && isTimed(this.starts()));
+
+  protected readonly playing = signal(false);
+  protected readonly failed = signal(false);
+  protected readonly slow = signal(false);
+  protected readonly repeat = signal(false);
+  protected readonly active = signal(-1);
+  /** Avancement dans le texte, de 0 à 1 */
+  protected readonly progress = signal(0);
+
+  private voice: HTMLAudioElement | null = null;
+  /** Phrase écoutée seule (touchée), sinon null : tout le texte */
+  private only: number | null = null;
+  private ticker: ReturnType<typeof setInterval> | undefined;
+
+  private readonly zone = inject(NgZone);
+  private readonly lines = viewChildren<ElementRef<HTMLElement>>('line');
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.close());
+  }
+
+  private lastTap = -1;
+
+  /**
+   * Un toucher fait pendant le chargement est traité tout de suite, puis rejoué par Angular
+   * (withEventReplay) : sans ce filtre, « Écouter » se mettrait aussitôt en pause.
+   */
+  protected fresh(event: Event): boolean {
+    const replayed = event.timeStamp === this.lastTap;
+    this.lastTap = event.timeStamp;
+    return !replayed;
+  }
+
+  /** Écouter tout le texte, ou mettre en pause */
+  protected toggle(): void {
+    if (this.playing()) return this.voice?.pause();
+    const resume = this.only === null && this.active() >= 0;
+    this.only = null;
+    this.play(resume ? undefined : this.starts()[0]);
+  }
+
+  /** Écouter une seule phrase */
+  protected playLine(index: number): void {
+    if (!this.timed()) return;
+    this.only = index;
+    this.show(index);
+    this.play(this.starts()[index]);
+  }
+
+  protected toggleSlow(): void {
+    this.slow.update((s) => !s);
+    if (this.voice) this.voice.playbackRate = this.rate();
+  }
+
+  private rate = () => (this.slow() ? 0.75 : 1);
+
+  private play(from?: number): void {
+    this.failed.set(false);
+    this.voice ??= this.open();
+    this.voice.playbackRate = this.rate();
+    if (from !== undefined) this.voice.currentTime = from;
+    this.voice.play().catch((e: Error) => {
+      // Pause touchée pendant le chargement : ce n'est pas une panne
+      if (e.name !== 'AbortError') this.fail();
+    });
+  }
+
+  private open(): HTMLAudioElement {
+    const audio = new Audio(this.recitation().audio);
+    audio.onplaying = () => this.follow(true);
+    audio.onpause = () => this.follow(false);
+    audio.onended = () => this.end();
+    audio.onerror = () => this.fail();
+    return audio;
+  }
+
+  /** Suit la voix tant qu'elle parle */
+  private follow(on: boolean): void {
+    this.playing.set(on);
+    clearInterval(this.ticker);
+    // Hors d'Angular : un minuteur qui tourne lui ferait croire que la page charge encore,
+    // et il rejouerait à la fin de la lecture un toucher fait pendant le chargement
+    if (on) {
+      this.ticker = this.zone.runOutsideAngular(() => setInterval(() => this.tick(), 100));
+    }
+  }
+
+  private tick(): void {
+    const time = this.voice!.currentTime;
+    const starts = this.starts();
+    const from = starts[0] ?? 0;
+    const to = this.recitation().end ?? this.voice!.duration;
+    this.progress.set(to > from ? Math.min(1, Math.max(0, (time - from) / (to - from))) : 0);
+    if (!this.timed()) return;
+    const stop =
+      this.only === null ? this.recitation().end : (starts[this.only + 1] ?? this.recitation().end);
+    if (stop !== undefined && time >= stop) {
+      this.end();
+      return;
+    }
+    if (this.only === null) this.show(activeLine(starts, time));
+  }
+
+  private show(index: number): void {
+    if (index === this.active()) return;
+    this.active.set(index);
+    if (index < 0) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.lines()[index]?.nativeElement.scrollIntoView({
+      block: 'center',
+      behavior: calm ? 'auto' : 'smooth',
+    });
+  }
+
+  /** Fin du texte, ou de la phrase écoutée seule */
+  private end(): void {
+    if (this.only === null) this.finished.emit();
+    if (this.repeat()) return this.play(this.starts()[this.only ?? 0] ?? 0);
+    this.voice!.pause();
+    this.follow(false);
+    // Phrase seule : elle reste allumée, prête à être touchée encore
+    if (this.only !== null) return;
+    this.active.set(-1);
+    this.progress.set(0);
+  }
+
+  private fail(): void {
+    this.close();
+    this.failed.set(true);
+  }
+
+  private close(): void {
+    this.follow(false);
+    if (this.voice) {
+      this.voice.onplaying = this.voice.onpause = this.voice.onended = this.voice.onerror = null;
+      this.voice.pause();
+    }
+    this.voice = null;
+  }
+}

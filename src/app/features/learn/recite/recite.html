@@ -1,0 +1,72 @@
+<div class="recite">
+  @if (canListen()) {
+    <div class="voice">
+      <button type="button" class="voice__play" (click)="fresh($event) && toggle()">
+        <i class="{{ playing() ? 'ph ph-pause' : 'ph-fill ph-play' }}" aria-hidden="true"></i>
+        {{ playing() ? 'Pause' : 'Écouter' }}
+      </button>
+      <div class="voice__track" aria-hidden="true">
+        <span [style.width.%]="progress() * 100"></span>
+      </div>
+      <div class="voice__options">
+        <button
+          type="button"
+          class="voice__option"
+          [attr.aria-pressed]="repeat()"
+          (click)="fresh($event) && repeat.set(!repeat())"
+        >
+          <i class="ph ph-repeat" aria-hidden="true"></i>
+          Répéter
+        </button>
+        <button
+          type="button"
+          class="voice__option"
+          [attr.aria-pressed]="slow()"
+          (click)="fresh($event) && toggleSlow()"
+        >
+          <i class="ph ph-timer" aria-hidden="true"></i>
+          Lent
+        </button>
+      </div>
+      @if (failed()) {
+        <p class="voice__error" role="alert">
+          La voix ne s’ouvre pas. Vérifiez votre connexion et réessayez.
+        </p>
+      }
+    </div>
+  }
+
+  <div class="text">
+    @if (timed()) {
+      <p class="text__hint">
+        <i class="ph ph-hand-tap" aria-hidden="true"></i>
+        Touchez une phrase pour l’entendre seule.
+      </p>
+    }
+    <ol class="lines">
+      @for (c of cards(); track $index) {
+        <li
+          #line
+          class="line"
+          [class.is-active]="active() === $index"
+          [attr.aria-current]="active() === $index ? 'true' : null"
+        >
+          <button
+            type="button"
+            class="line__btn"
+            [disabled]="!timed()"
+            (click)="fresh($event) && playLine($index)"
+          >
+            @if (c.ar?.title; as ar) {
+              <span class="line__ar" lang="ar" dir="rtl">{{ ar }}</span>
+            }
+            <span class="line__read">{{ c.title }}</span>
+            @if (c.text) {
+              <span class="line__fr">{{ c.text }}</span>
+            }
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+</div>
