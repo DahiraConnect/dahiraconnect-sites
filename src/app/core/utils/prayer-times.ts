@@ -1,5 +1,3 @@
-import { CALENDAR, CALENDAR_OFFSETS } from './prayer-calendar';
-
 /**
  * Entrée de l'heure des prières, calculée sur l'appareil (aucun service extérieur).
  * Ligue islamique mondiale : Fajr à 18°, Icha à 17° sous l'horizon ; Asr : ombre égale à l'objet.
@@ -14,6 +12,8 @@ export interface City {
   lng: number;
   /** Autres noms reconnus dans l'adresse du dahira */
   aliases?: string[];
+  /** Agglomération de Dakar : mêmes heures que Dakar */
+  suburb?: boolean;
 }
 
 export interface Prayer {
@@ -27,8 +27,6 @@ export interface Prayer {
 export interface PrayerDay {
   prayers: Prayer[];
   sunrise: number;
-  /** Semaine du calendrier publié ; absente : heures calculées. */
-  calendar?: string;
 }
 
 export const CITIES: readonly City[] = [
@@ -37,27 +35,27 @@ export const CITIES: readonly City[] = [
   { id: 'bignona', name: 'Bignona', lat: 12.81, lng: -16.226 },
   { id: 'diourbel', name: 'Diourbel', lat: 14.655, lng: -16.231 },
   { id: 'fatick', name: 'Fatick', lat: 14.339, lng: -16.411 },
-  { id: 'guediawaye', name: 'Guédiawaye', lat: 14.776, lng: -17.395 },
+  { id: 'guediawaye', name: 'Guédiawaye', lat: 14.776, lng: -17.395, suburb: true },
   { id: 'kaffrine', name: 'Kaffrine', lat: 14.106, lng: -15.551 },
   { id: 'kaolack', name: 'Kaolack', lat: 14.152, lng: -16.073 },
   { id: 'kedougou', name: 'Kédougou', lat: 12.557, lng: -12.175 },
-  { id: 'keur-massar', name: 'Keur Massar', lat: 14.783, lng: -17.311 },
+  { id: 'keur-massar', name: 'Keur Massar', lat: 14.783, lng: -17.311, suburb: true },
   { id: 'kolda', name: 'Kolda', lat: 12.884, lng: -14.95 },
   { id: 'linguere', name: 'Linguère', lat: 15.395, lng: -15.119 },
   { id: 'louga', name: 'Louga', lat: 15.614, lng: -16.225 },
   { id: 'matam', name: 'Matam', lat: 15.656, lng: -13.255 },
   { id: 'mbour', name: 'Mbour', lat: 14.42, lng: -16.964 },
-  { id: 'pikine', name: 'Pikine', lat: 14.755, lng: -17.391 },
+  { id: 'pikine', name: 'Pikine', lat: 14.755, lng: -17.391, suburb: true },
   { id: 'podor', name: 'Podor', lat: 16.652, lng: -14.959 },
   { id: 'richard-toll', name: 'Richard-Toll', lat: 16.462, lng: -15.7 },
-  { id: 'rufisque', name: 'Rufisque', lat: 14.716, lng: -17.273 },
+  { id: 'rufisque', name: 'Rufisque', lat: 14.716, lng: -17.273, suburb: true },
   { id: 'saint-louis', name: 'Saint-Louis', lat: 16.033, lng: -16.489, aliases: ['ndar'] },
   { id: 'sedhiou', name: 'Sédhiou', lat: 12.708, lng: -15.557 },
   { id: 'tambacounda', name: 'Tambacounda', lat: 13.771, lng: -13.667 },
   { id: 'thies', name: 'Thiès', lat: 14.791, lng: -16.926 },
   { id: 'tivaouane', name: 'Tivaouane', lat: 14.952, lng: -16.822 },
   { id: 'touba', name: 'Touba', lat: 14.866, lng: -15.883, aliases: ['mbacke'] },
-  { id: 'yeumbeul', name: 'Yeumbeul', lat: 14.772, lng: -17.351 },
+  { id: 'yeumbeul', name: 'Yeumbeul', lat: 14.772, lng: -17.351, suburb: true },
   { id: 'ziguinchor', name: 'Ziguinchor', lat: 12.583, lng: -16.272 },
 ];
 
@@ -133,22 +131,35 @@ export function prayerDay(day: string, city: Pick<City, 'lat' | 'lng'>): PrayerD
   };
 }
 
-const toMinutes = (time: string) => +time.slice(0, 2) * 60 + +time.slice(3);
+/** Heures suivies par les mosquées au Sénégal, tirées des horaires publiés (2017, 2018, 2026). */
+const TISBAR = 14 * 60 + 15;
+const TAKUSSAN = 16 * 60 + 45;
+const TAKUSSAN_LATE = 17 * 60;
+/** Du 20 février (constaté) au 30 septembre (supposé : aucun relevé entre mars et novembre). */
+const isLateSeason = (day: string) => day.slice(5) >= '02-20' && day.slice(5) <= '09-30';
+/** Timis est annoncé 7 minutes après le coucher du soleil, Guéé une heure après Timis. */
+const TIMIS_DELAY = 7;
+const GUEE_DELAY = 60;
+const SOUBBAH_DELAY = 15;
 
-/** Heures du jour : le calendrier publié s'il couvre ce jour et cette ville, sinon le calcul. */
+/** Heures du jour telles que les mosquées les annoncent, sans saisie : soleil du jour et usages du pays. */
 export function prayerTimes(day: string, city: City): PrayerDay {
-  const computed = prayerDay(day, city);
-  const week = CALENDAR.find((w) => day >= w.from && day <= w.to);
-  const offset = CALENDAR_OFFSETS[city.id];
-  if (!week || offset === undefined) return computed;
-  const [fajr, ...others] = computed.prayers;
+  const dakar = CITIES[0];
+  const { sunrise, prayers } = prayerDay(day, city.suburb ? dakar : city);
+  const [fajr, dhuhr, asr, maghrib, isha] = prayers;
+  // Heures fixes à Dakar ; ailleurs, décalées comme le soleil (Tambacounda : -15 min).
+  const shift = Math.round(city.suburb ? 0 : (dakar.lng - city.lng) * 4);
+  const timis = maghrib.minutes + TIMIS_DELAY;
   return {
-    sunrise: computed.sunrise,
-    calendar: week.label,
-    prayers: [fajr, { id: 'sobh' as const, name: 'Sobh', wolof: 'Soubbah', minutes: 0 }, ...others].map((p) => ({
-      ...p,
-      minutes: toMinutes(week.times[p.id]) + offset,
-    })),
+    sunrise,
+    prayers: [
+      fajr,
+      { id: 'sobh', name: 'Sobh', wolof: 'Soubbah', minutes: fajr.minutes + SOUBBAH_DELAY },
+      { ...dhuhr, minutes: TISBAR + shift },
+      { ...asr, minutes: (isLateSeason(day) ? TAKUSSAN_LATE : TAKUSSAN) + shift },
+      { ...maghrib, minutes: timis },
+      { ...isha, minutes: timis + GUEE_DELAY },
+    ],
   };
 }
 

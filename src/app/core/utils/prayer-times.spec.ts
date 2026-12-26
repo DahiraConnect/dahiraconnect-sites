@@ -36,16 +36,51 @@ describe('heures de prière', () => {
     }
   });
 
-  it('suit le calendrier publié, avec l’écart de la ville, puis revient au calcul', () => {
-    const city = (id: string) => CITIES.find((c) => c.id === id)!;
-    const times = (day: string, id: string) =>
-      prayerTimes(day, city(id)).prayers.map((p) => fmtMinutes(p.minutes)).join(' ');
-    expect(times('2026-12-25', 'dakar')).toBe('06:18 06:33 14:15 16:45 18:56 19:56');
-    expect(times('2026-12-31', 'yeumbeul')).toBe('06:18 06:33 14:15 16:45 18:56 19:56');
-    expect(times('2026-12-26', 'tambacounda')).toBe('06:03 06:18 14:00 16:30 18:41 19:41');
-    expect(prayerTimes('2026-12-26', city('touba')).calendar).toBeUndefined();
-    expect(prayerTimes('2027-01-01', city('dakar')).prayers.length).toBe(5);
-    expect(prayerTimes('2026-12-24', city('dakar')).calendar).toBeUndefined();
+  // Horaires publiés : affiche du 25 au 31/12/2026, seneweb.com (Ramadan 2026), leral.net (2017)
+  const published: [string, string][] = [
+    ['2026-12-25', '06:18 06:33 14:15 16:45 18:56 19:56'],
+    ['2026-12-31', '06:18 06:33 14:15 16:45 18:56 19:56'],
+    ['2026-02-18', '06:18 06:33 14:15 16:45 19:22 20:22'],
+    ['2026-02-26', '06:15 06:30 14:15 17:00 19:24 20:24'],
+    ['2026-03-06', '06:11 06:26 14:15 17:00 19:26 20:26'],
+    ['2026-03-14', '06:07 06:22 14:15 17:00 19:27 20:27'],
+    ['2017-03-09', '06:09 06:24 14:15 17:00 19:26 20:26'],
+  ];
+  for (const [day, expected] of published) {
+    it(`retrouve les heures publiées au Sénégal à 3 minutes près : ${day}`, () => {
+      const got = prayerTimes(day, CITIES[0]).prayers;
+      expected.split(' ').forEach((time, i) => {
+        expect(Math.abs(got[i].minutes - toMin(time)))
+          .withContext(`${got[i].wolof} : ${fmtMinutes(got[i].minutes)} au lieu de ${time}`)
+          .toBeLessThanOrEqual(3);
+      });
+    });
+  }
+
+  it('ne donne jamais une heure avant l’entrée de la prière', () => {
+    for (const city of CITIES) {
+      for (let i = 0; i < 366; i += 5) {
+        const day = addDays('2027-01-01', i);
+        const start = new Map(prayerDay(day, city).prayers.map((p) => [p.id, p.minutes]));
+        const times = prayerTimes(day, city).prayers;
+        expect(times.every((p, j) => j === 0 || p.minutes > times[j - 1].minutes)).toBeTrue();
+        for (const p of times) {
+          // Guéé suit l'usage (1 h après Timis), parfois quelques minutes avant le calcul à 17°.
+          const margin = p.id === 'isha' ? 12 : 1;
+          expect(p.minutes)
+            .withContext(`${city.name}, ${day}, ${p.wolof}`)
+            .toBeGreaterThanOrEqual((start.get(p.id) ?? 0) - margin);
+        }
+      }
+    }
+  });
+
+  it('suit Dakar en banlieue et décale les heures fixes ailleurs', () => {
+    const tisbar = (id: string) =>
+      fmtMinutes(prayerTimes('2026-12-26', CITIES.find((c) => c.id === id)!).prayers[2].minutes);
+    expect(tisbar('yeumbeul')).toBe('14:15');
+    expect(tisbar('tambacounda')).toBe('14:00');
+    expect(tisbar('diourbel')).toBe('14:10');
   });
 
   it('annonce la prochaine prière, « c’est l’heure », puis le lendemain', () => {
@@ -56,9 +91,9 @@ describe('heures de prière', () => {
     expect(at('2026-12-26T14:30')).toBe('Takussan dans 2 h 15');
     expect(at('2026-12-26T16:44')).toBe('Takussan dans 1 min');
     expect(at('2026-12-26T16:45')).toBe('Takussan C’est l’heure');
-    expect(at('2026-12-26T16:55')).toBe('Timis dans 2 h 01');
-    expect(at('2026-12-26T23:18')).toBe('Fadjr dans 7 h');
-    expect(at('2026-12-31T23:00')).toContain('Fadjr dans 7 h 1');
+    expect(at('2026-12-26T16:55')).toBe('Timis dans 2 h');
+    expect(at('2026-12-26T23:18')).toBe('Fadjr dans 6 h 58');
+    expect(at('2026-12-31T23:00')).toBe('Fadjr dans 7 h 19');
   });
 
   it('trouve la ville du dahira', () => {

@@ -23,7 +23,7 @@ import { NextPrayer } from '../../shared/ui/next-prayer/next-prayer';
 import { PrayerSky } from '../../shared/ui/next-prayer/prayer-sky';
 import { drawPrayerImage } from './prayer-image';
 
-/** La prochaine prière en grand ; toutes les heures et l'image à envoyer, un geste plus loin. */
+/** La prochaine prière en grand ; toutes les heures et l'image à envoyer, sans rien ouvrir. */
 @Component({
   selector: 'app-prayer-page',
   imports: [DarkHero, NextPrayer, PrayerSky],
@@ -39,8 +39,6 @@ export default class PrayerPage {
   protected readonly city = this.prayer.city;
   protected readonly fmtMinutes = fmtMinutes;
 
-  /** Toutes les heures : fermé au départ, pour ne montrer que l'essentiel. */
-  protected readonly open = signal(false);
   private readonly offset = signal(0);
 
   /** Jour au Sénégal ; change seulement à minuit, pas à chaque minute. */
@@ -116,12 +114,6 @@ export default class PrayerPage {
 
   protected move(n: number): void {
     this.offset.update((o) => o + n);
-  }
-
-  /** Refermer revient à aujourd'hui : l'image envoyée est toujours celle qu'on voit. */
-  protected toggle(): void {
-    this.open.update((o) => !o);
-    if (!this.open()) this.offset.set(0);
   }
 
   protected chooseCity(event: Event): void {

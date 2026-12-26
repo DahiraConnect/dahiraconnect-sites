@@ -1,4 +1,5 @@
 import { PrayerDay, fmtMinutes } from '../../core/utils/prayer-times';
+import { MOSQUE_PATH } from '../../shared/ui/next-prayer/mosque';
 
 /** Full HD vertical : le format des statuts WhatsApp. */
 export const IMAGE_WIDTH = 1080;
@@ -31,6 +32,33 @@ function box(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: 
   ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r);
   ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/** Étoile à huit branches (deux carrés croisés), motif des zelliges. */
+function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  for (const turn of [0, Math.PI / 4]) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = turn + (i * Math.PI) / 2;
+      ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+}
+
+/** Arche de mihrab, de la base `bottom` à la pointe `top`. */
+function arch(ctx: CanvasRenderingContext2D, inset: number, top: number, bottom: number) {
+  const right = IMAGE_WIDTH - inset;
+  const cx = IMAGE_WIDTH / 2;
+  const spring = top + 330;
+  ctx.beginPath();
+  ctx.moveTo(inset, bottom);
+  ctx.lineTo(inset, spring);
+  ctx.bezierCurveTo(inset, top + 130, cx - 190, top + 90, cx, top);
+  ctx.bezierCurveTo(cx + 190, top + 90, right, top + 130, right, spring);
+  ctx.lineTo(right, bottom);
   ctx.closePath();
 }
 
@@ -77,8 +105,46 @@ export async function drawPrayerImage(data: PrayerImage): Promise<Blob> {
 
   ctx.fillStyle = v('--color-surface');
   ctx.fillRect(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
-  ctx.fillStyle = v('--color-primary');
-  ctx.fillRect(0, 0, IMAGE_WIDTH, 800);
+  // Haut : motif étoilé, puis une arche plus claire bordée d'or
+  const header = 820;
+  const night = ctx.createLinearGradient(0, 0, 0, header);
+  night.addColorStop(0, v('--color-primary-deep'));
+  night.addColorStop(1, v('--color-primary'));
+  ctx.fillStyle = night;
+  ctx.fillRect(0, 0, IMAGE_WIDTH, header);
+  const gold = v('--color-gold-line');
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, IMAGE_WIDTH, header);
+  ctx.clip();
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 2;
+  ctx.globalAlpha = 0.4;
+  for (let y = 0; y <= header; y += 90) {
+    for (let x = 0; x <= IMAGE_WIDTH; x += 90) star(ctx, x, y, 45);
+  }
+  ctx.globalAlpha = 1;
+  const glow = ctx.createLinearGradient(0, 60, 0, header);
+  glow.addColorStop(0, v('--color-primary-mid'));
+  glow.addColorStop(1, v('--color-primary'));
+  ctx.fillStyle = glow;
+  arch(ctx, 40, 50, header + 20);
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.lineWidth = 2;
+  arch(ctx, 58, 74, header + 20);
+  ctx.stroke();
+  ctx.restore();
+
+  // Bas : silhouette de mosquée, très claire
+  ctx.save();
+  ctx.translate(0, IMAGE_HEIGHT - 150);
+  ctx.scale(IMAGE_WIDTH / 640, 150 / 160);
+  ctx.fillStyle = v('--color-border');
+  ctx.globalAlpha = 0.6;
+  ctx.fill(new Path2D(MOSQUE_PATH));
+  ctx.restore();
 
   // Haut et bas laissés libres : WhatsApp y pose ses boutons sur un statut.
   if (logo) {
@@ -98,10 +164,10 @@ export async function drawPrayerImage(data: PrayerImage): Promise<Blob> {
   }
   const onDark = v('--color-text-on-dark');
   text(data.dahira, cx, 358, (s) => body(s, 600), 38, onDark);
-  text('Heures de prière', cx, 486, display, 108, onDark);
+  text('Heures de prière', cx, 486, display, 104, onDark, 'center', 860);
   text(`${data.city} · ${data.date}`, cx, 566, (s) => body(s), 42, onDark);
 
-  // Carte des prières : cinq par calcul, six avec le calendrier (Sobh)
+  // Carte des prières
   const left = 72;
   const top = 636;
   const count = data.day.prayers.length;
@@ -131,12 +197,9 @@ export async function drawPrayerImage(data: PrayerImage): Promise<Blob> {
   });
 
   const under = top + row * count + 32;
-  text(`Lever du soleil : ${fmtMinutes(data.day.sunrise)}`, cx, under + 78, (s) => body(s, 600), 38, ink);
-  const source = data.day.calendar
-    ? `Calendrier ${data.day.calendar}`
-    : 'Début de l’heure de chaque prière, par calcul';
-  text(source, cx, under + 132, (s) => body(s), 32, soft);
-  text(data.site, cx, under + 180, (s) => body(s, 600), 32, soft);
+  text(`Lever du soleil : ${fmtMinutes(data.day.sunrise)}`, cx, under + 66, (s) => body(s, 600), 38, ink);
+  text('Heures estimées. Suivez l’appel de votre mosquée.', cx, under + 116, (s) => body(s), 32, soft);
+  text(data.site, cx, under + 164, (s) => body(s, 600), 32, soft);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Image vide'))), 'image/png'),

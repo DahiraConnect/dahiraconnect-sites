@@ -4,14 +4,13 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  width: 100%;
-  max-width: 600px;
-  margin-inline: auto;
   padding: var(--space-2) var(--gutter) 0;
 
   @include m.desktop {
+    flex-direction: row;
     align-items: center;
-    padding-top: var(--space-8);
+    justify-content: space-between;
+    padding-top: var(--space-6);
   }
 }
 
@@ -53,25 +52,38 @@
     appearance: none;
     cursor: pointer;
   }
-
-  @include m.desktop {
-    align-self: center;
-  }
 }
 
 .sheet {
   @include m.overlap-sheet;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  max-width: 600px;
-  margin-inline: auto;
+  gap: var(--space-5);
   padding: var(--space-5) var(--gutter) var(--space-10);
 
+  // Prochaine prière et partage à gauche, toutes les heures à droite
   @include m.desktop {
-    padding-top: var(--space-8);
+    display: grid;
+    grid-template: 'now all' auto 'actions all' 1fr / 1fr 1fr;
+    gap: var(--space-5) var(--space-10);
+    padding-top: var(--space-10);
     padding-bottom: 96px;
+  }
+}
+
+.now {
+  @include m.desktop {
+    grid-area: now;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  @include m.desktop {
+    grid-area: actions;
   }
 }
 
@@ -82,15 +94,6 @@
 
   .ph {
     font-size: 28px;
-  }
-
-  .action__caret {
-    font-size: 20px;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  &[aria-expanded='true'] .action__caret {
-    transform: rotate(180deg);
   }
 
   &--wa {
@@ -108,8 +111,8 @@
   flex-direction: column;
   gap: var(--space-3);
 
-  &[hidden] {
-    display: none;
+  @include m.desktop {
+    grid-area: all;
   }
 }
 
@@ -166,13 +169,10 @@
   border-radius: var(--radius-md);
 
   &.is-next {
-    background: var(--color-primary);
-    color: var(--color-text-on-dark);
+    background: var(--color-gold-soft);
+    color: var(--color-primary);
 
-    .list__sky {
-      color: var(--color-gold-soft);
-    }
-
+    .list__sky,
     .list__name {
       color: inherit;
     }

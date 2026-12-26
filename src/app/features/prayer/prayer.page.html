@@ -14,19 +14,15 @@
   </div>
 </app-dark-hero>
 
-<div class="sheet">
-  <section aria-labelledby="prochaine">
-    <h2 id="prochaine" class="sr-only">Prochaine prière</h2>
-    <app-next-prayer />
-  </section>
+<div class="sheet container">
+  <div class="now">
+    <section aria-labelledby="prochaine">
+      <h2 id="prochaine" class="sr-only">Prochaine prière</h2>
+      <app-next-prayer />
+    </section>
+  </div>
 
-  <button type="button" class="btn btn--outline action" [attr.aria-expanded]="open()" aria-controls="toutes" (click)="toggle()">
-    <i class="ph ph-clock" aria-hidden="true"></i>
-    {{ open() ? 'Fermer' : 'Toutes les heures' }}
-    <i class="ph ph-caret-down action__caret" aria-hidden="true"></i>
-  </button>
-
-  <section id="toutes" class="all" aria-labelledby="jour" [hidden]="!open()">
+  <section class="all" aria-labelledby="jour">
     <div class="day">
       <button type="button" class="day__btn" aria-label="Jour précédent" (click)="move(-1)">
         <i class="ph ph-caret-left" aria-hidden="true"></i>
@@ -50,29 +46,21 @@
           </li>
         }
       </ul>
-      <p class="hint">
-        @if (t.calendar) {
-          Calendrier du Sénégal, {{ t.calendar }}.
-        } @else {
-          Début de l’heure, par calcul. Votre mosquée peut prier plus tard.
-        }
-      </p>
+      <p class="hint">Heures estimées pour {{ city().name }}. Suivez l’appel de votre mosquée.</p>
     }
   </section>
 
-  <button type="button" class="btn action action--wa" data-track="partage_priere" [disabled]="!image()" (click)="share()">
-    <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-    Envoyer sur WhatsApp
-  </button>
-
-  @if (open()) {
+  <div class="actions">
+    <button type="button" class="btn action action--wa" data-track="partage_priere" [disabled]="!image()" (click)="share()">
+      <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+      Envoyer sur WhatsApp
+    </button>
     <button type="button" class="btn btn--outline action" data-track="image_priere" [disabled]="!image()" (click)="download()">
       <i class="ph ph-download-simple" aria-hidden="true"></i>
       Garder l’image
     </button>
-  }
-
-  <p class="message" role="status">
-    {{ imageError() ? 'L’image n’a pas pu être préparée. Rechargez la page.' : message() }}
-  </p>
+    <p class="message" role="status">
+      {{ imageError() ? 'L’image n’a pas pu être préparée. Rechargez la page.' : message() }}
+    </p>
+  </div>
 </div>
