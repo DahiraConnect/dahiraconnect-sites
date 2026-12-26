@@ -1,16 +1,7 @@
 <app-dark-hero>
   <div class="hero">
     <h1 class="hero__title">Heures de prière</h1>
-    <label class="city">
-      <span class="sr-only">Ville</span>
-      <i class="ph ph-map-pin" aria-hidden="true"></i>
-      <select (change)="chooseCity($event)">
-        @for (c of cities; track c.id) {
-          <option [value]="c.id" [selected]="c.id === city().id">{{ c.name }}</option>
-        }
-      </select>
-      <i class="ph ph-caret-down" aria-hidden="true"></i>
-    </label>
+    <app-city-picker />
   </div>
 </app-dark-hero>
 

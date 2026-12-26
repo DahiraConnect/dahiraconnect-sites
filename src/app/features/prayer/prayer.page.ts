@@ -10,7 +10,6 @@ import { PrayerService } from '../../core/data/prayer.service';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { fmtDate, fmtDayMonth, fmtWeekday } from '../../core/utils/dates';
 import {
-  CITIES,
   addDays,
   fmtMinutes,
   prayerTimes,
@@ -21,12 +20,13 @@ import { buildWaShare } from '../../core/utils/whatsapp';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { NextPrayer } from '../../shared/ui/next-prayer/next-prayer';
 import { PrayerSky } from '../../shared/ui/next-prayer/prayer-sky';
+import { CityPicker } from './city-picker/city-picker';
 import { drawPrayerImage } from './prayer-image';
 
 /** La prochaine prière en grand ; toutes les heures et l'image à envoyer, sans rien ouvrir. */
 @Component({
   selector: 'app-prayer-page',
-  imports: [DarkHero, NextPrayer, PrayerSky],
+  imports: [CityPicker, DarkHero, NextPrayer, PrayerSky],
   templateUrl: './prayer.page.html',
   styleUrl: './prayer.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,7 +35,6 @@ export default class PrayerPage {
   private readonly tenant = inject(TenantService);
   private readonly prayer = inject(PrayerService);
   private readonly dahira = this.tenant.dahira;
-  protected readonly cities = CITIES;
   protected readonly city = this.prayer.city;
   protected readonly fmtMinutes = fmtMinutes;
 
@@ -114,10 +113,6 @@ export default class PrayerPage {
 
   protected move(n: number): void {
     this.offset.update((o) => o + n);
-  }
-
-  protected chooseCity(event: Event): void {
-    this.prayer.choose((event.target as HTMLSelectElement).value);
   }
 
   protected download(): void {

@@ -1,4 +1,4 @@
-import { CITIES, addDays, cityFor, fmtMinutes, fmtWait, nextPrayer, prayerDay, prayerText, prayerTimes } from './prayer-times';
+import { CITIES, addDays, cityFor, fmtMinutes, fmtWait, nearestCity, nextPrayer, prayerDay, prayerText, prayerTimes } from './prayer-times';
 
 const toMin = (s: string) => +s.slice(0, 2) * 60 + +s.slice(3);
 const order = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
@@ -101,6 +101,13 @@ describe('heures de prière', () => {
     expect(cityFor(undefined, 'THIES').id).toBe('thies');
     expect(cityFor('Keur Massar').id).toBe('keur-massar');
     expect(cityFor('Paris').id).toBe('dakar');
+  });
+
+  it('trouve la ville la plus proche d’une position', () => {
+    expect(nearestCity(14.77, -17.35)?.id).toBe('yeumbeul');
+    expect(nearestCity(14.85, -15.9)?.id).toBe('touba');
+    expect(nearestCity(12.56, -16.28)?.id).toBe('ziguinchor');
+    expect(nearestCity(48.85, 2.35)).toBeNull();
   });
 
   it('change d’année et écrit le texte partagé', () => {

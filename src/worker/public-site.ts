@@ -253,7 +253,7 @@ export function avecProtections(response: Response): Response {
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set(
     'Permissions-Policy',
-    'camera=(), geolocation=(), payment=(), usb=(), microphone=(self)',
+    'camera=(), geolocation=(self), payment=(), usb=(), microphone=(self)',
   );
   return new Response(response.body, {
     status: response.status,

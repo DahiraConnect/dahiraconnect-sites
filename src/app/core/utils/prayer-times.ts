@@ -81,6 +81,16 @@ export function cityFor(...texts: (string | undefined)[]): City {
   return CITIES[0];
 }
 
+/** Au-delà, la position n'est pas au Sénégal (ou tout proche). */
+const MAX_DISTANCE_KM = 120;
+
+/** Ville de la liste la plus proche d'une position ; null si elle est trop loin. */
+export function nearestCity(lat: number, lng: number): City | null {
+  const km = (c: City) => Math.hypot((c.lat - lat) * 111, (c.lng - lng) * 107);
+  const nearest = CITIES.reduce((a, b) => (km(b) < km(a) ? b : a));
+  return km(nearest) <= MAX_DISTANCE_KM ? nearest : null;
+}
+
 const RAD = Math.PI / 180;
 const sin = (d: number) => Math.sin(d * RAD);
 const cos = (d: number) => Math.cos(d * RAD);

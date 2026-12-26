@@ -1,0 +1,35 @@
+<button type="button" class="open" aria-haspopup="dialog" (click)="open()">
+  <i class="ph ph-map-pin" aria-hidden="true"></i>
+  <span><span class="sr-only">Ville : </span>{{ city().name }}</span>
+  <i class="ph ph-caret-down" aria-hidden="true"></i>
+</button>
+
+<dialog #dialog class="panel" aria-labelledby="choix-ville" (click)="onBackdrop($event)">
+  <div class="panel__inner">
+    <div class="panel__head">
+      <h2 id="choix-ville" class="panel__title">Votre ville</h2>
+      <button type="button" class="panel__close" aria-label="Fermer" (click)="close()">
+        <i class="ph ph-x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn--gold panel__locate" [attr.aria-disabled]="locating()" (click)="locate()">
+      <i class="ph ph-map-pin" aria-hidden="true"></i>
+      {{ locating() ? 'Recherche…' : 'Ma position' }}
+    </button>
+    <p class="panel__error" role="status">{{ error() }}</p>
+
+    <ul class="cities">
+      @for (c of cities; track c.id) {
+        <li>
+          <button type="button" class="cities__item" [attr.aria-pressed]="c.id === city().id" (click)="choose(c.id)">
+            {{ c.name }}
+            @if (c.id === city().id) {
+              <i class="ph ph-check" aria-hidden="true"></i>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</dialog>

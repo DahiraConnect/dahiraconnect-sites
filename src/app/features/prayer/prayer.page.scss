@@ -22,38 +22,6 @@
   }
 }
 
-.city {
-  position: relative;
-  align-self: flex-start;
-
-  .ph {
-    position: absolute;
-    top: 50%;
-    left: 16px;
-    font-size: 20px;
-    transform: translateY(-50%);
-    pointer-events: none;
-
-    &:last-child {
-      right: 16px;
-      left: auto;
-    }
-  }
-
-  select {
-    @include m.focus-ring;
-    min-height: 48px;
-    padding: 0 44px;
-    border: 1px solid var(--color-border-on-dark);
-    border-radius: var(--radius-pill);
-    background: var(--color-primary);
-    color: var(--color-text-on-dark);
-    font: 700 var(--fs-body-lg) / 1.2 var(--font-body);
-    appearance: none;
-    cursor: pointer;
-  }
-}
-
 .sheet {
   @include m.overlap-sheet;
   display: flex;
