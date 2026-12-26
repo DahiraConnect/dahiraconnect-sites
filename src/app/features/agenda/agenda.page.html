@@ -30,14 +30,18 @@
   </div>
 
   <div class="content__side">
-    <a class="prayer" routerLink="/prieres">
-      <i class="ph ph-clock" aria-hidden="true"></i>
-      <span>
-        <strong>Heures de prière</strong>
-        <span>À voir, télécharger ou partager.</span>
-      </span>
-      <i class="ph ph-arrow-right" aria-hidden="true"></i>
-    </a>
+    @if (next()) {
+      <a class="prayer" routerLink="/prieres">
+        <i class="ph ph-clock" aria-hidden="true"></i>
+        <span>
+          <strong>Heures de prière</strong>
+          <span>À voir, télécharger ou partager.</span>
+        </span>
+        <i class="ph ph-arrow-right" aria-hidden="true"></i>
+      </a>
+    } @else {
+      <app-shortcuts class="content__shortcuts" heading="En attendant" except="/agenda" />
+    }
 
     @if (filtered().length) {
       <section class="block" aria-labelledby="later-title">

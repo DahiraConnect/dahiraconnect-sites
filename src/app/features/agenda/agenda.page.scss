@@ -171,6 +171,14 @@
 }
 
 // Lien vers les heures de prière
+.content__shortcuts {
+  margin: var(--space-8) var(--gutter) 0;
+
+  @include m.desktop {
+    margin: var(--space-6) 0 0;
+  }
+}
+
 .prayer {
   @include m.focus-ring;
   display: flex;

@@ -13,18 +13,19 @@
 }
 
 .header {
-  background: var(--color-primary);
-  background: color-mix(in srgb, var(--color-primary) 96%, transparent);
-  color: var(--color-text-on-dark);
+  @include m.light-zone;
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: inset 0 -1px 0 var(--color-border);
   backdrop-filter: blur(14px);
   transition:
     background-color var(--dur-base),
     box-shadow var(--dur-base);
 
   :host(.is-scrolled) & {
-    background: var(--color-primary-deep);
-    background: color-mix(in srgb, var(--color-primary-deep) 90%, transparent);
-    box-shadow: var(--shadow-dock);
+    background: var(--color-surface);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow: var(--shadow-float);
   }
 }
 
@@ -157,7 +158,7 @@
 
   @include m.hover {
     color: var(--color-text-on-dark);
-    background: rgb(244 239 227 / 0.12);
+    background: color-mix(in srgb, currentcolor 12%, transparent);
 
     .ph {
       animation: ring 0.6s var(--ease-out);
@@ -206,7 +207,7 @@
   padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-pill);
-  background: rgb(244 239 227 / 0.12);
+  background: color-mix(in srgb, currentcolor 12%, transparent);
   color: var(--color-text-on-dark);
   font: inherit;
   font-weight: 700;
@@ -218,11 +219,11 @@
   }
 
   &:hover {
-    background: rgb(244 239 227 / 0.2);
+    background: color-mix(in srgb, currentcolor 20%, transparent);
   }
 
   &:active {
-    background: rgb(244 239 227 / 0.26);
+    background: color-mix(in srgb, currentcolor 26%, transparent);
   }
 }
 
@@ -348,8 +349,8 @@
     min-width: 260px;
     padding: var(--space-3);
     border-radius: var(--radius-card);
-    background: var(--color-primary-deep);
-    box-shadow: var(--shadow-dock);
+    background: var(--color-surface-card);
+    box-shadow: var(--shadow-float);
 
     &.is-open {
       display: flex;
@@ -366,7 +367,7 @@
     }
 
     &:hover {
-      background: rgb(244 239 227 / 0.1);
+      background: color-mix(in srgb, currentcolor 10%, transparent);
     }
 
     &.is-active {

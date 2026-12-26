@@ -9,6 +9,7 @@ import { plural } from '../../core/utils/plural';
 import { ThemeGroup, themeGroups } from '../../core/utils/theme-groups';
 import { Reveal } from '../../shared/motion/reveal.directive';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
+import { Shortcuts } from '../../shared/ui/shortcuts/shortcuts';
 import { langOptions } from './lesson-i18n';
 import { ThemeCard } from './theme-card/theme-card';
 
@@ -25,7 +26,7 @@ const LANG_NOTES: Record<LessonLang, string> = {
  */
 @Component({
   selector: 'app-learn-page',
-  imports: [SelectSheet, DarkHero, Reveal, RouterLink, ThemeCard],
+  imports: [SelectSheet, DarkHero, Reveal, RouterLink, Shortcuts, ThemeCard],
   templateUrl: './learn.page.html',
   styleUrl: './learn.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

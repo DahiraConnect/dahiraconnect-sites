@@ -7,12 +7,13 @@ import { fmtMonthYear } from '../../core/utils/dates';
 import { albumCover, albumVideoLabel } from '../../core/models';
 import { AlbumCard } from '../../shared/ui/album-card/album-card';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
+import { Shortcuts } from '../../shared/ui/shortcuts/shortcuts';
 
 type Filter = 'all' | 'photos' | 'video';
 
 @Component({
   selector: 'app-gallery-page',
-  imports: [RouterLink, NgOptimizedImage, DarkHero, AlbumCard, Reveal],
+  imports: [RouterLink, NgOptimizedImage, DarkHero, AlbumCard, Reveal, Shortcuts],
   templateUrl: './gallery.page.html',
   styleUrl: './gallery.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

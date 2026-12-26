@@ -17,18 +17,5 @@
 </app-dark-hero>
 
 <nav class="sheet container" aria-label="Pages principales">
-  <ul class="shortcuts">
-    @for (s of shortcuts(); track s.title; let i = $index) {
-      <li appReveal [appRevealDelay]="i * 80">
-        <a class="shortcut" [routerLink]="s.path">
-          <span class="shortcut__icon" aria-hidden="true"><i class="ph {{ s.icon }}"></i></span>
-          <span class="shortcut__text">
-            <span class="shortcut__title">{{ s.title }}</span>
-            <span class="shortcut__desc">{{ s.text }}</span>
-          </span>
-          <i class="ph ph-arrow-right shortcut__arrow" aria-hidden="true"></i>
-        </a>
-      </li>
-    }
-  </ul>
+  <app-shortcuts />
 </nav>

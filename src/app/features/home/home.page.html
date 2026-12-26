@@ -37,14 +37,14 @@
 
 @switch (hero().model) {
   @case ('plein') {
-    <app-dark-hero [photo]="hero().photo?.url">
+    <app-dark-hero green [photo]="hero().photo?.url">
       <div class="hero hero--plein hero--{{ hero().position }}">
         <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
       </div>
     </app-dark-hero>
   }
   @case ('cote') {
-    <app-dark-hero>
+    <app-dark-hero green>
       <div class="hero hero--cote">
         <div class="hero__text"><ng-container [ngTemplateOutlet]="heroText" /></div>
         <figure class="hero__photo pop">
@@ -54,7 +54,7 @@
     </app-dark-hero>
   }
   @case ('banniere') {
-    <app-dark-hero>
+    <app-dark-hero green>
       <div class="hero hero--banniere">
         <figure class="hero__banner">
           <img [ngSrc]="hero().photo!.url" [alt]="hero().photo!.alt" fill priority sizes="100vw" />
@@ -65,7 +65,7 @@
     </app-dark-hero>
   }
   @case ('simple') {
-    <app-dark-hero>
+    <app-dark-hero green>
       <div class="hero hero--simple">
         @if (hasLogo()) {
           <img class="hero__logo pop" [ngSrc]="dahira().logoUrl" [alt]="dahira().logoAlt" width="104" height="104" priority />
@@ -76,7 +76,7 @@
   }
   @default {
     <!-- Médaillon (l'accueil d'origine) et Prochain rendez-vous -->
-    <app-dark-hero>
+    <app-dark-hero green>
       <div class="hero">
         @if (!heroEvent()) {
           <app-medallion

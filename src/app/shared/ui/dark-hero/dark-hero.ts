@@ -1,10 +1,11 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TenantService } from '../../../core/tenant/tenant.service';
 
 /**
- * Hero vert profond + motif étoilé + topbar (logo, nom court, « Rappels »).
+ * Haut de page + motif étoilé + topbar (logo, nom court, « Rappels »).
+ * Vert sur l'accueil (`green`), crème ailleurs : le vert reste un repère, pas un décor partout.
  * Contenu projeté : surtitre, h1, texte, CTA. La section suivante utilise `m.overlap-sheet`.
  */
 @Component({
@@ -13,10 +14,11 @@ import { TenantService } from '../../../core/tenant/tenant.service';
   templateUrl: './dark-hero.html',
   styleUrl: './dark-hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.dark-hero--photo]': '!!photo()' },
+  host: { '[class.dark-hero--photo]': '!!photo()', '[class.is-light]': '!green()' },
 })
 export class DarkHero {
   protected readonly dahira = inject(TenantService).dahira;
+  readonly green = input(false, { transform: booleanAttribute });
   /** Photo de fond facultative, sous un voile sombre. */
   readonly photo = input<string | undefined>(undefined);
 }

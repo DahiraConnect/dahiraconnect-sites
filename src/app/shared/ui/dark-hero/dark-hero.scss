@@ -11,6 +11,10 @@
   }
 }
 
+:host(.is-light) {
+  @include m.light-zone;
+}
+
 .dark-hero__inner {
   position: relative;
 }
@@ -58,7 +62,7 @@
   }
 
   &:hover {
-    color: var(--color-gold-soft);
+    color: var(--color-text-on-dark);
   }
 }
 

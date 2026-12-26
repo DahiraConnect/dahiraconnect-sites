@@ -7,6 +7,7 @@ import { ArchPhoto } from '../../shared/ui/arch-photo/arch-photo';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { Timeline } from '../../shared/ui/timeline/timeline';
 import { EventFeature } from './event-feature';
+import { Shortcuts } from '../../shared/ui/shortcuts/shortcuts';
 import { NotifyOptin } from '../../shared/ui/notify-optin/notify-optin';
 import { Reveal } from '../../shared/motion/reveal.directive';
 import { albumCover } from '../../core/models';
@@ -22,7 +23,7 @@ const monthChip = (iso: string, withYear: boolean) => {
 
 @Component({
   selector: 'app-agenda-page',
-  imports: [RouterLink, DarkHero, EventFeature, Timeline, ArchPhoto, Reveal, NotifyOptin],
+  imports: [RouterLink, DarkHero, EventFeature, Timeline, ArchPhoto, Reveal, NotifyOptin, Shortcuts],
   templateUrl: './agenda.page.html',
   styleUrl: './agenda.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

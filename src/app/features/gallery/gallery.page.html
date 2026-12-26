@@ -70,5 +70,8 @@
         Les photos et vidéos du dahira arrivent bientôt.
       }
     </p>
+    @if (!hasAny()) {
+      <app-shortcuts class="suite" heading="En attendant" except="/galerie" />
+    }
   }
 </div>

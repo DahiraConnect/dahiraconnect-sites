@@ -105,7 +105,7 @@ $bp-desktop: 1024px;
   }
 }
 
-// Bouton de retour (fond sombre) : le même sur toutes les pages, clair et large pour être vu tout de suite
+// Bouton de retour : le même sur toutes les pages, clair et large pour être vu tout de suite
 @mixin back-button {
   @include flex-row(10px);
   @include focus-ring;
@@ -115,7 +115,8 @@ $bp-desktop: 1024px;
   margin-bottom: var(--space-3);
   padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: var(--color-surface-card);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
   color: var(--color-primary);
   font: 700 17px / 1.2 var(--font-body);
   text-decoration: none;
@@ -182,7 +183,7 @@ $bp-desktop: 1024px;
     flex: 1;
     height: 12px;
     border-radius: var(--radius-pill);
-    background: rgb(244 239 227 / 0.22);
+    background: color-mix(in srgb, currentcolor 18%, transparent);
     overflow: hidden;
   }
 
@@ -291,7 +292,19 @@ $bp-desktop: 1024px;
   overflow: hidden;
 }
 
-// Hero sombre + raccord arrondi de la section suivante
+// Zone claire : les textes prévus pour un fond vert passent en vert sur crème
+@mixin light-zone {
+  --color-text-on-dark: var(--color-text-primary);
+  --color-text-on-dark-soft: var(--color-text-secondary);
+  --color-text-on-dark-faint: var(--color-text-muted);
+  --color-border-on-dark: var(--color-border);
+  --color-gold-line: var(--color-gold-text);
+
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+}
+
+// Haut de page vert (accueil) + raccord arrondi de la section suivante
 @mixin dark-hero {
   @include pattern-star;
   background: var(--color-primary);

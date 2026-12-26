@@ -136,3 +136,9 @@
 .ph {
   line-height: 1;
 }
+
+// Haut de page crème : le bouton clair garde un contour pour rester visible
+app-dark-hero.is-light :is(.btn--light, .btn--on-dark) {
+  background: var(--color-surface-card);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
