@@ -39,12 +39,21 @@ export class Recite {
   protected readonly timed = computed(() => this.canListen() && isTimed(this.starts()));
 
   /** Il y a quelque chose à compter : on propose le chapelet */
-  protected readonly toCount = computed(() => tasbihSteps(this.cards()).some((s) => s.count !== 1));
+  private readonly steps = computed(() => tasbihSteps(this.cards()));
+  protected readonly toCount = computed(() => this.steps().some((s) => s.count !== 1));
+  /** Lazim, Wazifa, Hadara : chaque prière d'un seul bloc, pour lire sans s'arrêter à chaque phrase */
+  protected readonly blocks = computed(() => (this.toCount() && !this.timed() ? this.steps() : []));
   protected readonly counting = signal(false);
 
   protected readonly playing = signal(false);
   protected readonly failed = signal(false);
-  protected readonly slow = signal(false);
+  protected readonly speeds = [
+    { value: 0.5, label: '0,5' },
+    { value: 1, label: '1' },
+    { value: 1.5, label: '1,5' },
+    { value: 2, label: '2' },
+  ];
+  protected readonly speed = signal(1);
   protected readonly repeat = signal(false);
   protected readonly active = signal(-1);
   /** Avancement dans le texte, de 0 à 1 */
@@ -95,17 +104,15 @@ export class Recite {
     this.play(this.starts()[index]);
   }
 
-  protected toggleSlow(): void {
-    this.slow.update((s) => !s);
-    if (this.voice) this.voice.playbackRate = this.rate();
+  protected setSpeed(speed: number): void {
+    this.speed.set(speed);
+    if (this.voice) this.voice.playbackRate = speed;
   }
-
-  private rate = () => (this.slow() ? 0.75 : 1);
 
   private play(from?: number): void {
     this.failed.set(false);
     this.voice ??= this.open();
-    this.voice.playbackRate = this.rate();
+    this.voice.playbackRate = this.speed();
     if (from !== undefined) this.voice.currentTime = from;
     this.voice.play().catch((e: Error) => {
       // Pause touchée pendant le chargement : ce n'est pas une panne

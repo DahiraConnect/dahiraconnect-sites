@@ -1,14 +1,11 @@
 <div class="recite">
   @if (canListen()) {
     <div class="voice">
-      <button type="button" class="voice__play" (click)="fresh($event) && toggle()">
-        <i class="{{ playing() ? 'ph ph-pause' : 'ph-fill ph-play' }}" aria-hidden="true"></i>
-        {{ playing() ? 'Pause' : 'Écouter' }}
-      </button>
-      <div class="voice__track" aria-hidden="true">
-        <span [style.width.%]="progress() * 100"></span>
-      </div>
-      <div class="voice__options">
+      <div class="voice__main">
+        <button type="button" class="voice__play" (click)="fresh($event) && toggle()">
+          <i class="{{ playing() ? 'ph ph-pause' : 'ph-fill ph-play' }}" aria-hidden="true"></i>
+          {{ playing() ? 'Pause' : 'Écouter' }}
+        </button>
         <button
           type="button"
           class="voice__option"
@@ -18,20 +15,26 @@
           <i class="ph ph-repeat" aria-hidden="true"></i>
           Répéter
         </button>
-        <button
-          type="button"
-          class="voice__option"
-          [attr.aria-pressed]="slow()"
-          (click)="fresh($event) && toggleSlow()"
-        >
-          <i class="ph ph-timer" aria-hidden="true"></i>
-          Lent
-        </button>
+      </div>
+      <div class="voice__track" aria-hidden="true">
+        <span [style.width.%]="progress() * 100"></span>
+      </div>
+      <div class="voice__speeds" role="group" aria-label="Vitesse">
+        <i class="ph ph-timer" aria-hidden="true"></i>
+        @for (s of speeds; track s.value) {
+          <button
+            type="button"
+            class="voice__option"
+            [attr.aria-pressed]="speed() === s.value"
+            [attr.aria-label]="'Vitesse ' + s.label"
+            (click)="fresh($event) && setSpeed(s.value)"
+          >
+            {{ s.label }}×
+          </button>
+        }
       </div>
       @if (failed()) {
-        <p class="voice__error" role="alert">
-          Pas de son. Vérifiez la connexion.
-        </p>
+        <p class="voice__error" role="alert">Pas de son. Vérifiez la connexion.</p>
       }
     </div>
   }
@@ -44,7 +47,40 @@
       </p>
     }
     <ol class="lines">
-      @for (c of cards(); track $index) {
+      @for (b of blocks(); track $index) {
+        <li class="block">
+          @if (b.cards[0].image; as image) {
+            <img
+              class="block__pic"
+              [src]="image"
+              [alt]="b.cards[0].imageAlt ?? ''"
+              width="140"
+              height="140"
+              loading="lazy"
+            />
+          }
+          <h2 class="block__name">{{ b.name }}</h2>
+          @if (b.times) {
+            <p class="block__times">{{ b.times }}</p>
+          }
+          <p class="block__ar" lang="ar" dir="rtl">
+            @for (c of b.cards; track $index) {
+              {{ c.ar?.title }}&ngsp;
+            }
+          </p>
+          <p class="block__read">
+            @for (c of b.cards; track $index) {
+              <span>{{ c.title }}</span>
+            }
+          </p>
+          <p class="block__fr">
+            @for (c of b.cards; track $index) {
+              {{ c.text }}&ngsp;
+            }
+          </p>
+        </li>
+      }
+      @for (c of blocks().length ? [] : cards(); track $index) {
         @if (c.chapter) {
           <li class="part">{{ c.chapter }}</li>
         }
@@ -80,7 +116,11 @@
 
   @if (toCount()) {
     <div class="beads">
-      <button type="button" class="btn btn--gold beads__btn" (click)="fresh($event) && openChapelet()">
+      <button
+        type="button"
+        class="btn btn--gold beads__btn"
+        (click)="fresh($event) && openChapelet()"
+      >
         <i class="ph ph-hand-tap" aria-hidden="true"></i>
         Chapelet
       </button>

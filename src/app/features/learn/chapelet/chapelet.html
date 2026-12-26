@@ -20,31 +20,35 @@
           <svg class="model__pic" viewBox="0 0 120 88" aria-hidden="true">
             @switch (m.id) {
               @case ('perles') {
-                <path class="cord" d="M0 34Q60 66 120 34" />
-                <g class="yellow">
-                  <circle cx="12" cy="40" r="10" />
-                  <circle cx="31" cy="47" r="10" />
-                  <circle cx="50" cy="50" r="10" />
-                </g>
-                <g class="green">
-                  <circle cx="89" cy="47" r="10" />
-                  <circle cx="108" cy="40" r="10" />
+                <circle class="line" cx="98" cy="125" r="108" />
+                <g class="bead">
+                  <circle cx="8" cy="66" r="10" />
+                  <circle cx="21" cy="50" r="10" />
+                  <circle cx="36" cy="36" r="10" />
+                  <circle cx="78" cy="19" r="10" />
+                  <circle cx="99" cy="17" r="10" />
                 </g>
               }
               @case ('rond') {
-                <circle class="track" cx="60" cy="44" r="36" />
-                <path class="ring" d="M60 8A36 36 0 0 1 60 80" />
-                <circle class="green" cx="60" cy="44" r="29" />
-                <text class="light" x="60" y="54">50</text>
+                <circle class="disc" cx="60" cy="44" r="38" />
+                <path class="done" d="M60 6A38 38 0 0 1 60 82" />
+                <circle class="bead" cx="60" cy="82" r="6" />
+                <g class="digit" transform="translate(37 26) scale(1.8)">
+                  <path [attr.d]="digit(5)" />
+                  <path [attr.d]="digit(0)" transform="translate(13.5)" />
+                </g>
               }
               @case ('compteur') {
                 <path
-                  class="green"
-                  d="M60 2C86 2 96 14 94 34C92 52 90 86 60 86S28 52 26 34C24 14 34 2 60 2Z"
+                  class="body"
+                  d="M60 2C88 2 98 13 95 32C93 46 92 86 60 86S27 46 25 32C22 13 32 2 60 2Z"
                 />
-                <rect class="lcd" x="38" y="12" width="44" height="26" rx="5" />
-                <text class="dark" x="60" y="32">50</text>
-                <circle class="yellow" cx="60" cy="60" r="15" />
+                <rect class="glass" x="37" y="12" width="46" height="27" rx="4" />
+                <g class="ink" transform="translate(47 15.5)">
+                  <path [attr.d]="digit(5)" />
+                  <path [attr.d]="digit(0)" transform="translate(13.5)" />
+                </g>
+                <circle class="bead" cx="60" cy="61" r="14" />
               }
             }
           </svg>
@@ -63,77 +67,122 @@
       role="group"
       [attr.aria-label]="step().name"
     >
-      @for (c of step().cards; track $index) {
-        <p class="text__line">
-          @if (c.ar?.title; as ar) {
-            <span class="text__ar" lang="ar" dir="rtl">{{ ar }}</span>
-          }
-          <!-- Déjà écrit en titre : on ne le répète pas -->
-          @if (!c.ar?.title || c.title !== step().name) {
-            <span class="text__read">{{ c.title }}</span>
+      <p class="text__ar" lang="ar" dir="rtl">
+        @for (c of step().cards; track $index) {
+          {{ c.ar?.title }}&ngsp;
+        }
+      </p>
+      <!-- Déjà écrit en titre : on ne le répète pas -->
+      @if (step().cards[0].title !== step().name || step().cards.length > 1) {
+        <p class="text__read">
+          @for (c of step().cards; track $index) {
+            <span>{{ c.title }}</span>
           }
         </p>
       }
     </div>
 
     <div class="count">
-      @if (model() === 'perles' && step().count !== 1) {
-        <div class="beads" aria-hidden="true" (click)="tap()">
-          <svg class="beads__string" viewBox="-280 0 560 72"><path d="M-280 17Q0 85 280 17" /></svg>
-          @for (b of beads(); track b.id) {
-            <span class="beads__bead" [class.is-said]="b.said" [style.transform]="b.move"></span>
-          }
-        </div>
-      }
-      <button
-        type="button"
-        class="count__btn"
-        [class.is-full]="full() || step().count === 1"
-        [class.count__btn--big]="model() === 'rond'"
-        [class.count__btn--device]="model() === 'compteur'"
-        [style.--turn]="turn() + 'deg'"
-        (click)="tap()"
-      >
-        @if (model() === 'compteur') {
-          <span class="screen">
-            @if (full() || step().count === 1) {
-              <span class="screen__next">Suivant</span>
-            } @else {
-              <span class="count__n">{{ count() }}</span>
-              @if (step().count; as total) {
+      @if (step().count === 1) {
+        <button type="button" class="next" (click)="tap()">
+          Suivant
+          <i class="ph ph-arrow-right" aria-hidden="true"></i>
+        </button>
+      } @else {
+        <button type="button" class="count__btn count__btn--{{ model() }}" (click)="tap()">
+          <ng-template #number>
+            <span class="count__n">
+              <span class="sr-only">{{ count() }}</span>
+              @for (d of digits(); track $index) {
+                <svg viewBox="0 0 12 20" aria-hidden="true">
+                  <path class="unlit" [attr.d]="unlit" />
+                  <path [attr.d]="d" />
+                </svg>
+              }
+            </span>
+          </ng-template>
+          @switch (model()) {
+            @case ('perles') {
+              <span class="arc" aria-hidden="true"
+                ><span class="arc__in">
+                  <svg class="arc__cord" viewBox="-240 -160 480 320">
+                    <circle [attr.cx]="cord.x" [attr.cy]="cord.y" [attr.r]="cord.r" />
+                  </svg>
+                  @for (b of beads(); track b.id) {
+                    <span class="arc__bead" [style.transform]="b.move"></span>
+                  }</span
+              ></span>
+              <span class="tally">
+                <ng-container [ngTemplateOutlet]="number" />
+                @if (step().count; as total) {
+                  <span class="count__of"
+                    ><span class="sr-only">sur </span><span aria-hidden="true">/ </span
+                    >{{ total }}</span
+                  >
+                }
+              </span>
+              @if (ready()) {
+                <span class="hint hint--next"
+                  >Suivant<i class="ph ph-arrow-right" aria-hidden="true"></i
+                ></span>
+              } @else {
+                <span class="hint"><i class="ph ph-hand-tap" aria-hidden="true"></i>Touchez</span>
+              }
+            }
+            @case ('rond') {
+              <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring__disc" cx="50" cy="50" r="46" />
+                <circle class="ring__track" cx="50" cy="50" r="46" />
+                <circle
+                  class="ring__done"
+                  cx="50"
+                  cy="50"
+                  r="46"
+                  pathLength="100"
+                  [attr.stroke-dasharray]="turn() + ' 100'"
+                />
+              </svg>
+              <span
+                class="ring__bead"
+                [style.transform]="'rotate(' + turn() * 3.6 + 'deg)'"
+                aria-hidden="true"
+              ></span>
+              <ng-container [ngTemplateOutlet]="number" />
+              @if (ready()) {
+                <span class="hint hint--next"
+                  >Suivant<i class="ph ph-arrow-right" aria-hidden="true"></i
+                ></span>
+              } @else if (step().count; as total) {
                 <span class="count__of"
                   ><span class="sr-only">sur </span><span aria-hidden="true">/ </span
                   >{{ total }}</span
                 >
+              } @else {
+                <span class="count__of">fois</span>
               }
             }
-          </span>
-          <span class="knob" aria-hidden="true">
-            <i
-              class="ph"
-              [class.ph-check]="full() || step().count === 1"
-              [class.ph-hand-tap]="!full() && step().count !== 1"
-            ></i>
-          </span>
-        } @else if (full() || step().count === 1) {
-          <span class="count__next"><i class="ph ph-check" aria-hidden="true"></i>Suivant</span>
-        } @else if (count() === 0) {
-          <i class="count__hand ph ph-hand-tap" aria-hidden="true"></i>
-          <span class="count__start">Touchez</span>
-          @if (step().count; as total) {
-            <span class="count__of">{{ total }} fois</span>
+            @case ('compteur') {
+              <span class="bezel">
+                <span class="lcd">
+                  <ng-container [ngTemplateOutlet]="number" />
+                  <span class="lcd__foot">
+                    @if (ready()) {
+                      Suivant
+                    } @else if (step().count; as total) {
+                      <span class="sr-only">sur </span><span aria-hidden="true">/ </span>{{ total }}
+                    } @else {
+                      fois
+                    }
+                  </span>
+                </span>
+              </span>
+              <span class="knob" aria-hidden="true">
+                <i class="ph" [class.ph-check]="ready()" [class.ph-hand-tap]="!ready()"></i>
+              </span>
+            }
           }
-        } @else {
-          <span class="count__n">{{ count() }}</span>
-          @if (step().count; as total) {
-            <span class="count__of"
-              ><span class="sr-only">sur </span><span aria-hidden="true">/ </span>{{ total }}</span
-            >
-          } @else {
-            <span class="count__of">fois</span>
-          }
-        }
-      </button>
+        </button>
+      }
       <div class="tools">
         @if (count() > 0) {
           <button type="button" class="tool" (click)="undo()">

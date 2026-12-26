@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,13 +15,38 @@ import {
 import { LessonCard } from '../../../core/models';
 import { tasbihSteps } from '../../../core/utils/lesson';
 
-/** Taille d'une perle, demi-espace libre au milieu, creux du fil (px), perles montrées de chaque côté */
-const BEAD = 36;
-const GAP = 46;
-const SAG = 34;
-const AROUND = 8;
-/** Demi-largeur du fil, comme dans le dessin du fil (chapelet.html) */
-const HALF = 280;
+/** Le fil : un grand arc de cercle qui monte vers la droite (px, depuis le milieu du dessin) */
+const RADIUS = 420;
+const TILT = (-123 * Math.PI) / 180;
+const CORD = { x: -RADIUS * Math.cos(TILT), y: -RADIUS * Math.sin(TILT), r: RADIUS };
+/** Pas entre deux perles, demi-espace libre au milieu, perles montrées de chaque côté */
+const BEAD = 50;
+const GAP = 58;
+const AROUND = 7;
+
+/** Les 7 barres d'un chiffre de compteur, puis les barres allumées pour chaque chiffre */
+const BARS = {
+  a: 'M1.6 1H10.4L8.2 3.2H3.8Z',
+  b: 'M11 1.6V9.5L8.8 8.3V3.8Z',
+  c: 'M11 10.5V18.4L8.8 16.2V11.7Z',
+  d: 'M1.6 19H10.4L8.2 16.8H3.8Z',
+  e: 'M1 10.5V18.4L3.2 16.2V11.7Z',
+  f: 'M1 1.6V9.5L3.2 8.3V3.8Z',
+  g: 'M1.7 10L3.4 8.9H8.6L10.3 10L8.6 11.1H3.4Z',
+};
+const LIT = [
+  'abcdef',
+  'bc',
+  'abdeg',
+  'abcdg',
+  'bcfg',
+  'acdfg',
+  'acdefg',
+  'abc',
+  'abcdefg',
+  'abcdfg',
+];
+const DIGITS = LIT.map((bars) => [...bars].map((b) => BARS[b as keyof typeof BARS]).join(''));
 
 /** Les trois modèles au choix ; le choix vaut pour toutes les récitations */
 type Model = 'perles' | 'rond' | 'compteur';
@@ -37,6 +63,7 @@ const MODEL_KEY = 'dc-chapelet-modele';
  */
 @Component({
   selector: 'app-chapelet',
+  imports: [NgTemplateOutlet],
   templateUrl: './chapelet.html',
   styleUrl: './chapelet.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,7 +75,7 @@ export class Chapelet {
 
   protected readonly models = MODELS;
   protected readonly model = signal<Model>('perles');
-  /** L'écran du choix : à la première ouverture, puis avec « Changer » */
+  /** L'écran du choix, avec « Changer » : on commence avec les perles, sans question */
   protected readonly choosing = signal(false);
 
   protected readonly steps = computed(() => tasbihSteps(this.cards()));
@@ -67,24 +94,29 @@ export class Chapelet {
     const total = this.step()?.count;
     return !!total && this.count() >= total;
   });
+  /** Le compte en pour cent, pour l'anneau */
   protected readonly turn = computed(() => {
     const total = this.step()?.count;
-    return total ? Math.min(1, this.count() / total) * 360 : 0;
+    return total ? Math.min(1, this.count() / total) * 100 : 0;
   });
 
-  /** Les perles visibles autour du doigt : dites à gauche, à dire à droite */
+  protected readonly cord = CORD;
+  protected readonly unlit = DIGITS[8];
+  /** Le compte, chiffre par chiffre */
+  protected readonly digits = computed(() => [...String(this.count())].map((d) => DIGITS[+d]));
+  /** L'étape n'a rien à compter, ou le compte est fait : le bouton passe à la suite */
+  protected readonly ready = computed(() => this.full() || this.step()?.count === 1);
+  /** Les perles visibles autour du doigt : dites en bas, à dire en haut */
   protected readonly beads = computed(() => {
     const said = this.count();
     const total = this.step()?.count ?? Infinity;
     const beads = [];
     for (let i = Math.max(0, said - AROUND); i < Math.min(total, said + AROUND); i++) {
-      const x = i < said ? (i - said + 1) * BEAD - GAP : (i - said) * BEAD + GAP;
-      // Le fil pend un peu : plus bas au milieu
-      beads.push({
-        id: `${this.index()}-${i}`,
-        said: i < said,
-        move: `translate(${x}px, ${SAG * (1 - (x / HALF) ** 2)}px)`,
-      });
+      const along = i < said ? (i - said + 1) * BEAD - GAP : (i - said) * BEAD + GAP;
+      const angle = TILT + along / RADIUS;
+      const x = CORD.x + RADIUS * Math.cos(angle);
+      const y = CORD.y + RADIUS * Math.sin(angle);
+      beads.push({ id: `${this.index()}-${i}`, move: `translate(${x}px, ${y}px)` });
     }
     return beads;
   });
@@ -104,13 +136,15 @@ export class Chapelet {
     inject(DestroyRef).onDestroy(() => this.lock?.release().catch(() => undefined));
   }
 
+  protected digit = (n: number) => DIGITS[n];
+
   protected choose(model: Model): void {
     this.model.set(model);
     this.choosing.set(false);
     try {
       localStorage.setItem(MODEL_KEY, model);
     } catch {
-      // Stockage bloqué : on redemandera la prochaine fois
+      // Stockage bloqué : les perles reviendront la prochaine fois
     }
   }
 
@@ -177,7 +211,6 @@ export class Chapelet {
     }
     const model = MODELS.find((m) => m.id === saved);
     if (model) this.model.set(model.id);
-    else this.choosing.set(true);
   }
 
   private restore(): void {

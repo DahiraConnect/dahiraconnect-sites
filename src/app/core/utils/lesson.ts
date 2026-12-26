@@ -28,7 +28,8 @@ export function lessonLangs(lesson: Lesson): LessonLang[] {
  */
 export function cardIn(card: LessonCard, lang: LessonLang): ShownCard {
   const { image, imageAlt, chapter } = card;
-  if (lang === 'fr') return { title: card.title, text: card.text, audio: card.audio, image, imageAlt, chapter };
+  if (lang === 'fr')
+    return { title: card.title, text: card.text, audio: card.audio, image, imageAlt, chapter };
   const v = card[lang] ?? {};
   return {
     title: v.title ?? card.title,
@@ -47,7 +48,10 @@ export function repetitions(title: string): { count: number; what: string } | nu
 }
 
 /** Sommaire : les cartes regroupées par partie, dans l'ordre (une seule partie sans nom s'il n'y en a pas) */
-export function lessonOutline(titles: string[], chapters: (string | undefined)[]): { chapter?: string; items: { index: number; title: string }[] }[] {
+export function lessonOutline(
+  titles: string[],
+  chapters: (string | undefined)[],
+): { chapter?: string; items: { index: number; title: string }[] }[] {
   const outline: { chapter?: string; items: { index: number; title: string }[] }[] = [];
   titles.forEach((title, index) => {
     const chapter = chapters[index];
@@ -68,12 +72,16 @@ export function activeLine(starts: (number | undefined)[], time: number): number
 
 /** Toutes les phrases ont-elles leur début, dans l'ordre ? */
 export function isTimed(starts: (number | undefined)[]): boolean {
-  return starts.length > 0 && starts.every((s, i) => s !== undefined && (i === 0 || s > starts[i - 1]!));
+  return (
+    starts.length > 0 && starts.every((s, i) => s !== undefined && (i === 0 || s > starts[i - 1]!))
+  );
 }
 
 /** Une étape du chapelet : ce qu'on dit, et combien de fois (null : autant qu'on veut) */
 export interface TasbihStep {
   name: string;
+  /** Comme écrit dans le titre : « 100 fois » */
+  times: string;
   count: number | null;
   cards: LessonCard[];
 }
@@ -84,8 +92,14 @@ export function tasbihSteps(cards: LessonCard[]): TasbihStep[] {
   for (const card of cards) {
     if (card.chapter || !steps.length) {
       const [name, ...rest] = (card.chapter ?? card.title).replace(/^\d+\.\s*/, '').split('·');
-      const times = /(\d+)\s*fois/i.exec(rest.join('·'));
-      steps.push({ name: name.trim(), count: times ? Number(times[1]) : rest.length ? null : 1, cards: [] });
+      const label = rest.join('·').trim();
+      const times = /(\d+)\s*fois/i.exec(label);
+      steps.push({
+        name: name.trim(),
+        times: label,
+        count: times ? Number(times[1]) : rest.length ? null : 1,
+        cards: [],
+      });
     }
     steps[steps.length - 1].cards.push(card);
   }
