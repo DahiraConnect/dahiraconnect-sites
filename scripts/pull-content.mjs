@@ -31,7 +31,7 @@ async function get(path) {
 
 // Base commune DahiraConnect : tables du module site (sites, site_evenements, site_albums)
 const [dahira] = await get(
-  `sites?adresse=eq.${encodeURIComponent(slug)}&select=id:dahira_id,profile:profil,content:contenu,board:bureau,quiz`,
+  `sites?adresse=eq.${encodeURIComponent(slug)}&select=id:dahira_id,profile:profil,content:contenu,board:bureau,quiz,version`,
 );
 if (!dahira) throw new Error(`pull-content : site « ${slug} » introuvable dans Supabase`);
 
@@ -45,6 +45,8 @@ write('tenant', dahira.profile);
 write('content', dahira.content);
 write('board', dahira.board);
 if (dahira.quiz) write('quiz', dahira.quiz);
+// Le site compare ce numéro à celui de la base pour savoir s'il y a du nouveau (live-content.ts)
+write('version', { version: dahira.version });
 write('events', events.map((e) => ({ ...e.data, id: e.data.id ?? e.id, slug: e.slug })));
 write('albums', albums.map((a) => ({ ...a.data, id: a.data.id ?? a.id, slug: a.slug })));
 

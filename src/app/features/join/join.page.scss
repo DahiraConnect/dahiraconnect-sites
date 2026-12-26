@@ -55,16 +55,8 @@
 }
 
 .hero__call {
-  @include m.flex-row;
-  align-self: center;
-  min-height: 48px;
-  padding: 0 var(--space-3);
-  color: var(--color-text-on-dark);
-  font-weight: 600;
-
-  &:hover {
-    color: var(--color-gold-soft);
-  }
+  // Même largeur que le bouton WhatsApp au-dessus
+  align-self: stretch;
 
   @include m.desktop {
     align-self: flex-start;

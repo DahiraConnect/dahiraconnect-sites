@@ -29,14 +29,16 @@
         <section class="card intro">
           <span class="intro__icon" aria-hidden="true"><i class="ph {{ d.icon || 'ph-question' }}"></i></span>
           @if (arabicAvailable()) {
-            <div class="lang" role="group" [attr.aria-label]="t()['language']">
-              <button type="button" class="lang__btn" lang="fr" dir="ltr" [attr.aria-pressed]="!isAr()" (click)="setLang('fr')">
-                Français
-              </button>
-              <button type="button" class="lang__btn" lang="ar" dir="rtl" [attr.aria-pressed]="isAr()" (click)="setLang('ar')">
-                العربية
-              </button>
-            </div>
+            <app-select-sheet
+              class="lang"
+              heading="Langue"
+              [label]="t()['language']"
+              icon="ph-globe-simple"
+              [light]="true"
+              [options]="langOptions"
+              [value]="lang()"
+              (picked)="setLang($any($event))"
+            />
           }
           <p class="intro__desc">{{ description() }}</p>
           <ol class="intro__how">

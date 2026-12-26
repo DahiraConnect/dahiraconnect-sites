@@ -41,13 +41,16 @@
       <div class="layout">
         <div class="main">
           @if (langs().length > 1) {
-            <div class="lang" role="group" [attr.aria-label]="t().language" [style.--lang-count]="langs().length">
-              @for (l of langs(); track l) {
-                <button type="button" class="lang__btn" [attr.lang]="l === 'ar' ? 'ar' : l === 'wo' ? 'wo' : 'fr'" [attr.dir]="l === 'ar' ? 'rtl' : 'ltr'" [attr.aria-pressed]="lang() === l" (click)="setLang(l)">
-                  {{ langNames[l] }}
-                </button>
-              }
-            </div>
+            <app-select-sheet
+              class="lang"
+              heading="Langue"
+              [label]="t().language"
+              icon="ph-globe-simple"
+              [light]="true"
+              [options]="langOptions()"
+              [value]="lang()"
+              (picked)="setLang($any($event))"
+            />
           }
 
           @if (resumed() && !done()) {

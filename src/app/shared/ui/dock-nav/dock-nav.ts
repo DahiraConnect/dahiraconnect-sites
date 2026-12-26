@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { QuizService } from '../../../core/data/quiz.service';
 
 interface DockItem {
   path: string;
@@ -33,11 +34,16 @@ export class DockNav {
     { initialValue: false },
   );
 
+  /** « Apprendre » dès qu'il y a des leçons ; sinon la galerie (toujours sur l'accueil et en bas de page) */
+  private readonly last: DockItem = inject(QuizService).themes().length
+    ? { path: '/apprendre', label: 'Apprendre', icon: 'ph-book-open-text' }
+    : { path: '/galerie', label: 'Galerie', icon: 'ph-images' };
+
   protected readonly items: DockItem[] = [
     { path: '/', label: 'Accueil', icon: 'ph-house', exact: true },
     { path: '/le-dahira', label: 'Le dahira', icon: 'ph-users-three' },
     { path: '/rejoindre', label: 'Rejoindre', icon: 'ph-whatsapp-logo', primary: true },
     { path: '/agenda', label: 'Agenda', icon: 'ph-calendar-blank' },
-    { path: '/galerie', label: 'Galerie', icon: 'ph-images' },
+    this.last,
   ];
 }

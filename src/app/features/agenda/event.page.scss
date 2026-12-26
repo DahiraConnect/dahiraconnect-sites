@@ -9,14 +9,7 @@
 }
 
 .hero__back {
-  @include m.flex-row(6px);
-  min-height: var(--tap-min);
-  color: var(--color-text-on-dark-soft);
-  font-weight: 600;
-
-  &:hover {
-    color: var(--color-text-on-dark);
-  }
+  @include m.back-button;
 }
 
 .hero__badge {

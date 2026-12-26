@@ -79,6 +79,11 @@ export class TenantService {
     else this.transfer.remove(key);
   }
 
+  /** Contenu plus récent, publié depuis la construction du site. */
+  replace(bundle: TenantBundle): void {
+    this._bundle.set(completeBundle(bundle));
+  }
+
   private currentUrl(): URL {
     return new URL(this.request?.url ?? this.document.location.href);
   }

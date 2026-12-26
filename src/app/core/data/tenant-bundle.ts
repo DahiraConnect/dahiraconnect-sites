@@ -9,18 +9,21 @@ export interface TenantBundle {
   content: PageContent;
   /** Quiz (facultatif) */
   quiz?: Quiz;
+  /** Version du site dans la base au moment de la construction (voir live-content.ts) */
+  version?: number;
 }
 
 type Loader = () => Promise<TenantBundle>;
 
 const moutahabina: Loader = async () => {
-  const [dahira, events, albums, board, content, quiz] = await Promise.all([
+  const [dahira, events, albums, board, content, quiz, version] = await Promise.all([
     import('../../../assets/mock/tenant.json'),
     import('../../../assets/mock/events.json'),
     import('../../../assets/mock/albums.json'),
     import('../../../assets/mock/board.json'),
     import('../../../assets/mock/content.json'),
     import('../../../assets/mock/quiz.json'),
+    import('../../../assets/mock/version.json'),
   ]);
   return {
     dahira: dahira.default as unknown as Dahira,
@@ -29,6 +32,7 @@ const moutahabina: Loader = async () => {
     board: board.default as Board,
     content: content.default as PageContent,
     quiz: quiz.default as Quiz,
+    version: version.default.version,
   };
 };
 

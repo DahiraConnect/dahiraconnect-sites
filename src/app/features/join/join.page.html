@@ -13,9 +13,9 @@
       <p class="hero__lead rise" style="--i: 1">{{ content().intro || 'Écrivez-nous : nous vous répondrons.' }}</p>
       <app-wa-button class="hero__cta rise" style="--i: 2" size="lg" />
       @if (tel()) {
-        <a class="hero__call rise" style="--i: 3" [href]="tel()">
+        <a class="btn btn--on-dark hero__call rise" style="--i: 3" [href]="tel()">
           <i class="ph ph-phone" aria-hidden="true"></i>
-          Ou appeler le responsable
+          Appeler le responsable
         </a>
       }
     </div>

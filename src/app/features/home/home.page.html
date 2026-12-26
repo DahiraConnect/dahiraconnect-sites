@@ -93,7 +93,7 @@
           <section class="hero__event rise" style="--i: 4" aria-labelledby="next-title">
             <h2 id="next-title" class="hero__event-title">Prochain rendez-vous</h2>
             <app-event-ticket [event]="event" />
-            <a class="hero__event-more" routerLink="/agenda">Tout l'agenda&nbsp;<span aria-hidden="true">→</span></a>
+            <a class="btn btn--on-dark hero__event-more" routerLink="/agenda">Tout l'agenda&nbsp;<span aria-hidden="true">→</span></a>
           </section>
         }
       </div>
@@ -189,7 +189,7 @@
               <span class="quiz__icon" aria-hidden="true"><i class="ph ph-speaker-high"></i></span>
               <div>
                 <h2 id="quiz-title" class="quiz__title">Apprendre</h2>
-                <p class="quiz__text">{{ plural(quizThemes().length, 'thème') }} à écouter et à jouer, en français et en arabe.</p>
+                <p class="quiz__text">Des leçons courtes à écouter, en français et en arabe.</p>
               </div>
             </div>
             <a class="btn btn--light quiz__play" routerLink="/apprendre">

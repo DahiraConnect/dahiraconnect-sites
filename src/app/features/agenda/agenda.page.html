@@ -21,7 +21,11 @@
     @if (next(); as event) {
       <app-event-feature class="content__feature rise" style="--i: 2" [event]="event" />
     } @else {
-      <p class="content__empty">Pas de rendez-vous annoncé pour le moment. Revenez bientôt !</p>
+      <div class="content__empty">
+        <i class="ph ph-calendar-blank" aria-hidden="true"></i>
+        <h2 class="content__empty-title">Pas de rendez-vous pour le moment</h2>
+        <p>La prochaine date sera annoncée ici.</p>
+      </div>
     }
   </div>
 

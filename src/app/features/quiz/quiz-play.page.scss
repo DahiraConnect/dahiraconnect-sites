@@ -9,7 +9,7 @@
   @include m.desktop {
     max-width: 760px;
     margin-inline: auto;
-    padding-top: var(--space-6);
+    padding-top: 0;
   }
 }
 
@@ -42,48 +42,20 @@
 }
 
 .hero__back {
-  @include m.flex-row(6px);
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  color: var(--color-text-on-dark-soft);
-  font-weight: 600;
-
-  &:hover {
-    color: var(--color-text-on-dark);
-  }
+  @include m.back-button;
 }
 
 .hero__title {
   @include m.display(var(--fs-hero), var(--lh-tight));
+
+  // Bandeau court : la leçon doit être visible sans défiler
+  @include m.desktop {
+    font-size: 52px;
+  }
 }
 
 .progress {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-
-.progress__track {
-  flex: 1;
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: rgb(244 239 227 / 0.15);
-  overflow: hidden;
-}
-
-.progress__bar {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-gold), var(--color-brand));
-  transition: width var(--dur-slow) var(--ease-out);
-}
-
-.progress__count {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-gold-line);
+  @include m.progress;
 }
 
 .sheet {
@@ -162,39 +134,8 @@
 
 // Choix de la langue (thèmes malikites)
 .lang {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  width: 100%;
-  max-width: 360px;
-  padding: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-}
-
-.lang__btn {
-  @include m.focus-ring;
-  min-height: 52px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-weight: 700;
-  font-size: var(--fs-body-lg);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast),
-    color var(--dur-fast);
-
-  &[lang='ar'] {
-    font-family: var(--font-arabic-text);
-    font-size: 20px;
-  }
-
-  &[aria-pressed='true'] {
-    background: var(--color-primary);
-    color: var(--color-text-on-dark);
-  }
+  align-self: center;
+  width: fit-content;
 }
 
 // ——— Intro ———

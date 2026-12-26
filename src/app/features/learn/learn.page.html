@@ -38,19 +38,18 @@
       }
     </ul>
   } @else {
-    <div class="lang-select">
-      <label class="lang-select__label" for="langue">
-        <i class="ph ph-globe-simple" aria-hidden="true"></i>
-        Langue
-      </label>
-      <select id="langue" class="lang-select__field" [value]="language()" (change)="choose($any($event.target).value)">
-        @for (l of offered(); track l) {
-          <option [value]="l" [selected]="l === language()">{{ names[l] }}</option>
-        }
-      </select>
-    </div>
+    <app-select-sheet
+      class="lang"
+      heading="Langue"
+      label="Langue des leçons"
+      icon="ph-globe-simple"
+      [light]="true"
+      [options]="options()"
+      [value]="language()"
+      (picked)="choose($any($event))"
+    />
     <!-- Après un changement : on confirme ce qui va se passer, dans la langue choisie -->
-    <p class="lang-select__note" role="status" [attr.lang]="noteLang()" [attr.dir]="noteLang() === 'ar' ? 'rtl' : null">{{ note() }}</p>
+    <p class="lang-note" role="status" [attr.lang]="noteLang()" [attr.dir]="noteLang() === 'ar' ? 'rtl' : null">{{ note() }}</p>
 
     @if (shown().length) {
       <ul class="themes">

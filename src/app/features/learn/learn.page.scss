@@ -26,14 +26,7 @@
 }
 
 .hero__back {
-  @include m.flex-row(var(--space-2));
-  @include m.focus-ring;
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  color: var(--color-text-on-dark);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  @include m.back-button;
 }
 
 .sheet {
@@ -46,27 +39,16 @@
   }
 }
 
-// ——— Langue : une simple liste déroulante ———
-.lang-select {
-  @include m.flex-row(var(--space-3));
-  justify-content: flex-end;
-  margin-bottom: var(--space-5);
+// ——— Langue : la liste de choix du site ———
+.lang {
+  align-self: center;
+  width: fit-content;
+  margin: 0 auto var(--space-5);
 }
 
-.lang-select__label {
-  @include m.flex-row(6px);
-  font-weight: 700;
-  color: var(--color-text-secondary);
-
-  .ph {
-    font-size: 20px;
-    color: var(--color-primary);
-  }
-}
-
-.lang-select__note {
+.lang-note {
   margin: calc(-1 * var(--space-3)) 0 var(--space-5);
-  text-align: right;
+  text-align: center;
   font-size: var(--fs-small);
   font-weight: 600;
   color: var(--color-primary-mid);
@@ -78,23 +60,6 @@
   &[lang='ar'] {
     font-family: var(--font-arabic-text);
     font-size: var(--fs-body);
-  }
-}
-
-.lang-select__field {
-  @include m.focus-ring;
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-card);
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:hover {
-    border-color: var(--color-primary);
   }
 }
 

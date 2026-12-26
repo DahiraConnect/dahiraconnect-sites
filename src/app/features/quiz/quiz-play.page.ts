@@ -11,6 +11,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { langOptions } from '../learn/lesson-i18n';
+import { SelectSheet } from '../../shared/ui/select-sheet/select-sheet';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
 import { QuizSoundService } from '../../core/data/quiz-sounds.service';
@@ -33,12 +35,13 @@ type Step = 'intro' | 'question' | 'done';
  */
 @Component({
   selector: 'app-quiz-play-page',
-  imports: [RouterLink, DarkHero, Confetti],
+  imports: [SelectSheet, RouterLink, DarkHero, Confetti],
   templateUrl: './quiz-play.page.html',
   styleUrl: './quiz-play.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class QuizPlayPage {
+  protected readonly langOptions = langOptions(['fr', 'ar']);
   protected readonly groupSlug = groupSlug;
   private readonly quiz = inject(QuizService);
   private readonly tenant = inject(TenantService);

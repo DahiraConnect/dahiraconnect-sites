@@ -15,7 +15,7 @@ export function siteStyle(dahira: Pick<Dahira, 'apparence'>): SiteStyle {
 }
 
 /** Ordre par défaut des blocs de l'accueil (celui de Moutahabina). */
-export const HOME_BLOCKS: readonly HomeBlock[] = ['agenda', 'presentation', 'galerie', 'apprendre', 'soutien'];
+export const HOME_BLOCKS: readonly HomeBlock[] = ['agenda', 'apprendre', 'presentation', 'galerie', 'soutien'];
 
 /**
  * Blocs à montrer, dans l'ordre choisi. Les blocs inconnus ou en double sont ignorés ;

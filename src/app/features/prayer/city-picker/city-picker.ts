@@ -1,40 +1,27 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
 import { PrayerService } from '../../../core/data/prayer.service';
 import { CITIES, nearestCity } from '../../../core/utils/prayer-times';
+import { SelectSheet } from '../../../shared/ui/select-sheet/select-sheet';
 
 /** Choix de la ville : « Ma position » d'abord, puis la liste. */
 @Component({
   selector: 'app-city-picker',
+  imports: [SelectSheet],
   templateUrl: './city-picker.html',
   styleUrl: './city-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CityPicker {
   private readonly prayer = inject(PrayerService);
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly sheet = viewChild.required(SelectSheet);
 
   protected readonly cities = CITIES;
   protected readonly city = this.prayer.city;
   protected readonly locating = signal(false);
   protected readonly error = signal('');
 
-  protected open(): void {
-    this.error.set('');
-    this.dialog().nativeElement.showModal();
-  }
-
-  protected close(): void {
-    this.dialog().nativeElement.close();
-  }
-
-  /** Un clic sur le fond, hors du panneau, ferme. */
-  protected onBackdrop(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) this.close();
-  }
-
   protected choose(id: string): void {
     this.prayer.choose(id);
-    this.close();
   }
 
   /** La position reste dans le téléphone : elle sert seulement à trouver la ville la plus proche. */
@@ -50,10 +37,12 @@ export class CityPicker {
       ({ coords }) => {
         this.locating.set(false);
         // Panneau fermé pendant la recherche : la personne a changé d'avis.
-        if (!this.dialog().nativeElement.open) return;
+        if (!this.sheet().isOpen()) return;
         const city = nearestCity(coords.latitude, coords.longitude);
-        if (city) this.choose(city.id);
-        else this.error.set('Vous semblez être hors du Sénégal. Choisissez une ville.');
+        if (city) {
+          this.choose(city.id);
+          this.sheet().close();
+        } else this.error.set('Vous semblez être hors du Sénégal. Choisissez une ville.');
       },
       (e) => {
         this.locating.set(false);

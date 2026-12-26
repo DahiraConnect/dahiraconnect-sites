@@ -13,12 +13,12 @@
     } @else {
       <h2 class="feature__title">{{ event().title }}</h2>
     }
-    <p class="feature__meta">
-      {{ time() }} · {{ event().place }}
+    <p class="feature__meta">{{ time() }} · {{ event().place }}</p>
+    @if (!isPast()) {
       <a class="feature__route" [href]="mapUrl()" target="_blank" rel="noopener">
-        <i class="ph ph-map-pin" aria-hidden="true"></i>Itinéraire
+        <i class="ph ph-map-pin" aria-hidden="true"></i>Voir le chemin
       </a>
-    </p>
+    }
   </div>
 
   @if (showMedia() && images().length) {
@@ -42,9 +42,11 @@
       <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
       Partager
     </a>
-    <a class="feature__btn feature__btn--remind" [href]="icsUrl()" [attr.download]="icsName()">
-      <i class="ph ph-calendar-plus" aria-hidden="true"></i>
-      Ajouter à l'agenda
-    </a>
+    @if (!isPast()) {
+      <a class="feature__btn feature__btn--remind" [href]="icsUrl()" [attr.download]="icsName()">
+        <i class="ph ph-calendar-plus" aria-hidden="true"></i>
+        Ajouter à l'agenda
+      </a>
+    }
   </div>
 </article>

@@ -55,7 +55,9 @@ export function buildBoardView(board: Board): BoardView {
     if (!person) return undefined;
     const otherRoles = (postsByPerson.get(personId) ?? [])
       .filter((p) => p.where !== where)
-      .map((p) => p.label);
+      .map((p) => p.label)
+      // « Trésorier — Aussi : Trésorier » n'apprend rien
+      .filter((label, i, all) => label !== role && all.indexOf(label) === i);
     return { person, role, otherRoles };
   };
   const present = <T>(x: T | undefined): x is T => !!x;

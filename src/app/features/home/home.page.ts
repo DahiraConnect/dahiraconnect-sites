@@ -19,7 +19,6 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
 import { WaButton } from '../../shared/ui/wa-button/wa-button';
 import { groupPayments } from '../../core/utils/payments';
 import { QuizService } from '../../core/data/quiz.service';
-import { plural } from '../../core/utils/plural';
 import { Reveal } from '../../shared/motion/reveal.directive';
 
 @Component({
@@ -76,5 +75,4 @@ export default class HomePage {
   protected readonly onlyJoin = computed(
     () => this.hero().actions.length === 1 && this.hero().actions[0].id === 'rejoindre',
   );
-  protected readonly plural = plural;
 }

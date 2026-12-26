@@ -269,21 +269,6 @@
 
 .hero__event-more {
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  color: var(--color-text-on-dark);
-  font-weight: 700;
-  text-underline-offset: 4px;
-
-  &:hover {
-    color: var(--color-gold-line);
-  }
-
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
-    outline-offset: var(--focus-ring-offset);
-  }
 }
 
 // ——— Contenu ———

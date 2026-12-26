@@ -17,6 +17,7 @@ import { routes } from './app.routes';
 import { DahiraTitleStrategy } from './core/seo/title.strategy';
 import { TrackService } from './core/analytics/track.service';
 import { TenantService } from './core/tenant/tenant.service';
+import { provideLiveContent } from './core/tenant/live-content';
 import { applyTenantTheme } from './core/tenant/theme.initializer';
 import { provideServiceWorker } from '@angular/service-worker';
 
@@ -41,6 +42,7 @@ export const appConfig: ApplicationConfig = {
     ),
     { provide: TitleStrategy, useClass: DahiraTitleStrategy },
     provideClientHydration(withEventReplay()),
+    provideLiveContent(),
     // Application installable + hors ligne (production uniquement)
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

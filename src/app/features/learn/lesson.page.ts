@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { SelectSheet } from '../../shared/ui/select-sheet/select-sheet';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
@@ -20,7 +21,7 @@ import { buildWaShare } from '../../core/utils/whatsapp';
 import { groupSlug } from '../../core/utils/theme-groups';
 import { TenantService } from '../../core/tenant/tenant.service';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
-import { LANG_NAMES, LESSON_TEXT } from './lesson-i18n';
+import { langOptions, LESSON_TEXT } from './lesson-i18n';
 import { Recite } from './recite/recite';
 import { SOURCE_AR } from '../quiz/quiz-i18n';
 
@@ -32,7 +33,7 @@ import { SOURCE_AR } from '../quiz/quiz-i18n';
  */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, DarkHero, NgOptimizedImage, Recite],
+  imports: [SelectSheet, RouterLink, DarkHero, NgOptimizedImage, Recite],
   templateUrl: './lesson.page.html',
   styleUrl: './lesson.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +54,7 @@ export default class LessonPage {
     const lesson = this.data()?.lesson;
     return lesson ? lessonLangs(lesson) : (['fr'] as LessonLang[]);
   });
-  protected readonly langNames = LANG_NAMES;
+  protected readonly langOptions = computed(() => langOptions(this.langs()));
   protected readonly lang = signal<LessonLang>('fr');
   protected readonly isAr = computed(() => this.lang() === 'ar');
   /** Changement de langue en cours : le texte s'efface un instant puis revient */

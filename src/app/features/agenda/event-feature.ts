@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { EventService } from '../../core/data/event.service';
 import { DahiraEvent } from '../../core/models';
 import { TenantService } from '../../core/tenant/tenant.service';
 import {
@@ -33,6 +34,7 @@ const shareText = (e: DahiraEvent) => {
 })
 export class EventFeature {
   private readonly tenant = inject(TenantService);
+  private readonly events = inject(EventService);
 
   readonly event = input.required<DahiraEvent>();
   /** Niveau du titre : h2 dans l'agenda, h1 sur la fiche */
@@ -44,7 +46,10 @@ export class EventFeature {
   protected readonly dateLine = computed(
     () => `${fmtMonthShort(this.event().startsAt)} · ${fmtWeekday(this.event().startsAt).toUpperCase()}`,
   );
-  protected readonly countdown = computed(() => fmtCountdown(daysUntil(this.event().startsAt)));
+  protected readonly isPast = computed(() => this.events.isPast(this.event()));
+  protected readonly countdown = computed(() =>
+    this.isPast() ? 'Passé' : fmtCountdown(daysUntil(this.event().startsAt)),
+  );
   protected readonly time = computed(() => fmtEventTime(this.event()));
   protected readonly pageUrl = computed(() => this.tenant.absoluteUrl(`/agenda/${this.event().slug}`));
   protected readonly mapUrl = computed(() => buildMapLink(this.event()));

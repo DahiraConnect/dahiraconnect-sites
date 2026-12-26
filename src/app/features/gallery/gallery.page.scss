@@ -148,7 +148,7 @@
     }
 
     .video__play {
-      transform: translate(-50%, -60%) scale(1.1);
+      transform: translate(-50%, 0) scale(1.1);
     }
   }
 }
@@ -162,13 +162,13 @@
 .video__play {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 28px; // au-dessus du titre, même sur deux lignes
   width: 72px;
   height: 72px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  transform: translate(-50%, -60%);
+  transform: translate(-50%, 0);
   background: var(--color-surface);
   color: var(--color-primary);
   font-size: 28px;

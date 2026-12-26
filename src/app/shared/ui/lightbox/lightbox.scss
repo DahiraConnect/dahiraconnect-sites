@@ -13,10 +13,12 @@
   color: var(--color-text-on-dark);
   overflow: hidden;
 
+  grid-template-rows: auto 1fr;
+
+  @include m.dialog-motion(none, 320ms);
+
   &[open] {
     display: grid;
-    grid-template-rows: auto 1fr;
-    animation: lb-in var(--dur-base) var(--ease-out);
   }
 
   &::backdrop {
@@ -59,7 +61,7 @@
   height: auto;
   border-radius: var(--radius-md);
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.4);
-  animation: lb-photo var(--dur-base) var(--ease-out);
+  animation: lb-photo 420ms var(--ease-out);
 }
 
 .lightbox__caption {
@@ -113,12 +115,6 @@
     top: auto;
     bottom: max(var(--space-4), env(safe-area-inset-bottom));
     translate: none;
-  }
-}
-
-@keyframes lb-in {
-  from {
-    opacity: 0;
   }
 }
 

@@ -56,7 +56,7 @@ describe('buildBoardView', () => {
       executive: [{ personId: 't', role: 'Trésorier' }],
       commissions: [{ id: 'tr', name: 'Trésorerie', members: [{ personId: 't', role: 'Trésorier', lead: true }] }],
     });
-    expect(v.executive[0].otherRoles).toEqual(['Trésorier']);
+    expect(v.executive[0].otherRoles).toEqual([]);
   });
 
   it('calcule les initiales', () => {

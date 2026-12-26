@@ -1,0 +1,44 @@
+@if (few()) {
+  <div class="few" role="group" [attr.aria-label]="label()">
+    @for (o of options(); track o.id) {
+      <button type="button" class="few__item" [attr.lang]="o.lang" [attr.aria-pressed]="o.id === value()" (click)="choose(o.id)">
+        {{ o.name }}
+      </button>
+    }
+  </div>
+} @else {
+  <button type="button" class="open" aria-haspopup="dialog" (click)="open()">
+    <i class="ph {{ icon() }}" aria-hidden="true"></i>
+    <span>
+      <span class="sr-only">{{ label() }} : </span>
+      <span [attr.lang]="current()?.lang">{{ current()?.name }}</span>
+    </span>
+    <i class="ph ph-caret-down" aria-hidden="true"></i>
+  </button>
+
+  <dialog #dialog class="panel" [attr.aria-labelledby]="titleId" (click)="onBackdrop($event)">
+    <div class="panel__inner">
+      <div class="panel__head">
+        <h2 [id]="titleId" class="panel__title">{{ heading() }}</h2>
+        <button type="button" class="panel__close" aria-label="Fermer" (click)="close()">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <ng-content />
+
+      <ul class="options">
+        @for (o of options(); track o.id) {
+          <li>
+            <button type="button" class="options__item" [attr.lang]="o.lang" [attr.aria-pressed]="o.id === value()" (click)="choose(o.id)">
+              {{ o.name }}
+              @if (o.id === value()) {
+                <i class="ph ph-check" aria-hidden="true"></i>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </dialog>
+}

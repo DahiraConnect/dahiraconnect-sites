@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { SelectSheet } from '../../shared/ui/select-sheet/select-sheet';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
@@ -8,7 +9,7 @@ import { plural } from '../../core/utils/plural';
 import { ThemeGroup, themeGroups } from '../../core/utils/theme-groups';
 import { Reveal } from '../../shared/motion/reveal.directive';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
-import { LANG_NAMES } from './lesson-i18n';
+import { langOptions } from './lesson-i18n';
 import { ThemeCard } from './theme-card/theme-card';
 
 /** Confirmation après le choix, dans la langue choisie */
@@ -20,11 +21,11 @@ const LANG_NOTES: Record<LessonLang, string> = {
 
 /**
  * Rubrique « Apprendre » : on choisit un groupe (pureté, prière…), puis une leçon à écouter et à jouer,
- * avec une liste déroulante pour la langue des leçons et des quiz (gardée sur le téléphone).
+ * avec une liste pour la langue des leçons et des quiz (gardée sur le téléphone).
  */
 @Component({
   selector: 'app-learn-page',
-  imports: [DarkHero, Reveal, RouterLink, ThemeCard],
+  imports: [SelectSheet, DarkHero, Reveal, RouterLink, ThemeCard],
   templateUrl: './learn.page.html',
   styleUrl: './learn.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,7 +55,7 @@ export default class LearnPage {
     const wolof = this.themes().some((t) => hasLesson(t) && lessonLangs(t.lesson!).includes('wo'));
     return wolof ? ['fr', 'ar', 'wo'] : ['fr', 'ar'];
   });
-  protected readonly names = LANG_NAMES;
+  protected readonly options = computed(() => langOptions(this.offered()));
   /** Message de confirmation, affiché seulement après un changement de langue */
   protected readonly note = signal('');
   protected readonly noteLang = computed(() => (this.note() ? (this.language() === 'ar' ? 'ar' : 'fr') : null));

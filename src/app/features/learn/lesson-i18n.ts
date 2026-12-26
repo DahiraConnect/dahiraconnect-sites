@@ -1,4 +1,5 @@
 import { LessonLang } from '../../core/models';
+import { SelectOption } from '../../shared/ui/select-sheet/select-sheet';
 
 /**
  * Libellés de la leçon. En wolof, les boutons restent en français
@@ -54,3 +55,6 @@ export const LESSON_TEXT: Record<LessonLang, LessonText> = {
 
 /** Nom de chaque langue, écrit dans sa propre langue */
 export const LANG_NAMES: Record<LessonLang, string> = { fr: 'Français', ar: 'العربية', wo: 'Wolof' };
+
+/** Langues proposées dans la liste de choix */
+export const langOptions = (langs: LessonLang[]): SelectOption[] => langs.map((l) => ({ id: l, name: LANG_NAMES[l], lang: l }));

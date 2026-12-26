@@ -70,10 +70,33 @@
   }
 }
 
+// Aucun rendez-vous : une carte sous le bandeau, à la hauteur de « Heures de prière »
 .content__empty {
-  @include m.overlap-sheet;
-  padding: var(--space-8) var(--gutter) 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin: var(--space-6) var(--gutter) 0;
+  padding: var(--space-8) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+  color: var(--color-text-secondary);
   font-size: var(--fs-body-lg);
+  text-align: center;
+
+  .ph {
+    font-size: 48px;
+    color: var(--color-gold-text);
+  }
+
+  @include m.desktop {
+    // Annule la remontée de la colonne, prévue pour la carte d'un événement
+    margin: calc(80px + var(--space-6)) 0 0;
+  }
+}
+
+.content__empty-title {
+  @include m.display(var(--fs-h3, 24px), 1.15);
+  color: var(--color-text-primary);
 }
 
 .block {

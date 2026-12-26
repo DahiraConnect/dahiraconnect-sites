@@ -105,6 +105,103 @@ $bp-desktop: 1024px;
   }
 }
 
+// Bouton de retour (fond sombre) : le même sur toutes les pages, clair et large pour être vu tout de suite
+@mixin back-button {
+  @include flex-row(10px);
+  @include focus-ring;
+  align-self: flex-start;
+  width: fit-content;
+  min-height: 52px;
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: 700 17px / 1.2 var(--font-body);
+  text-decoration: none;
+  transition: background-color var(--transition-base);
+
+  .ph {
+    flex: none;
+    font-size: 24px;
+  }
+
+  @include hover {
+    background: var(--color-gold);
+  }
+}
+
+// Fenêtre (<dialog>) : elle arrive et repart en douceur, avec le fond qui s'assombrit.
+// Sans prise en charge (vieux navigateurs), elle s'ouvre simplement d'un coup.
+@mixin dialog-motion($from: translateY(100%), $dur: 420ms) {
+  opacity: 0;
+  transform: $from;
+  transition:
+    transform $dur var(--ease-out),
+    opacity 240ms ease,
+    overlay $dur allow-discrete,
+    display $dur allow-discrete;
+
+  &::backdrop {
+    opacity: 0;
+    transition:
+      opacity $dur ease,
+      overlay $dur allow-discrete,
+      display $dur allow-discrete;
+  }
+
+  &[open] {
+    opacity: 1;
+    transform: none;
+
+    &::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: $from;
+
+      &::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+// Avancement d'une leçon ou d'un quiz : une barre courte et un chiffre lisible
+@mixin progress {
+  @include flex-row(var(--space-4));
+  margin-top: var(--space-2);
+
+  @include desktop {
+    max-width: 520px;
+  }
+
+  &__track {
+    flex: 1;
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background: rgb(244 239 227 / 0.22);
+    overflow: hidden;
+  }
+
+  &__bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-gold);
+    transition: width var(--dur-slow) var(--ease-out);
+  }
+
+  &__count {
+    font-weight: 700;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-on-dark);
+  }
+}
+
 // Chip de filtre (fond sombre) : actif = or
 @mixin chip-on-dark {
   @include focus-ring;

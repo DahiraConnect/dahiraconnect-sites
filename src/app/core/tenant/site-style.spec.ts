@@ -16,7 +16,7 @@ describe('siteStyle', () => {
 
 describe('homeBlocks', () => {
   it("garde l'ordre par défaut sans choix", () => {
-    expect(homeBlocks({})).toEqual(['agenda', 'presentation', 'galerie', 'apprendre', 'soutien']);
+    expect(homeBlocks({})).toEqual(['agenda', 'apprendre', 'presentation', 'galerie', 'soutien']);
   });
 
   it("suit l'ordre choisi et masque les blocs décochés", () => {
@@ -46,6 +46,6 @@ describe('homeBlocks', () => {
           ],
         },
       }),
-    ).toEqual(['soutien', 'agenda', 'presentation', 'galerie', 'apprendre']);
+    ).toEqual(['soutien', 'agenda', 'apprendre', 'presentation', 'galerie']);
   });
 });
