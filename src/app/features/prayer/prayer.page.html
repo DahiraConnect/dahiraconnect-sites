@@ -1,0 +1,81 @@
+<app-dark-hero>
+  <div class="hero">
+    <h1 class="hero__title">Heures de prière</h1>
+    <label class="city">
+      <span class="city__label">Ville</span>
+      <span class="city__field">
+        <i class="ph ph-map-pin" aria-hidden="true"></i>
+        <select (change)="chooseCity($event)">
+          @for (c of cities; track c.id) {
+            <option [value]="c.id" [selected]="c.id === city().id">{{ c.name }}</option>
+          }
+        </select>
+        <i class="ph ph-caret-down" aria-hidden="true"></i>
+      </span>
+    </label>
+  </div>
+</app-dark-hero>
+
+<div class="sheet container">
+  <section class="times" aria-labelledby="jour">
+    <div class="day">
+      <button type="button" class="day__btn" aria-label="Jour précédent" (click)="move(-1)">
+        <i class="ph ph-caret-left" aria-hidden="true"></i>
+      </button>
+      <h2 id="jour" class="day__title" aria-live="polite">{{ dateLabel() || 'Aujourd’hui' }}</h2>
+      <button type="button" class="day__btn" aria-label="Jour suivant" (click)="move(1)">
+        <i class="ph ph-caret-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    @if (!isToday()) {
+      <button type="button" class="day__today" (click)="today()">Revenir à aujourd’hui</button>
+    }
+
+    @if (times(); as t) {
+      <ul class="list">
+        @for (p of t.prayers; track p.id) {
+          <li class="list__row" [class.is-next]="p.id === nextId()">
+            <span class="list__names">
+              <span class="list__name">{{ p.name }}</span>
+              <span class="list__wolof">{{ p.wolof }}{{ p.id === nextId() ? ' · prochaine prière' : '' }}</span>
+            </span>
+            <time class="list__time" [attr.datetime]="fmtMinutes(p.minutes)">{{ fmtMinutes(p.minutes) }}</time>
+          </li>
+        }
+      </ul>
+      <p class="sunrise">Lever du soleil : {{ fmtMinutes(t.sunrise) }}</p>
+    } @else {
+      <div class="list list--wait" aria-hidden="true"></div>
+    }
+    <p class="hint">
+      C’est le début de l’heure de chaque prière, par calcul. Votre mosquée peut prier plus tard&nbsp;: suivez son appel.
+    </p>
+  </section>
+
+  <section class="poster" aria-labelledby="affiche">
+    <h2 id="affiche" class="poster__title">L’image à partager</h2>
+    <div class="poster__frame">
+      @if (image(); as img) {
+        <img
+          [src]="img.url"
+          [width]="imageWidth"
+          [height]="imageHeight"
+          [alt]="'Heures de prière à ' + city().name + ', ' + dateLabel()"
+        />
+      } @else if (imageError()) {
+        <p class="poster__error">L’image n’a pas pu être préparée. Rechargez la page.</p>
+      }
+    </div>
+    <div class="poster__actions">
+      <button type="button" class="btn poster__wa" data-track="partage_priere" [disabled]="!image()" (click)="share()">
+        <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+        Partager sur WhatsApp
+      </button>
+      <button type="button" class="btn btn--outline" data-track="image_priere" [disabled]="!image()" (click)="download()">
+        <i class="ph ph-download-simple" aria-hidden="true"></i>
+        Télécharger l’image
+      </button>
+    </div>
+    <p class="poster__message" role="status">{{ message() }}</p>
+  </section>
+</div>

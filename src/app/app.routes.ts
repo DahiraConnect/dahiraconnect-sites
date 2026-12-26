@@ -107,6 +107,12 @@ export const routes: Routes = [
         resolve: { seo: quizSeoResolver },
       },
       {
+        path: 'prieres',
+        loadComponent: () => import('./features/prayer/prayer.page'),
+        title: 'Heures de prière',
+        data: { seo: { description: 'Les heures de prière du jour dans votre ville, à télécharger ou à partager sur WhatsApp.' } },
+      },
+      {
         path: 'rejoindre',
         loadComponent: () => import('./features/join/join.page'),
         title: 'Rejoindre',

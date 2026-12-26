@@ -83,6 +83,7 @@ export function siteSitemap(bundle: TenantBundle): string {
     '/mentions-legales/',
     '/confidentialite/',
     '/apprendre/',
+    '/prieres/',
     ...bundle.events.map((e) => `/agenda/${encodeURIComponent(e.slug)}/`),
     ...bundle.albums.map((a) => `/galerie/${encodeURIComponent(a.slug)}/`),
     ...(bundle.quiz?.themes ?? []).filter(hasLesson).map((t) => `/apprendre/${encodeURIComponent(t.id)}/`),

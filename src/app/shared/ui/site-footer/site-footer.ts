@@ -31,6 +31,7 @@ export class SiteFooter {
     { path: '/le-dahira/bureau', label: 'Le bureau' },
     ...(this.charter() ? [{ path: '/le-dahira/charte', label: 'Notre charte' }] : []),
     { path: '/agenda', label: 'Agenda' },
+    { path: '/prieres', label: 'Heures de prière' },
     { path: '/galerie', label: 'Galerie' },
     { path: '/apprendre', label: 'Apprendre' },
   ]);

@@ -148,3 +148,42 @@
   font-size: 15px;
   color: var(--color-primary-mid);
 }
+
+// Lien vers les heures de prière
+.prayer {
+  @include m.focus-ring;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-6) var(--gutter) 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  text-decoration: none;
+
+  > .ph:first-child {
+    font-size: 28px;
+    color: var(--color-gold-text);
+  }
+
+  > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+
+    span {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  @include m.hover {
+    box-shadow: var(--shadow-float);
+  }
+
+  @include m.desktop {
+    margin-inline: 0;
+  }
+}
