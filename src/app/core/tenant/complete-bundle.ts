@@ -1,4 +1,5 @@
 import type { TenantBundle } from '../data/tenant-bundle';
+import { unbreakableDeep } from '../utils/typo';
 
 /** Logo neutre, tant que le dahira n'a pas mis le sien. */
 export const DEFAULT_LOGO = '/assets/logo-attente.svg';
@@ -7,7 +8,8 @@ export const DEFAULT_LOGO = '/assets/logo-attente.svg';
  * Un site tout neuf n'a encore ni textes, ni logo, ni contact : on complète avec des valeurs
  * vides pour que chaque page s'affiche. Ce que le dahira a écrit n'est jamais remplacé.
  */
-export function completeBundle(bundle: TenantBundle): TenantBundle {
+export function completeBundle(raw: TenantBundle): TenantBundle {
+  const bundle = unbreakableDeep(raw);
   const d = bundle.dahira;
   const c = (bundle.content ?? {}) as Partial<TenantBundle['content']>;
   const name = d.name || 'Dahira';

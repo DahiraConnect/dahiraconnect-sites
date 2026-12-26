@@ -3,6 +3,7 @@ import { SUPABASE } from '../../../environments/supabase';
 import type { TenantBundle } from '../data/tenant-bundle';
 import type { Album, DahiraEvent } from '../models';
 import { isLocalHost, resolveTenantSlug } from './tenant.config';
+import { unbreakableDeep } from '../utils/typo';
 import { TenantService } from './tenant.service';
 import { applyTenantTheme } from './theme.initializer';
 
@@ -19,7 +20,9 @@ async function read<T>(slug: string, select: string): Promise<T | undefined> {
   return ((await res.json()) as T[])[0];
 }
 
-const rows = <T extends { id?: string }>(list: Row<T>[]) => list.map((r) => ({ ...r.data, id: r.data.id ?? r.id, slug: r.slug }));
+// Même mise en forme que completeBundle : sinon un contenu identique paraît toujours changé
+const rows = <T extends { id?: string }>(list: Row<T>[]) =>
+  unbreakableDeep(list.map((r) => ({ ...r.data, id: r.data.id ?? r.id, slug: r.slug })));
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /**

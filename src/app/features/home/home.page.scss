@@ -477,6 +477,15 @@ app-dark-hero {
   align-items: center;
   gap: var(--space-2) var(--space-5);
   margin-top: var(--space-2);
+
+  // Téléphone : boutons de même largeur, l'un sous l'autre
+  @media (max-width: 479px) {
+    .btn,
+    .link-more {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
 }
 
 // Soutien : une carte blanche comme les autres

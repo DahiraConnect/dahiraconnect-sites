@@ -29,6 +29,11 @@
   box-shadow:
     var(--shadow-dock),
     inset 0 0 0 1px rgb(255 255 255 / 0.16);
+
+  // Téléphone : plus de place aux mots longs, le bouton vert reste au milieu
+  @media (max-width: 400px) {
+    grid-template-columns: 56fr 70fr 68fr 54fr 72fr;
+  }
 }
 
 .dock__item {

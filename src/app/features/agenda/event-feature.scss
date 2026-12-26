@@ -22,6 +22,9 @@
 .feature__date {
   display: flex;
   flex-direction: column;
+  // La ligne du mois passe sous l'étiquette : elle ne la pousse pas hors de la carte
+  flex: 1;
+  min-width: 0;
 }
 
 .feature__day {
@@ -32,12 +35,15 @@
   margin-top: var(--space-2);
   font-weight: 700;
   font-size: 15px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .feature__chip {
   @include m.badge(var(--color-primary), var(--color-text-on-dark));
+  flex: none;
   padding: 6px 12px;
+  white-space: nowrap;
 }
 
 .feature__head {

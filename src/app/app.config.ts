@@ -19,6 +19,7 @@ import { TrackService } from './core/analytics/track.service';
 import { TenantService } from './core/tenant/tenant.service';
 import { provideLiveContent } from './core/tenant/live-content';
 import { applyTenantTheme } from './core/tenant/theme.initializer';
+import { keepFirstScroll } from './core/utils/first-scroll';
 import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
@@ -30,6 +31,7 @@ export const appConfig: ApplicationConfig = {
       const tenant = inject(TenantService);
       const applyTheme = applyTenantTheme();
       const track = inject(TrackService);
+      keepFirstScroll();
       // Puis statistiques anonymes (navigateur uniquement)
       return tenant.load().then(applyTheme).then(() => track.start());
     }),
