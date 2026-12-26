@@ -2,10 +2,18 @@
   <app-dark-hero>
     <div class="hero" [class.is-switching]="switching()">
       <div class="hero__top">
-        <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">
-          <i class="ph ph-arrow-left" aria-hidden="true"></i>
-          {{ t().back }}
-        </a>
+        @if (from(); as lesson) {
+          <!-- Venu d'une leçon : on y retourne, à la même carte -->
+          <a class="hero__back" [routerLink]="['/apprendre', lesson.id]">
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            {{ lesson.title }}
+          </a>
+        } @else {
+          <a class="hero__back" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            {{ t().back }}
+          </a>
+        }
         @if (!recite() && langs().length > 1) {
           <app-select-sheet
             class="lang"
@@ -80,6 +88,12 @@
                     <i class="ph {{ playing() ? 'ph-stop' : 'ph-speaker-high' }}" aria-hidden="true"></i>
                     {{ playing() ? t().stop : t().listen }}
                   </button>
+                }
+                @for (r of toRecite(); track r.id) {
+                  <a class="btn btn--outline card__recite" [routerLink]="['/apprendre', r.id]" [queryParams]="{ retour: d.id }">
+                    <i class="ph ph-book-open-text" aria-hidden="true"></i>
+                    {{ t().read }} {{ (isAr() ? r.ar?.title : null) ?? r.title }}
+                  </a>
                 }
               </article>
 

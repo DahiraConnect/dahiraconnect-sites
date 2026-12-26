@@ -284,6 +284,18 @@
   color: var(--color-text-secondary);
 }
 
+// Le texte à réciter dont parle la carte
+.card__recite {
+  width: 100%;
+  max-width: 360px;
+  min-height: var(--btn-h);
+
+  .ph {
+    flex: none;
+    font-size: 24px;
+  }
+}
+
 // Le bouton le plus important de la page : gros, au centre
 .listen {
   @include m.focus-ring;

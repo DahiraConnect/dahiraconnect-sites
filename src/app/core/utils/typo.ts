@@ -3,7 +3,7 @@ export function unbreakable(text: string): string {
   if (text.includes('://')) return text;
   return text
     .replace(/« /g, '«\u00a0')
-    .replace(/ »/g, '\u00a0»')
+    .replace(/ ([»:;?!])/g, '\u00a0$1')
     .replace(/(\d) (?=(?:\d{3}[ \u00a0])*(?:\d{3}[ \u00a0])?F(?:CFA)?(?!\p{L}))/gu, '$1\u00a0')
     .replace(/\bF CFA\b/g, 'F\u00a0CFA');
 }

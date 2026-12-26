@@ -6,9 +6,11 @@ import {
   Injector,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { SelectSheet } from '../../shared/ui/select-sheet/select-sheet';
@@ -17,6 +19,7 @@ import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
 import { LessonLang, hasQuiz } from '../../core/models';
 import { cardIn, lessonLangs, lessonOutline } from '../../core/utils/lesson';
+import { recitationsIn } from '../../core/utils/recitations';
 import { buildWaShare } from '../../core/utils/whatsapp';
 import { groupSlug } from '../../core/utils/theme-groups';
 import { TenantService } from '../../core/tenant/tenant.service';
@@ -45,11 +48,17 @@ export default class LessonPage {
   private readonly tenant = inject(TenantService);
 
   readonly theme = input.required<string>();
+  /** Leçon d'où l'on vient, sur un texte à réciter (?retour=lazim) */
+  readonly retour = input<string>();
 
   protected readonly data = computed(() => this.quiz.withLesson(this.theme()));
   protected readonly cards = computed(() => this.data()?.lesson?.cards ?? []);
   /** Texte à réciter (Salatul Fatihi…) : tout sur une page, la phrase s'allume avec la voix */
   protected readonly recite = computed(() => this.data()?.lesson?.recite ?? null);
+  protected readonly from = computed(() => {
+    const id = this.retour();
+    return this.recite() && id && id !== this.theme() ? this.quiz.withLesson(id) : undefined;
+  });
   protected readonly langs = computed(() => {
     const lesson = this.data()?.lesson;
     return lesson ? lessonLangs(lesson) : (['fr'] as LessonLang[]);
@@ -95,6 +104,11 @@ export default class LessonPage {
     const c = this.cards()[this.index()];
     return c ? cardIn(c, this.lang()) : null;
   });
+  /** Textes à réciter dont parle la carte : un bouton pour chacun */
+  protected readonly toRecite = computed(() => {
+    const c = this.cards()[this.index()];
+    return c && !this.recite() ? recitationsIn(c, this.quiz.themes()) : [];
+  });
   /** Cartes déjà vues (sommaire du panneau, sur ordinateur) */
   protected readonly seen = signal<ReadonlySet<number>>(new Set([0]));
   /** Sommaire par partie (panneau sur ordinateur) */
@@ -122,24 +136,49 @@ export default class LessonPage {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('cardHeading');
 
   constructor() {
+    let opened: string | undefined;
+    const open = () => {
+      if (opened === this.theme()) return;
+      opened = this.theme();
+      this.open();
+    };
     afterNextRender(() => {
-      const preferred = this.quiz.preferredLessonLang();
-      // Texte à réciter : l'arabe et le français sont déjà ensemble, rien à choisir
-      if (this.recite()) return;
-      if (this.langs().includes(preferred)) this.lang.set(preferred);
-      this.canSpeak.set(typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined');
-      // Reprendre à la carte où l'on s'était arrêté
-      const position = this.quiz.lessonPosition(this.theme());
-      if (position > 0 && position < this.total()) {
-        this.index.set(position);
-        this.seen.set(new Set(Array.from({ length: position + 1 }, (_, i) => i)));
-        this.resumed.set(true);
-      }
+      open();
+      // D'une leçon à un texte à réciter (et retour), Angular garde la même page : on repart à neuf
+      effect(
+        () => {
+          this.theme();
+          untracked(open);
+        },
+        { injector: this.injector },
+      );
     });
     inject(DestroyRef).onDestroy(() => {
       this.listening = false;
       this.stop();
     });
+  }
+
+  private open(): void {
+    this.listening = false;
+    this.stop();
+    this.done.set(false);
+    this.resumed.set(false);
+    this.index.set(0);
+    this.seen.set(new Set([0]));
+    this.lang.set('fr');
+    // Texte à réciter : l'arabe et le français sont déjà ensemble, rien à choisir
+    if (this.recite()) return;
+    const preferred = this.quiz.preferredLessonLang();
+    if (this.langs().includes(preferred)) this.lang.set(preferred);
+    this.canSpeak.set(typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined');
+    // Reprendre à la carte où l'on s'était arrêté
+    const position = this.quiz.lessonPosition(this.theme());
+    if (position > 0 && position < this.total()) {
+      this.index.set(position);
+      this.seen.set(new Set(Array.from({ length: position + 1 }, (_, i) => i)));
+      this.resumed.set(true);
+    }
   }
 
   protected reciteDone(): void {
