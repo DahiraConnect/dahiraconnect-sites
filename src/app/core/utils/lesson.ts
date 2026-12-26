@@ -40,6 +40,12 @@ export function cardIn(card: LessonCard, lang: LessonLang): ShownCard {
   };
 }
 
+/** « 30 fois Astaghfirullah » : le nombre se montre en très gros, même à qui ne lit pas. */
+export function repetitions(title: string): { count: number; what: string } | null {
+  const m = /^(\d{1,4})\s+fois\s+(.+)$/i.exec(title.trim());
+  return m ? { count: Number(m[1]), what: m[2] } : null;
+}
+
 /** Sommaire : les cartes regroupées par partie, dans l'ordre (une seule partie sans nom s'il n'y en a pas) */
 export function lessonOutline(titles: string[], chapters: (string | undefined)[]): { chapter?: string; items: { index: number; title: string }[] }[] {
   const outline: { chapter?: string; items: { index: number; title: string }[] }[] = [];

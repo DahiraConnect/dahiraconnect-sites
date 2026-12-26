@@ -19,7 +19,7 @@ const FR = {
   doneHint: 'Bravo, c’est fini !',
   contents: 'Dans cette leçon',
   resumed: 'Vous êtes à la carte',
-  fromStart: 'Recommencer',
+  fromStart: 'Revenir au début',
   share: 'Partager sur WhatsApp',
   restart: 'Recommencer la leçon',
   card: 'Carte',

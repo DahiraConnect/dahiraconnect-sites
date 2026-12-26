@@ -18,8 +18,9 @@ import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
 import { LessonLang, hasQuiz } from '../../core/models';
-import { cardIn, lessonLangs, lessonOutline } from '../../core/utils/lesson';
+import { cardIn, lessonLangs, lessonOutline, repetitions } from '../../core/utils/lesson';
 import { recitationsIn } from '../../core/utils/recitations';
+import { textLines } from '../../core/utils/text-lines';
 import { buildWaShare } from '../../core/utils/whatsapp';
 import { groupSlug } from '../../core/utils/theme-groups';
 import { TenantService } from '../../core/tenant/tenant.service';
@@ -103,6 +104,13 @@ export default class LessonPage {
   protected readonly card = computed(() => {
     const c = this.cards()[this.index()];
     return c ? cardIn(c, this.lang()) : null;
+  });
+  /** Le texte de la carte, une phrase par ligne */
+  protected readonly lines = computed(() => textLines(this.card()?.text ?? ''));
+  /** Nombre à répéter, pris dans le titre français (le même en arabe) */
+  protected readonly times = computed(() => {
+    const c = this.cards()[this.index()];
+    return c && !this.recite() ? repetitions(c.title) : null;
   });
   /** Textes à réciter dont parle la carte : un bouton pour chacun */
   protected readonly toRecite = computed(() => {

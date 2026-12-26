@@ -23,13 +23,13 @@ interface DockItem {
 export class DockNav {
   private readonly router = inject(Router);
 
-  /** Pendant une partie de quiz, le dock est masqué (rien à toucher par erreur) */
+  /** Pendant une leçon ou un quiz, le dock est masqué (rien à toucher par erreur) */
   protected readonly hidden = toSignal(
     this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects),
       startWith(this.router.url),
-      map((url) => /^\/quiz\/[^/?#]+/.test(url)),
+      map((url) => /^\/(quiz|apprendre)\/[^/?#]+/.test(url)),
     ),
     { initialValue: false },
   );

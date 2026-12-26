@@ -19,7 +19,7 @@
           />
         }
       </div>
-      <h1 class="hero__title" [attr.lang]="lang()" [attr.dir]="isAr() ? 'rtl' : null">{{ title() }}</h1>
+      <h1 class="hero__title" [class.is-playing]="step() !== 'intro'" [attr.lang]="lang()" [attr.dir]="isAr() ? 'rtl' : null">{{ title() }}</h1>
       @if (step() === 'question') {
         <div class="progress">
           <div class="progress__track" role="progressbar" [attr.aria-valuenow]="index() + 1" aria-valuemin="1" [attr.aria-valuemax]="total()" [attr.aria-label]="'Question ' + (index() + 1) + ' sur ' + total()">
@@ -189,23 +189,17 @@
               </a>
             }
           }
-          <div class="done__actions">
-            <a class="btn done__share" [href]="shareUrl()" target="_blank" rel="noopener">
+          <!-- Trois gestes au plus : la suite, partager (bon score), rejouer -->
+          @if (celebrate()) {
+            <a class="btn done__share done__next" [href]="shareUrl()" target="_blank" rel="noopener">
               <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
               {{ t()['share'] }}
             </a>
-            <button type="button" class="btn btn--outline" (click)="start()">
-              <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
-              {{ t()['replay'] }}
-            </button>
-            @if (celebrate() && lesson()) {
-              <a class="btn btn--outline" [routerLink]="['/apprendre', d.id]">
-                <i class="ph ph-speaker-high" aria-hidden="true"></i>
-                {{ t()['relisten'] }}
-              </a>
-            }
-            <a class="link-more" routerLink="/apprendre" [queryParams]="{ groupe: groupSlug(d) }">{{ t()['others'] }}&nbsp;<span aria-hidden="true">{{ isAr() ? '←' : '→' }}</span></a>
-          </div>
+          }
+          <button type="button" class="done__replay" (click)="start()">
+            <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+            {{ t()['replay'] }}
+          </button>
 
           <details class="review">
             <summary>{{ t()['review'] }}</summary>

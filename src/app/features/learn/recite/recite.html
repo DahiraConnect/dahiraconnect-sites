@@ -48,6 +48,11 @@
         @if (c.chapter) {
           <li class="part">{{ c.chapter }}</li>
         }
+        @if (c.image) {
+          <li class="pose">
+            <img [src]="c.image" [alt]="c.imageAlt ?? ''" width="180" height="180" loading="lazy" />
+          </li>
+        }
         <li
           #line
           class="line"

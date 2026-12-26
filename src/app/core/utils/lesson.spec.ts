@@ -1,5 +1,5 @@
 import { Lesson } from '../models';
-import { activeLine, cardIn, isTimed, lessonLangs, lessonOutline } from './lesson';
+import { activeLine, cardIn, isTimed, lessonLangs, lessonOutline, repetitions } from './lesson';
 
 const lesson = (cards: Lesson['cards']): Lesson => ({ cards });
 
@@ -42,6 +42,12 @@ describe('lesson', () => {
     const card = { title: 'Un', chapter: 'Partie', ar: { title: 'واحد', chapter: 'جزء' }, wo: { audio: '/wo.m4a' } };
     expect(cardIn(card, 'ar').chapter).toBe('جزء');
     expect(cardIn(card, 'wo').chapter).toBe('Partie');
+  });
+
+  it('sort le nombre de répétitions du titre', () => {
+    expect(repetitions('30 fois Astaghfirullah')).toEqual({ count: 30, what: 'Astaghfirullah' });
+    expect(repetitions('Les 23 chartes')).toBeNull();
+    expect(repetitions('2. Un seul wird')).toBeNull();
   });
 
   it('trouve la phrase récitée', () => {
