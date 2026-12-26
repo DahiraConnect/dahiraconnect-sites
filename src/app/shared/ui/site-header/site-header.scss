@@ -239,7 +239,8 @@
   }
 
   .header {
-    max-width: calc(var(--container-max) - 2 * var(--gutter) + 2 * var(--space-6));
+    // Même largeur que le contenu des pages
+    max-width: calc(var(--container-max) - 2 * var(--gutter));
     margin-inline: auto;
     border-radius: var(--radius-pill);
     // Blanc sur les pages crème, ivoire sur le vert de l'accueil (voir _themes.scss)

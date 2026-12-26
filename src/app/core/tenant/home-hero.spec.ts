@@ -47,6 +47,12 @@ describe('homeHero', () => {
     expect(homeHero({ ...base, apparence: { style: 'evenementiel' } }, ctx).model).toBe('rdv');
   });
 
+  it('montre les diapos s’il y a des photos, sinon le médaillon', () => {
+    const d = { ...base, apparence: { haut: { modele: 'diapos' as const } } };
+    expect(homeHero(d, { ...ctx, hasPhotos: true }).model).toBe('diapos');
+    expect(homeHero(d, ctx).model).toBe('medaillon');
+  });
+
   it('garde deux boutons au plus, sans doublon ni bouton impossible', () => {
     const h = homeHero(
       {

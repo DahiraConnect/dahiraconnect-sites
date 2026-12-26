@@ -21,8 +21,8 @@ export type SiteStyle = 'traditionnel' | 'solennel' | 'sobre' | 'chaleureux' | '
 /** Blocs de l'accueil, sous le hero. */
 export type HomeBlock = 'agenda' | 'presentation' | 'galerie' | 'apprendre' | 'soutien';
 
-/** Haut de la page d'accueil (chantier 7) : six modèles au choix. */
-export type HeroModel = 'medaillon' | 'plein' | 'cote' | 'banniere' | 'rdv' | 'simple';
+/** Haut de la page d'accueil (chantier 7) : sept modèles au choix. */
+export type HeroModel = 'medaillon' | 'diapos' | 'plein' | 'cote' | 'banniere' | 'rdv' | 'simple';
 /** Boutons proposables sous le titre de l'accueil ; leurs liens sont déduits du dahira. */
 export type HeroAction = 'rejoindre' | 'agenda' | 'soutenir' | 'appeler' | 'histoire' | 'apprendre';
 

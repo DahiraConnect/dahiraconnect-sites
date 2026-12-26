@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Phosphor';
-  src: url('/assets/fonts/phosphor-regular.96caf9e0.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-regular.5b9436c2.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -32,9 +32,6 @@
 }
 .ph.ph-arrow-up-right::before {
   content: "\e092";
-}
-.ph.ph-bell::before {
-  content: "\e0ce";
 }
 .ph.ph-book-open-text::before {
   content: "\e8f2";
@@ -207,7 +204,7 @@
 
 @font-face {
   font-family: 'Phosphor Fill';
-  src: url('/assets/fonts/phosphor-fill.241eb40f.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-fill.bc663e64.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -237,9 +234,6 @@
 }
 .ph-fill.ph-arrow-up-right::before {
   content: "\e092";
-}
-.ph-fill.ph-bell::before {
-  content: "\e0ce";
 }
 .ph-fill.ph-book-open-text::before {
   content: "\e8f2";

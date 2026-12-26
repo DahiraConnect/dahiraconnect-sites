@@ -23,13 +23,6 @@ import { PrayerSky } from '../../shared/ui/next-prayer/prayer-sky';
 import { CityPicker } from './city-picker/city-picker';
 import { drawPrayerImage } from './prayer-image';
 
-/** Attend que le navigateur soit libre (Safari n'a pas requestIdleCallback). */
-const afterIdle = (): Promise<void> =>
-  new Promise((done) => {
-    if ('requestIdleCallback' in window) requestIdleCallback(() => done(), { timeout: 1500 });
-    else setTimeout(done, 300);
-  });
-
 /** La prochaine prière en grand ; toutes les heures et l'image à envoyer, sans rien ouvrir. */
 @Component({
   selector: 'app-prayer-page',
@@ -79,83 +72,93 @@ export default class PrayerPage {
     return now.getUTCHours() * 60 + now.getUTCMinutes() + next.wait < 1440 ? next.prayer.id : null;
   });
 
-  /** Affiche prête d'avance : le partage doit suivre le clic sans attente. */
-  protected readonly image = signal<{ file: File; url: string } | null>(null);
   protected readonly imageError = signal(false);
   protected readonly message = signal('');
+  protected readonly busy = signal(false);
   /** Le bouton du haut confirme lui-même : le message du bas est hors de l'écran. */
   protected readonly saved = signal(false);
+  private image: Promise<File> | null = null;
 
   constructor() {
-    effect((onCleanup) => {
-      const day = this.day();
-      const city = this.city();
-      if (!day) return;
-      let cancelled = false;
-      let url = '';
-      onCleanup(() => {
-        cancelled = true;
-        if (url) URL.revokeObjectURL(url);
-      });
-      this.image.set(null);
+    // Autre jour ou autre ville : l'image d'avant n'est plus la bonne
+    effect(() => {
+      this.day();
+      this.city();
+      this.image = null;
       this.imageError.set(false);
       this.message.set('');
       this.saved.set(false);
-      // Après l'affichage : dessiner l'image ne doit pas retarder les heures sur un petit téléphone
-      afterIdle()
-        .then(() => {
-          if (cancelled) return null;
-          return drawPrayerImage({
-            dahira: this.dahira().name,
-            logoUrl: this.dahira().logoUrl,
-            city: city.name,
-            date: `${fmtWeekday(day)} ${fmtDate(day)}`,
-            day: prayerTimes(day, city),
-            site: new URL(this.tenant.absoluteUrl('/')).host,
-          });
-        })
-        .then((blob) => {
-          if (cancelled || !blob) return;
-          const file = new File([blob], `heures-priere-${city.id}-${day}.png`, {
-            type: 'image/png',
-          });
-          url = URL.createObjectURL(blob);
-          this.image.set({ file, url });
-        })
-        .catch(() => {
-          if (!cancelled) this.imageError.set(true);
-        });
     });
+  }
+
+  /**
+   * Dessine l'image au premier contact du doigt, pas au chargement : c'est lourd pour un petit
+   * téléphone, et la plupart des gens viennent seulement lire l'heure.
+   */
+  protected prepare(): Promise<File> | null {
+    const day = this.day();
+    if (!day) return null;
+    const city = this.city();
+    this.image ??= drawPrayerImage({
+      dahira: this.dahira().name,
+      logoUrl: this.dahira().logoUrl,
+      city: city.name,
+      date: `${fmtWeekday(day)} ${fmtDate(day)}`,
+      day: prayerTimes(day, city),
+      site: new URL(this.tenant.absoluteUrl('/')).host,
+    }).then((blob) => new File([blob], `heures-priere-${city.id}-${day}.png`, { type: 'image/png' }));
+    // Une erreur est montrée au clic ; ici, elle ne doit pas rester sans réponse
+    this.image.catch(() => undefined);
+    return this.image;
+  }
+
+  private async ready(): Promise<File | null> {
+    this.busy.set(true);
+    this.imageError.set(false);
+    try {
+      return await this.prepare();
+    } catch {
+      this.image = null; // un nouvel essai reste possible
+      this.imageError.set(true);
+      return null;
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected move(n: number): void {
     this.offset.update((o) => o + n);
   }
 
-  protected download(): void {
-    const image = this.image();
-    if (!image) return;
+  protected async download(): Promise<void> {
+    const file = await this.ready();
+    if (!file) return;
+    const url = URL.createObjectURL(file);
     const a = document.createElement('a');
-    a.href = image.url;
-    a.download = image.file.name;
+    a.href = url;
+    a.download = file.name;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
     this.message.set('Image téléchargée.');
     this.saved.set(true);
   }
 
   protected async share(): Promise<void> {
-    const image = this.image();
     const times = this.times();
-    if (!image || !times) return;
-    if (navigator.canShare?.({ files: [image.file] })) {
+    if (!times) return;
+    const sample = new File([], 'a.png', { type: 'image/png' });
+    if (navigator.canShare?.({ files: [sample] })) {
+      const file = await this.ready();
+      if (!file) return;
       try {
-        await navigator.share({ files: [image.file] });
+        await navigator.share({ files: [file] });
         return;
       } catch (e) {
         if ((e as DOMException).name === 'AbortError') return;
       }
     }
     // Ordinateur ou navigateur sans partage de fichier : l'image se joint à la main.
+    // WhatsApp s'ouvre tout de suite : après une attente, le navigateur bloquerait la fenêtre.
     window.open(
       buildWaShare(
         prayerText(this.dateLabel(), this.city().name, times),
@@ -164,7 +167,7 @@ export default class PrayerPage {
       '_blank',
       'noopener',
     );
-    this.download();
-    this.message.set('Image enregistrée. Ajoutez-la sur WhatsApp.');
+    await this.download();
+    if (!this.imageError()) this.message.set('Image enregistrée. Ajoutez-la sur WhatsApp.');
   }
 }

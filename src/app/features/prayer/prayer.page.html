@@ -9,7 +9,7 @@
         class="btn btn--dark hero__icon"
         data-track="image_priere"
         [attr.aria-label]="saved() ? 'Image téléchargée' : 'Télécharger l’image'"
-        [disabled]="!image()"
+        [disabled]="busy()" (pointerdown)="prepare()"
         (click)="download()"
       >
         <i class="ph" [class.ph-download-simple]="!saved()" [class.ph-check]="saved()" aria-hidden="true"></i>
@@ -19,7 +19,7 @@
         class="btn btn--outline hero__icon hero__icon--share"
         data-track="partage_priere"
         aria-label="Partager les heures"
-        [disabled]="!image()"
+        [disabled]="busy()" (pointerdown)="prepare()"
         (click)="share()"
       >
         <i class="ph ph-share-network" aria-hidden="true"></i>
@@ -67,16 +67,16 @@
   </section>
 
   <div class="actions">
-    <button type="button" class="btn action action--wa" data-track="partage_priere" [disabled]="!image()" (click)="share()">
+    <button type="button" class="btn action action--wa" data-track="partage_priere" [disabled]="busy()" (pointerdown)="prepare()" (click)="share()">
       <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
       Envoyer sur WhatsApp
     </button>
-    <button type="button" class="btn btn--outline action action--save" data-track="image_priere" [disabled]="!image()" (click)="download()">
+    <button type="button" class="btn btn--outline action action--save" data-track="image_priere" [disabled]="busy()" (pointerdown)="prepare()" (click)="download()">
       <i class="ph ph-download-simple" aria-hidden="true"></i>
       Télécharger l’image
     </button>
     <p class="message" role="status">
-      {{ imageError() ? 'Pas d’image. Rechargez la page.' : message() }}
+      {{ imageError() ? 'Pas d’image. Réessayez.' : message() }}
     </p>
     <p class="hint">Heures estimées pour {{ city().name }}. Suivez l’appel de votre mosquée.</p>
   </div>

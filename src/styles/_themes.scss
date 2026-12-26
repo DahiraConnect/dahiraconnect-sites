@@ -50,6 +50,11 @@ html[data-style='solennel'] {
   --ls-display: 0;
 }
 
+// Accueil en diapos : des cartes arrondies partout, comme les diapos (pas d'arches)
+html[data-diapos] {
+  --radius-arch: var(--radius-card);
+}
+
 // ——— Haut des pages (app-dark-hero), selon le thème ———
 // Règles globales : elles s'appliquent au contenu que chaque page place dans son hero.
 
@@ -85,6 +90,11 @@ html[data-style='solennel'] app-dark-hero {
 
   .hero__medallion {
     order: 0;
+  }
+
+  // La barre d'avancement garde toute la largeur (sinon elle se réduit à rien)
+  .progress {
+    align-self: stretch;
   }
 }
 
@@ -140,7 +150,7 @@ html[data-style='evenementiel'] {
 }
 
 // Accueil vert : un menu ivoire, plus doux que le blanc pur
-html:has(app-home-page) {
+html:has(app-home-page app-dark-hero:not(.is-light)) {
   --header-bg: var(--color-surface);
 }
 

@@ -53,9 +53,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.42) 45%, rgb(0 0 0 / 0.78) 100%),
-    color-mix(in srgb, var(--color-primary-deep) 30%, transparent);
+  // Voile noir, comme les diapos : la photo garde ses vraies couleurs
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.56) 45%, rgb(0 0 0 / 0.84) 100%);
 }
 
 // Sur ordinateur, la barre de navigation globale remplace celle du hero

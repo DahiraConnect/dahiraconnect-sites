@@ -1,0 +1,111 @@
+<section
+  class="slides"
+  aria-roledescription="carrousel"
+  aria-label="À la une"
+  (pointerdown)="down($event)"
+  (pointerup)="up($event)"
+  (pointerenter)="enter($event)"
+  (pointerleave)="hover.set(false)"
+  (focusin)="focus($event)"
+>
+  @for (s of shown(); track s.key; let i = $index) {
+    <div
+      class="slide slide--{{ s.look }}"
+      [class.is-active]="i === index()"
+      [class.is-leaving]="i === leaving() && i !== index()"
+      [class.is-moved]="leaving() >= 0"
+      [class.is-back]="back()"
+      role="group"
+      aria-roledescription="diapo"
+      [attr.aria-label]="i + 1 + ' sur ' + slides().length"
+      [attr.inert]="i === index() ? null : ''"
+    >
+      <picture>
+        @if (s.photo.thumbUrl) {
+          <source media="(max-width: 640px)" [attr.srcset]="s.photo.thumbUrl" />
+        }
+        <img
+          class="slide__photo"
+          [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+          decoding="async"
+          draggable="false"
+          [src]="s.photo.url"
+          alt=""
+        />
+      </picture>
+
+      <div class="slide__text">
+        @switch (s.id) {
+          @case ('dahira') {
+            <ng-content />
+          }
+          @case ('rendez-vous') {
+            @let e = s.event!;
+            <p class="slide__label">{{ s.first ? 'Prochain rendez-vous' : 'Ensuite' }}</p>
+            <div class="slide__when">
+              <p class="slide__date">
+                <b>{{ fmtDay(e.startsAt) }}</b>
+                <span>{{ fmtMonth(e.startsAt) }}</span>
+              </p>
+              <h2 class="slide__title">{{ e.title }}</h2>
+            </div>
+            <p class="slide__lead">
+              <i class="ph ph-map-pin" aria-hidden="true"></i>
+              {{ e.place }}
+            </p>
+            <a class="btn btn--gold slide__btn" [routerLink]="['/agenda', e.slug]">
+              <i class="ph ph-calendar-blank" aria-hidden="true"></i>
+              Voir
+            </a>
+          }
+          @case ('guide') {
+            <p class="slide__label">Notre guide</p>
+            <h2 class="slide__title">{{ s.guide }}</h2>
+            <a class="btn btn--gold slide__btn" routerLink="/le-dahira/notre-guide">
+              <i class="ph ph-book-open-text" aria-hidden="true"></i>
+              Son histoire
+            </a>
+          }
+          @case ('album') {
+            @let a = s.album!;
+            <p class="slide__label">En images</p>
+            <h2 class="slide__title">{{ a.title }}</h2>
+            <p class="slide__lead">{{ a.count ?? a.photos?.length }} photos</p>
+            <a class="btn btn--gold slide__btn" [routerLink]="['/galerie', a.slug]">
+              <i class="ph ph-images" aria-hidden="true"></i>
+              Voir les photos
+            </a>
+          }
+        }
+      </div>
+    </div>
+  }
+
+  @if (ready() && slides().length > 1) {
+    <div class="bar">
+      <button type="button" class="bar__btn" aria-label="Précédent" (click)="go(-1)">
+        <i class="ph ph-caret-left" aria-hidden="true"></i>
+      </button>
+      <span class="dots" [class.is-stopped]="stopped()" [class.is-waiting]="waiting()" aria-hidden="true">
+        @for (s of slides(); track s.key; let i = $index) {
+          <span class="dot" [class.is-active]="i === index()">
+            @if (i === index()) {
+              <span class="dot__fill" (animationend)="next()"></span>
+            }
+          </span>
+        }
+      </span>
+      <button type="button" class="bar__btn" aria-label="Suivant" (click)="go(1)">
+        <i class="ph ph-caret-right" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="bar__btn"
+        [attr.aria-label]="stopped() ? 'Faire défiler' : 'Arrêter le défilement'"
+        (click)="toggle()"
+      >
+        <i class="ph" [class.ph-pause]="!stopped()" [class.ph-play]="stopped()" aria-hidden="true"></i>
+      </button>
+    </div>
+  }
+</section>

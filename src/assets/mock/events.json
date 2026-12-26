@@ -17,6 +17,27 @@
     "description": "Rencontre hebdomadaire du dahira, accueillie par Yamar Diène. Tenue blanche obligatoire."
   },
   {
+    "id": "93464300-9f99-4c26-939c-3807d78a99ff",
+    "slug": "dahira-chez-yamar-diene-decembre-2026",
+    "place": "Yeumbeul, Marché Lambada",
+    "title": "Dahira chez Mamy Sagna",
+    "endsAt": "2026-12-03T23:00:00Z",
+    "images": [
+      {
+        "alt": "Affiche : Dahira chez Mamy Sagna",
+        "url": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mx39kh5y-8aygie.webp",
+        "width": 853,
+        "height": 1280,
+        "thumbUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mx39kh5y-8aygie.640.webp"
+      }
+    ],
+    "mapUrl": "https://maps.app.goo.gl/SasjjBHJFQw2aXct8",
+    "startsAt": "2026-12-03T20:30:00Z",
+    "description": "Rencontre hebdomadaire du dahira, accueillie par Mamy Sagna. Tenue blanche obligatoire.",
+    "shareImageUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/partage/evenement-dahira-chez-yamar-diene-decembre-2026-mx39kp2u.jpg",
+    "shareSourceUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mx39kh5y-8aygie.webp"
+  },
+  {
     "id": "evt-takussan-2026-12-12",
     "slug": "takussanu-serigne-babacar-sy-2026",
     "place": "Yeumbeul Nèma",
@@ -33,6 +54,26 @@
     "timeTbc": true,
     "startsAt": "2026-12-12T12:00:00Z",
     "description": "Organisé et animé par Abdou Aziz Diouf. Conférencier : Oustaz Issa Coly. Invité d'honneur : Abdou Aziz Ndiaye Djamil."
+  },
+  {
+    "id": "65c39bbd-1c85-4291-9565-b523c7565a52",
+    "slug": "dahira-chez-ramata-tall-decembre-2026",
+    "place": "Yeumbeul, Quartier Néma",
+    "title": "Dahira chez Ramata Tall",
+    "endsAt": "2026-12-17T23:00:00Z",
+    "images": [
+      {
+        "alt": "Affiche : Dahira chez Ramata Tall",
+        "url": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mxq4gmxa-kcnfau.webp",
+        "width": 1121,
+        "height": 1403,
+        "thumbUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mxq4gmxa-kcnfau.640.webp"
+      }
+    ],
+    "startsAt": "2026-12-17T20:30:00Z",
+    "description": "Tenue Blanche obligatoire.",
+    "shareImageUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/partage/evenement-dahira-chez-ramata-tall-decembre-2026-mxq4gtqh.jpg",
+    "shareSourceUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mxq4gmxa-kcnfau.webp"
   },
   {
     "id": "evt-ziar-2026-12-20",
@@ -58,5 +99,46 @@
     },
     "shareImageUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/partage/evenement-ziar-tivaouane-2026-mwruqxoe.jpg",
     "shareSourceUrl": "/assets/tenants/moutahabina/evenements/ziar-tivaoune-20-12-2026.webp"
+  },
+  {
+    "id": "a3dbd8aa-c161-4322-ab98-cafeff4c745f",
+    "slug": "dahira-chez-lala-sarr-decembre-2026",
+    "place": "Basin, Étage Madialé",
+    "title": "Dahira chez Lala Sarr",
+    "endsAt": "2026-12-24T23:00:00Z",
+    "images": [
+      {
+        "alt": "Affiche : Dahira chez Lala Sarr",
+        "url": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mxswwote-u348ai.webp",
+        "width": 1122,
+        "height": 1402,
+        "thumbUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mxswwote-u348ai.640.webp"
+      }
+    ],
+    "startsAt": "2026-12-24T20:30:00Z",
+    "description": "Tenue blanche obligatoire",
+    "shareImageUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/partage/evenement-dahira-chez-lala-sarr-decembre-2026-mxswx2q1.jpg",
+    "shareSourceUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/mxswwote-u348ai.webp"
+  },
+  {
+    "id": "85fc6dd1-aac4-4779-92e1-4acce9dd31d9",
+    "slug": "conference-annuelle-2026-fevrier-2027",
+    "place": "Yeumbeul, Basin en face Terrain Maag Bax",
+    "title": "Conférence Annuelle 2026",
+    "endsAt": "2027-02-14T19:00:00Z",
+    "images": [
+      {
+        "alt": "Affiche : Conférence Annuelle 2026",
+        "url": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/my4hfunf-otox0t.webp",
+        "width": 1054,
+        "height": 1492,
+        "thumbUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/my4hfunf-otox0t.640.webp"
+      }
+    ],
+    "isMajor": true,
+    "startsAt": "2027-02-14T10:00:00Z",
+    "description": "Votre présence est vivement souhaitée.",
+    "shareImageUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/partage/evenement-conference-annuelle-2026-fevrier-2027-my4hgq8w.jpg",
+    "shareSourceUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/evenements/my4hfunf-otox0t.webp"
   }
 ]

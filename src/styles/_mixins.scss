@@ -288,7 +288,8 @@ $bp-desktop: 1024px;
 
 // Cadre en arche (photos)
 @mixin arch($radius-bottom: 20px) {
-  border-radius: 999px 999px $radius-bottom $radius-bottom;
+  // `--radius-arch` : forme imposée par le modèle du site ; sinon l'arche
+  border-radius: var(--radius-arch, 999px 999px $radius-bottom $radius-bottom);
   overflow: hidden;
 }
 

@@ -11,12 +11,12 @@
     },
     {
       "id": "p03",
-      "name": "Lamine Diémé",
-      "photoUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/bureau/mwrq1nnz-ypmpnt.640.webp"
+      "name": "Lamine Dieme",
+      "photoUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/bureau/my4pe8kn-h9tvnw.640.webp"
     },
     {
       "id": "p04",
-      "name": "Ndeye Coure Gueye"
+      "name": "Ndeye Coura Gueye"
     },
     {
       "id": "p05",
@@ -60,11 +60,12 @@
     },
     {
       "id": "p15",
-      "name": "Mbarka Ndiaye"
+      "name": "Mbarka Ndiaye",
+      "photoUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/bureau/my4pc0el-l6q5gu.640.webp"
     },
     {
       "id": "p16",
-      "name": "Djamile Niang"
+      "name": "Djamil Niang"
     },
     {
       "id": "p17",
@@ -92,11 +93,13 @@
     },
     {
       "id": "p23",
-      "name": "Oustaz Issa Coly"
+      "name": "Oustaz Issa Coly",
+      "photoUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/bureau/my4pcsm0-zftdak.640.webp"
     },
     {
       "id": "p24",
-      "name": "Aboubacar Ndiaye"
+      "name": "Aboubacar Ndiaye",
+      "photoUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/bureau/my4pd43y-hkt93j.640.webp"
     },
     {
       "id": "p25",
@@ -112,7 +115,8 @@
     },
     {
       "id": "p28",
-      "name": "Abdou Diouf"
+      "name": "Abdou Diouf",
+      "photoUrl": "https://smphfvfxwiiddhpwvcqk.supabase.co/storage/v1/object/public/site/moutahabina/bureau/my4pdgyn-h940sn.640.webp"
     },
     {
       "id": "p29",
@@ -166,6 +170,7 @@
           "personId": "p05"
         },
         {
+          "role": "Adjoint Secrétaire",
           "personId": "p06"
         },
         {
@@ -186,7 +191,7 @@
           "personId": "p09"
         },
         {
-          "role": "Trésorier adjoint",
+          "role": "Adjoint Trésorier",
           "personId": "p10"
         }
       ],
@@ -198,19 +203,19 @@
       "members": [
         {
           "lead": true,
-          "role": "Président(e) organisation",
+          "role": "Président organisation",
           "personId": "p11"
         },
         {
-          "role": "Président(e) organisation",
+          "role": "Présidente organisation",
           "personId": "p12"
         },
         {
-          "role": "Vice-président(e) organisation",
+          "role": "Vice-président organisation",
           "personId": "p13"
         },
         {
-          "role": "Vice-président(e) organisation",
+          "role": "Vice-président organisation",
           "personId": "p14"
         }
       ],

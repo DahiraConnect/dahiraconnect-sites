@@ -1,6 +1,6 @@
 {
   "home": {
-    "aboutText": "Né à Yeumbeul en 1999, sous la guidance de Serigne Mansour Sy « Borom Daaraji », le dahira est guidé depuis 2012 par son fils, Serigne Mame Malick Sy.",
+    "aboutText": "Le dahira est né à Yeumbeul en 1999, avec Serigne Mansour Sy « Borom Daaraji » comme guide. Depuis 2012, son fils Serigne Mame Malick Sy nous guide.",
     "aboutTitle": "Apprendre, prier et servir, ensemble."
   },
   "join": {
@@ -8,23 +8,23 @@
     "steps": [
       "Vous appuyez sur « Rejoindre sur WhatsApp ».",
       "Vous envoyez le message déjà écrit.",
-      "Un responsable vous répond et vous ajoute au groupe du dahira."
+      "Un responsable vous répond. Il vous ajoute au groupe."
     ]
   },
   "about": {
     "history": [
       {
-        "text": "Des fidèles de Yeumbeul fondent le dahira sous la guidance de Serigne Mansour Sy « Borom Daaraji ».",
+        "text": "Des fidèles de Yeumbeul créent le dahira. Leur guide : Serigne Mansour Sy « Borom Daaraji ».",
         "year": "1999",
         "title": "Naissance à Yeumbeul"
       },
       {
-        "text": "Après le rappel à Dieu de Serigne Mansour Sy, le dahira poursuit son chemin avec son fils, Serigne Mame Malick Sy.",
+        "text": "Serigne Mansour Sy est rappelé à Dieu. Son fils, Serigne Mame Malick Sy, guide le dahira.",
         "year": "2012",
         "title": "Une guidance qui continue"
       },
       {
-        "text": "Près de 150 membres, à Yeumbeul, à Dakar et dans la diaspora, réunis pour apprendre, prier et servir.",
+        "text": "Près de 150 membres, à Yeumbeul, à Dakar et à l’étranger. Ensemble, on apprend, on prie, on sert.",
         "year": "Aujourd'hui",
         "title": "Une grande famille",
         "highlight": true
@@ -159,12 +159,12 @@
         "wolof": "Yar ak téguine"
       },
       {
-        "title": "Présence physique et financière",
+        "title": "Être présent et participer",
         "wolof": "Téw tay téwal"
       },
       {
         "title": "Tenue blanche obligatoire",
-        "detail": "Ou, à défaut, une tenue correcte."
+        "detail": "Sinon, une tenue correcte."
       },
       {
         "title": "Baptême ou mariage",
@@ -181,7 +181,7 @@
         "detail": "Chaque membre donne 4 000 F CFA le jour où il reçoit le dahira.",
         "amounts": [
           {
-            "label": "Sonorisation",
+            "label": "Sono",
             "amount": "2 000 F CFA"
           },
           {

@@ -65,13 +65,13 @@
   height: auto;
   border-radius: var(--radius-md);
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.4);
+  animation: lb-photo 420ms var(--ease-out);
 
   // … et pour les flèches du bas
   @include m.mobile-only {
     max-height: calc(100dvh - 250px - env(safe-area-inset-top));
   }
 
-  animation: lb-photo 420ms var(--ease-out);
 }
 
 .lightbox__caption {

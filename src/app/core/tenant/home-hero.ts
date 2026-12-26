@@ -2,7 +2,7 @@ import type { Dahira, HeroAction, HeroModel } from '../models';
 import { DEFAULT_LOGO } from './complete-bundle';
 import { siteStyle } from './site-style';
 
-export const HERO_MODELS: readonly HeroModel[] = ['medaillon', 'plein', 'cote', 'banniere', 'rdv', 'simple'];
+export const HERO_MODELS: readonly HeroModel[] = ['medaillon', 'diapos', 'plein', 'cote', 'banniere', 'rdv', 'simple'];
 export const HERO_ACTIONS: readonly HeroAction[] = [
   'rejoindre',
   'agenda',
@@ -18,6 +18,8 @@ export interface HeroContext {
   hasNextEvent: boolean;
   hasSupport: boolean;
   hasQuiz: boolean;
+  /** Au moins une photo en largeur dans les albums (modèle « Diapos ») */
+  hasPhotos?: boolean;
 }
 
 export interface HeroAction$ {
@@ -88,6 +90,7 @@ export function homeHero(
         : fallback;
   const url = settings.photo?.url?.trim();
   if (PHOTO_MODELS.includes(model) && !url) model = fallback;
+  if (model === 'diapos' && !url && !ctx.hasPhotos) model = fallback;
   if (model === 'rdv' && !ctx.hasNextEvent) model = fallback;
   if (model === 'medaillon' && !hasLogo) model = 'simple';
 
@@ -99,7 +102,7 @@ export function homeHero(
 
   return {
     model,
-    photo: PHOTO_MODELS.includes(model) && url ? { url, alt: settings.photo?.alt ?? '' } : undefined,
+    photo: (PHOTO_MODELS.includes(model) || model === 'diapos') && url ? { url, alt: settings.photo?.alt ?? '' } : undefined,
     position: settings.position ?? 'bas',
     actions: actions.length ? actions : [(action('apprendre', dahira, ctx) ?? action('rejoindre', dahira, ctx))!],
   };

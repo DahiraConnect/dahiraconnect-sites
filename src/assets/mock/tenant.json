@@ -10,25 +10,30 @@
   "slug": "moutahabina",
   "motto": "S'aimer pour Dieu, servir ensemble.",
   "theme": {
-    "color-primary": "#125C38",
-    "color-primary-deep": "#0C3C24",
-    "color-primary-mid": "#2E7050",
-    "color-text-primary": "#051C11",
-    "color-brand": "#17804A",
-    "color-on-brand": "#FFFFFF",
-    "color-accent": "#F2C24B",
-    "color-accent-deep": "#0C3C24",
-    "color-on-accent": "#0C3C24",
     "color-gold": "#FBEDC9",
+    "color-brand": "#17804A",
+    "color-accent": "#F2C24B",
+    "color-primary": "#125C38",
+    "color-on-brand": "#FFFFFF",
     "color-gold-line": "#F8DD9C",
     "color-gold-text": "#125C38",
-    "focus-ring-color": "#125C38"
+    "color-on-accent": "#0C3C24",
+    "focus-ring-color": "#125C38",
+    "color-accent-deep": "#0C3C24",
+    "color-primary-mid": "#2E7050",
+    "color-primary-deep": "#0C3C24",
+    "color-text-primary": "#051C11"
   },
   "social": [
     {
       "url": "https://www.tiktok.com/@dahiramoutahabinafilah0",
       "handle": "@dahiramoutahabinafilah0",
       "platform": "tiktok"
+    },
+    {
+      "url": "https://www.youtube.com/@DAHIRAMOUTAHABINAFILLAHI",
+      "handle": "@DAHIRAMOUTAHABINAFILLAHI",
+      "platform": "youtube"
     }
   ],
   "contact": {
@@ -40,12 +45,44 @@
   "logoUrl": "/assets/tenants/moutahabina/logo.webp",
   "siteUrl": "https://moutahabina.akkili.sn",
   "support": {
-    "text": "Votre soutien finance nos activités et nos actions sociales.",
+    "text": "Votre aide paie nos activités et soutient ceux qui en ont besoin.",
     "wave": "77 440 44 36",
     "blessing": "Qu'Allah vous le rende.",
     "orangeMoney": "77 440 44 36"
   },
   "ringText": "S'AIMER POUR DIEU • SERVIR ENSEMBLE • DEPUIS 1999 •",
+  "apparence": {
+    "haut": {
+      "modele": "diapos",
+      "boutons": [
+        "apprendre"
+      ],
+      "position": "bas"
+    },
+    "style": "traditionnel",
+    "accueil": [
+      {
+        "bloc": "agenda",
+        "visible": true
+      },
+      {
+        "bloc": "galerie",
+        "visible": true
+      },
+      {
+        "bloc": "apprendre",
+        "visible": true
+      },
+      {
+        "bloc": "presentation",
+        "visible": true
+      },
+      {
+        "bloc": "soutien",
+        "visible": true
+      }
+    ]
+  },
   "guideName": "Serigne Mame Malick Sy",
   "shortName": "MOUTAHABINA",
   "nameArabic": "دائرة متحابين فِي الله",
@@ -54,8 +91,8 @@
   "announcement": {
     "text": "Rappel sur le ziar tivaoune",
     "tone": "info",
-    "until": "2026-11-23",
-    "active": false,
+    "until": "2026-12-19",
+    "active": true,
     "linkUrl": "/agenda/ziar-tivaouane-2026",
     "linkLabel": "Voir le détail"
   },

@@ -36,6 +36,13 @@
 </ng-template>
 
 @switch (hero().model) {
+  @case ('diapos') {
+    <app-dark-hero>
+      <app-hero-slides class="hero-diapos" [slides]="slides()">
+        <div class="hero__text hero__text--diapo"><ng-container [ngTemplateOutlet]="heroText" /></div>
+      </app-hero-slides>
+    </app-dark-hero>
+  }
   @case ('plein') {
     <app-dark-hero green [photo]="hero().photo?.url">
       <div class="hero hero--plein hero--{{ hero().position }}">
@@ -101,7 +108,7 @@
   }
 }
 
-<div class="sheet container">
+<div class="sheet container" [class.sheet--flat]="hero().model === 'diapos'">
   <!-- Prochaine prière : utile chaque jour, se comprend sans lire -->
   <a class="prayer" routerLink="/prieres">
     <span class="sr-only">Heures de prière. Prochaine prière :</span>
@@ -144,7 +151,7 @@
               <div class="about__photo">
                 <img [ngSrc]="photo" [alt]="'Portrait de ' + dahira().guideName" fill sizes="(min-width: 1024px) 34vw, 90vw" />
               </div>
-              <figcaption class="about__caption">{{ dahira().guideName }}, guide du dahira</figcaption>
+              <figcaption class="about__caption">{{ dahira().guideName }}, notre guide</figcaption>
             </figure>
           }
           <div class="about__body">
