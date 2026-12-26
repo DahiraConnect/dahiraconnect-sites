@@ -71,7 +71,7 @@
   padding: var(--space-7) 0 var(--space-11);
 
   @include m.desktop {
-    padding: var(--space-10) var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) var(--page-end);
   }
 }
 
@@ -83,7 +83,7 @@
   scroll-margin-top: calc(var(--header-h) + var(--space-4));
 
   & + & {
-    margin-top: 56px;
+    margin-top: var(--section-gap);
   }
 
   @include m.desktop {

@@ -8,7 +8,7 @@
 
   // Même largeur que la carte + le panneau en dessous
   @include m.desktop {
-    max-width: calc(1120px + 2 * var(--gutter));
+    max-width: var(--container-max);
     margin-inline: auto;
     padding-top: 0;
   }
@@ -48,10 +48,10 @@
 
 .sheet {
   position: relative;
-  padding: var(--space-7) var(--space-3) var(--space-11);
+  padding: var(--space-7) var(--gutter) var(--page-end);
 
   @include m.desktop {
-    padding: var(--space-6) var(--gutter) 112px;
+    padding: var(--space-6) var(--gutter) var(--page-end);
   }
 }
 
@@ -62,7 +62,7 @@
     grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
     gap: var(--space-8);
-    max-width: 1120px;
+    max-width: calc(var(--container-max) - 2 * var(--gutter));
     margin-inline: auto;
   }
 }

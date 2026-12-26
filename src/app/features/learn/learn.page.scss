@@ -31,10 +31,10 @@
 
 .sheet {
   position: relative;
-  padding: var(--space-7) var(--gutter) var(--space-11);
+  padding: var(--space-7) var(--gutter) var(--page-end);
 
   @include m.desktop {
-    padding: var(--space-10) var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) var(--page-end);
   }
 }
 

@@ -64,7 +64,7 @@
     grid-template: 'now all' auto 'actions all' 1fr / 1fr 1fr;
     gap: var(--space-5) var(--space-10);
     padding-top: var(--space-10);
-    padding-bottom: 96px;
+    padding-bottom: var(--page-end);
   }
 }
 

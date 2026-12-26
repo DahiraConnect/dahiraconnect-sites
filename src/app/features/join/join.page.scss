@@ -61,23 +61,23 @@
 
 .sheet {
   position: relative;
-  padding: var(--space-7) var(--gutter) var(--space-10);
+  padding: var(--space-7) var(--gutter) var(--page-end);
 
   @include m.desktop {
     padding-top: var(--space-10);
-    padding-bottom: 96px;
+    padding-bottom: var(--page-end);
   }
 }
 
 .grid {
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
+  gap: var(--section-gap);
 
   @include m.desktop {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 72px;
+    gap: var(--space-10);
   }
 }
 
@@ -87,11 +87,7 @@
   gap: 14px;
 
   &--social {
-    margin-top: var(--space-10);
-
-    @include m.desktop {
-      margin-top: 96px;
-    }
+    margin-top: var(--section-gap);
   }
 }
 
@@ -109,7 +105,7 @@
   align-items: flex-end;
   gap: var(--space-2);
   padding: var(--space-5) var(--space-4);
-  border-radius: 26px;
+  border-radius: var(--radius-card);
   background: var(--color-wa-wallpaper);
 
   @include m.desktop {
@@ -138,6 +134,16 @@
   @include m.flex-row(6px);
   font-size: var(--fs-small);
   color: var(--color-wa-hint);
+}
+
+.steps {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+
+  @include m.desktop {
+    padding: var(--space-8);
+  }
 }
 
 .steps__item {
@@ -202,9 +208,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  margin-top: var(--space-6);
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   background: var(--color-surface-card);
   color: var(--color-text-primary);
   text-decoration: none;

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BoardService } from '../../core/data/board.service';
 import { ContentService } from '../../core/data/content.service';
@@ -13,7 +14,7 @@ const TONES = ['green', 'mid', 'blue', 'gold'] as const;
 
 @Component({
   selector: 'app-about-page',
-  imports: [RouterLink, DarkHero, Timeline, Medallion, MemberCard, Reveal],
+  imports: [NgOptimizedImage, RouterLink, DarkHero, Timeline, Medallion, MemberCard, Reveal],
   templateUrl: './about.page.html',
   styleUrl: './about.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

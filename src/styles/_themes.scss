@@ -53,6 +53,7 @@ html[data-style='solennel'] {
 // Accueil en diapos : des cartes arrondies partout, comme les diapos (pas d'arches)
 html[data-diapos] {
   --radius-arch: var(--radius-card);
+  --radius-arch-member: calc(var(--radius-card) - 8px);
 }
 
 // ——— Haut des pages (app-dark-hero), selon le thème ———

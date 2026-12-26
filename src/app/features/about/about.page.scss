@@ -45,10 +45,10 @@
 
 .sheet {
   position: relative;
-  padding: var(--space-7) 0 var(--space-10);
+  padding: var(--space-7) 0 var(--page-end);
 
   @include m.desktop {
-    padding: var(--space-10) 0 96px;
+    padding: var(--space-10) 0 var(--page-end);
   }
 }
 
@@ -67,11 +67,10 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin-top: var(--space-11);
+  margin-top: var(--section-gap);
 
   @include m.desktop {
-    gap: var(--space-6);
-    margin-top: 96px;
+    gap: var(--space-5);
   }
 
   &--padded {
@@ -84,7 +83,7 @@
 
   .story & {
     margin-top: 0;
-    gap: 22px;
+    gap: var(--space-4);
   }
 }
 
@@ -109,12 +108,23 @@
   }
 }
 
+// L'histoire dans une carte, comme les autres sections
+.history {
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+
+  @include m.desktop {
+    padding: var(--space-8);
+  }
+}
+
 // Colonne de droite : carte du guide + lien vers la charte
 .aside {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin: var(--space-11) var(--space-4) 0;
+  margin: var(--section-gap) var(--gutter) 0;
 
   @include m.desktop {
     position: sticky;
@@ -123,26 +133,28 @@
   }
 }
 
+// Notre guide : sa photo puis son nom, comme sur l'accueil
 .guide {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  padding: var(--space-6) var(--space-5);
-  border-radius: 30px;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-card);
+  overflow: hidden;
+}
 
-  @include m.desktop {
-    flex-direction: column;
-    text-align: center;
-    padding: var(--space-10) var(--space-8) var(--space-8);
+.guide__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--color-surface-muted);
+
+  img {
+    object-fit: cover;
+    object-position: 50% 12%;
   }
 }
 
 .guide__medallion {
-  @include m.desktop {
-    --medallion-scale: 1.9;
-  }
+  display: block;
+  width: fit-content;
+  margin: var(--space-6) auto 0;
 }
 
 .guide__body {
@@ -150,19 +162,19 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
+  padding: var(--space-5);
 
   @include m.desktop {
-    align-items: center;
-    gap: var(--space-2);
+    padding: var(--space-6) var(--space-8) var(--space-8);
   }
 }
 
 .guide__overline {
-  color: inherit;
+  color: var(--color-gold-text);
 }
 
 .guide__name {
-  @include m.display(22px);
+  @include m.display(26px);
 
   @include m.desktop {
     font-size: 32px;
@@ -174,8 +186,8 @@
   @include m.btn-base(var(--tap-min));
   margin-top: var(--space-2);
   padding: 0 var(--space-5);
-  background: var(--color-on-accent);
-  color: var(--color-accent);
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
   font-size: var(--fs-body);
 
   .ph {
@@ -184,8 +196,8 @@
   }
 
   &:hover {
-    color: var(--color-accent-deep);
-    background: var(--color-gold);
+    color: var(--color-text-on-dark);
+    background: var(--color-primary-deep);
 
     .ph {
       transform: translateX(4px);
@@ -206,7 +218,7 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background: var(--color-surface-card);
   color: var(--color-text-primary);
   text-decoration: none;

@@ -32,12 +32,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  padding: var(--space-7) 0 var(--space-10);
+  gap: var(--section-gap);
+  padding: var(--space-7) 0 var(--page-end);
 
   @include m.desktop {
-    gap: 72px;
-    padding: var(--space-10) var(--gutter) 96px;
+    padding: var(--space-10) var(--gutter) var(--page-end);
   }
 }
 
@@ -73,15 +72,6 @@
 
   @include m.desktop {
     gap: var(--space-6);
-  }
-
-  // Grille décalée
-  li:nth-child(even) {
-    margin-top: var(--space-9);
-
-    @include m.desktop {
-      margin-top: 72px;
-    }
   }
 
   &--placeholder {

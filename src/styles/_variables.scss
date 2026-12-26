@@ -77,6 +77,9 @@
   --space-10: 40px;
   --space-11: 44px;
   --gutter: 20px;
+  // Un seul espace entre les sections, et avant le pied de page
+  --section-gap: 40px;
+  --page-end: 48px;
 
   /* Rayons */
   --radius-sm: 12px;
@@ -128,6 +131,8 @@
 @media (min-width: 1024px) {
   :root {
     --gutter: 40px;
+    --section-gap: 64px;
+    --page-end: 80px;
     --fs-hero: 60px;
     --fs-h2: 36px;
     --fs-h2-lg: 42px;

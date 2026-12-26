@@ -2,15 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { AlbumService } from '../../core/data/album.service';
 import { EventService } from '../../core/data/event.service';
-import { fmtDate, monthKey } from '../../core/utils/dates';
-import { ArchPhoto } from '../../shared/ui/arch-photo/arch-photo';
+import { monthKey } from '../../core/utils/dates';
+import { AlbumCard } from '../../shared/ui/album-card/album-card';
+import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { DarkHero } from '../../shared/ui/dark-hero/dark-hero';
 import { Timeline } from '../../shared/ui/timeline/timeline';
 import { EventFeature } from './event-feature';
 import { Shortcuts } from '../../shared/ui/shortcuts/shortcuts';
 import { NotifyOptin } from '../../shared/ui/notify-optin/notify-optin';
 import { Reveal } from '../../shared/motion/reveal.directive';
-import { albumCover } from '../../core/models';
+import type { Album } from '../../core/models';
 
 const monthChip = (iso: string, withYear: boolean) => {
   const f = new Intl.DateTimeFormat('fr-FR', {
@@ -23,7 +24,7 @@ const monthChip = (iso: string, withYear: boolean) => {
 
 @Component({
   selector: 'app-agenda-page',
-  imports: [RouterLink, DarkHero, EventFeature, Timeline, ArchPhoto, Reveal, NotifyOptin, Shortcuts],
+  imports: [RouterLink, DarkHero, EventFeature, Timeline, AlbumCard, SectionHeading, Reveal, NotifyOptin, Shortcuts],
   templateUrl: './agenda.page.html',
   styleUrl: './agenda.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,19 +53,14 @@ export default class AgendaPage {
     return m ? this.later().filter((e) => monthKey(e.startsAt) === m) : this.later();
   });
 
-  protected readonly lastPast = computed(() => {
-    // Seulement un événement dont l'album existe vraiment (sinon lien vers une page introuvable)
-    const event = this.events.past().find((e) => e.albumSlug && this.albums.bySlug(e.albumSlug));
-    if (!event) return undefined;
-    const album = this.albums.bySlug(event.albumSlug!);
-    return {
-      event,
-      album,
-      cover: album ? albumCover(album) : undefined,
-      count: album?.photos?.length ?? album?.count ?? 0,
-      date: fmtDate(event.startsAt),
-    };
-  });
+  /** Les derniers rendez-vous passés dont les photos sont en ligne. */
+  protected readonly recent = computed(() =>
+    this.events
+      .past()
+      .map((e) => (e.albumSlug ? this.albums.bySlug(e.albumSlug) : undefined))
+      .filter((a, i, all): a is Album => !!a && all.indexOf(a) === i)
+      .slice(0, 3),
+  );
 
   protected toggle(key: string | null): void {
     this.month.set(this.month() === key ? null : key);

@@ -50,33 +50,18 @@
     } @else if (month()) {
       <p class="block block__empty">Aucun autre rendez-vous ce mois-ci.</p>
     }
-
-    @if (lastPast(); as past) {
-      <section class="block" aria-labelledby="past-title" appReveal>
-        <h2 id="past-title" class="block__title">C'était hier</h2>
-        <a class="past" [routerLink]="['/galerie', past.event.albumSlug]">
-          <app-arch-photo
-            class="past__photo"
-            [src]="past.cover"
-            sizes="(min-width: 1024px) 10vw, 25vw"
-            [fallback]="past.album?.fallback ?? 'gold'"
-          />
-          <span class="past__body">
-            <span class="past__title">{{ past.event.title }}</span>
-            <span class="past__date">{{ past.date }}</span>
-            <span class="past__more">
-              @if (past.count) {
-                Voir les {{ past.count }} photos
-              } @else {
-                Voir l'album
-              }
-              <span aria-hidden="true">→</span>
-            </span>
-          </span>
-        </a>
-      </section>
-    }
   </div>
+
+  @if (recent().length) {
+    <section class="recent" aria-labelledby="recent-title" appReveal>
+      <app-section-heading headingId="recent-title" title="En images" link="/galerie" linkLabel="Galerie" />
+      <ul class="recent__list">
+        @for (album of recent(); track album.id) {
+          <li><app-album-card [album]="album" size="md" /></li>
+        }
+      </ul>
+    </section>
+  }
 
   <app-notify-optin id="rappels" class="content__optin" appReveal />
 </div>

@@ -34,6 +34,10 @@ export default class EventPage {
     return slug ? this.albums.bySlug(slug) : undefined;
   });
 
+  /** Les premières photos de l'album, montrées sur la fiche ; la visionneuse les a toutes. */
+  protected readonly shots = computed(() => (this.album()?.photos ?? []).slice(0, 6));
+  protected readonly shot = signal<number | null>(null);
+
   protected readonly isPast = computed(() => {
     const e = this.event();
     return !!e && this.events.isPast(e);

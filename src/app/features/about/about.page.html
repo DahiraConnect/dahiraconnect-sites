@@ -19,7 +19,7 @@
     <section class="block block--padded" aria-labelledby="history-title">
       <h2 id="history-title" class="block__title block__title--lg" appReveal>Notre histoire</h2>
       @if (content().history.length) {
-        <app-timeline variant="history" [history]="content().history" />
+        <app-timeline class="history" variant="history" [history]="content().history" />
       } @else {
         <p>L’histoire du dahira sera bientôt en ligne.</p>
       }
@@ -28,14 +28,13 @@
     <div class="aside">
       @if (dahira().guideName) {
       <section class="guide" aria-labelledby="guide-title" appReveal>
-        <app-medallion
-          class="guide__medallion"
-          [logoUrl]="guidePhoto() ?? dahira().logoUrl"
-          [alt]="guidePhoto() ? 'Portrait de ' + dahira().guideName : dahira().logoAlt"
-          [photo]="!!guidePhoto()"
-          [size]="104"
-          [priority]="true"
-        />
+        @if (guidePhoto(); as photo) {
+          <div class="guide__photo">
+            <img [ngSrc]="photo" [alt]="'Portrait de ' + dahira().guideName" fill priority sizes="(min-width: 1024px) 40vw, 90vw" />
+          </div>
+        } @else {
+          <app-medallion class="guide__medallion" [logoUrl]="dahira().logoUrl" [alt]="dahira().logoAlt" [size]="104" />
+        }
         <div class="guide__body">
           <p class="overline guide__overline">Notre guide</p>
           <h2 id="guide-title" class="guide__name">{{ dahira().guideName }}</h2>

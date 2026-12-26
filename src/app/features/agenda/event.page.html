@@ -22,6 +22,28 @@
         <p class="content__text" appReveal>{{ e.description }}</p>
       }
 
+      @if (isPast() && album(); as a) {
+        <section class="media" aria-labelledby="shots-title" appReveal>
+          <h2 id="shots-title" class="media__title">En images</h2>
+          @if (shots().length) {
+            <ul class="shots">
+              @for (p of shots(); track p.url; let i = $index) {
+                <li>
+                  <button type="button" class="shots__item" (click)="shot.set(i)">
+                    <img [ngSrc]="p.thumbUrl ?? p.url" [alt]="p.alt || 'Photo ' + (i + 1)" fill sizes="(min-width: 1024px) 16vw, 45vw" />
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+          <a class="btn btn--dark media__save" [routerLink]="['/galerie', a.slug]">
+            <i class="ph ph-images" aria-hidden="true"></i>
+            {{ a.kind === 'video' ? 'Voir la vidéo' : 'Voir toutes les photos' }}
+          </a>
+        </section>
+        <app-lightbox [photos]="a.photos ?? []" [title]="a.title" [(index)]="shot" />
+      }
+
       @if (images().length) {
         <section class="media" aria-labelledby="media-title" appReveal>
           <h2 id="media-title" class="media__title">{{ images().length > 1 ? 'Images' : 'Affiche' }}</h2>
@@ -43,14 +65,6 @@
         </section>
         <app-lightbox [photos]="images()" [title]="e.title" [(index)]="viewing" />
       }
-
-      @if (isPast() && album()) {
-        <a class="btn btn--outline content__album" [routerLink]="['/galerie', e.albumSlug]">
-          <i class="ph ph-images" aria-hidden="true"></i>
-          Voir les photos
-        </a>
-      }
-
     </div>
   </div>
 }

@@ -77,7 +77,7 @@
   }
 
   @include m.desktop {
-    padding: var(--space-10) var(--gutter) 112px;
+    padding: var(--space-10) var(--gutter) var(--page-end);
 
     &--answered {
       padding-bottom: 200px;
