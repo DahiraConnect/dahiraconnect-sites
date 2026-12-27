@@ -127,6 +127,11 @@
     </div>
   }
   @if (counting()) {
-    <app-chapelet [cards]="cards()" [theme]="theme()" (closed)="counting.set(false)" />
+    <app-chapelet
+      [cards]="cards()"
+      [theme]="theme()"
+      [closing]="closing()"
+      (closed)="counting.set(false)"
+    />
   }
 </div>

@@ -196,9 +196,25 @@
           </button>
         }
         @if (step().count === null && count() > 0) {
-          <button type="button" class="tool" (click)="next()">
-            Suivant
-            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          <button type="button" class="tool" (click)="next()">Suivant</button>
+        }
+        @if (step().count !== 1) {
+          <button
+            type="button"
+            class="tool"
+            [class.tool--icon]="step().count === null"
+            [attr.aria-label]="
+              sound() ? 'Couper le son et la vibration' : 'Remettre le son et la vibration'
+            "
+            (click)="toggleSound()"
+          >
+            <i
+              class="{{ sound() ? 'ph ph-speaker-high' : 'ph ph-speaker-slash' }}"
+              aria-hidden="true"
+            ></i>
+            @if (step().count !== null) {
+              {{ sound() ? 'Son' : 'Silence' }}
+            }
           </button>
         }
       </div>
@@ -207,7 +223,19 @@
     <div class="end" role="status">
       <span class="end__icon" aria-hidden="true"><i class="ph ph-check"></i></span>
       <p class="end__title">C’est fini.</p>
-      <button type="button" class="btn btn--gold" (click)="dialog.close()">Fermer</button>
+      @if (closing(); as p) {
+        <a
+          class="btn btn--gold"
+          [routerLink]="['/apprendre', p.id]"
+          [queryParams]="{ retour: theme() }"
+          (click)="dialog.close()"
+        >
+          {{ p.title }}
+          <i class="ph ph-arrow-right" aria-hidden="true"></i>
+        </a>
+      } @else {
+        <button type="button" class="btn btn--gold" (click)="dialog.close()">Fermer</button>
+      }
       <button type="button" class="btn btn--outline" (click)="restart()">Recommencer</button>
     </div>
   }

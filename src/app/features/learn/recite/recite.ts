@@ -5,13 +5,15 @@ import {
   ElementRef,
   NgZone,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
   viewChildren,
 } from '@angular/core';
-import { LessonCard, Recitation } from '../../../core/models';
+import { LessonCard, QuizTheme, Recitation } from '../../../core/models';
 import { activeLine, isTimed, tasbihSteps } from '../../../core/utils/lesson';
 import { Chapelet } from '../chapelet/chapelet';
 
@@ -30,6 +32,8 @@ export class Recite {
   readonly cards = input.required<LessonCard[]>();
   readonly recitation = input.required<Recitation>();
   readonly theme = input.required<string>();
+  /** Prière à dire après le wird, proposée à la fin du chapelet */
+  readonly closing = input<QuizTheme>();
   /** Le texte a été écouté jusqu'au bout */
   readonly finished = output<void>();
 
@@ -69,6 +73,17 @@ export class Recite {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.close());
+    // D'un texte à l'autre, Angular garde ce composant : on repart à neuf
+    effect(() => {
+      this.theme();
+      untracked(() => {
+        this.close();
+        this.counting.set(false);
+        this.active.set(-1);
+        this.progress.set(0);
+        this.failed.set(false);
+      });
+    });
   }
 
   protected openChapelet(): void {

@@ -41,8 +41,26 @@
 
   @if (recite(); as r) {
     <div class="sheet container">
-      <app-recite [cards]="cards()" [recitation]="r" [theme]="d.id" (finished)="reciteDone()" />
+      @if (around().before; as p) {
+        <a class="btn btn--outline prayer" [routerLink]="['/apprendre', p.id]" [queryParams]="{ retour: d.id }">
+          <i class="ph ph-hands-praying" aria-hidden="true"></i>
+          Avant : prière d’ouverture
+        </a>
+      }
+      <app-recite [cards]="cards()" [recitation]="r" [theme]="d.id" [closing]="around().after" (finished)="reciteDone()" />
       <div class="recite-end">
+        @if (around().after; as p) {
+          <a class="btn btn--outline prayer" [routerLink]="['/apprendre', p.id]" [queryParams]="{ retour: d.id }">
+            <i class="ph ph-hands-praying" aria-hidden="true"></i>
+            Après : prière de clôture
+          </a>
+        }
+        @if (wirdNext(); as w) {
+          <a class="btn btn--gold prayer" [routerLink]="['/apprendre', w.id]">
+            {{ w.title }}
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
         @if (withQuiz()) {
           <a class="btn btn--gold end__quiz" [routerLink]="['/quiz', d.id]">
             <i class="ph-fill ph-play" aria-hidden="true"></i>

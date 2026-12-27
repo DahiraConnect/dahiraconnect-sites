@@ -553,3 +553,18 @@
   margin-top: var(--space-8);
   text-align: center;
 }
+
+// Les prières d'ouverture et de clôture, avant et après le wird
+.prayer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  min-height: 60px;
+  margin: 0 auto var(--space-5);
+  font-size: 19px;
+
+  .recite-end & {
+    margin-bottom: 0;
+  }
+}

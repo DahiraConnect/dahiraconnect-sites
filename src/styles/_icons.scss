@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Phosphor';
-  src: url('/assets/fonts/phosphor-regular.2e4be7cf.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-regular.00fa8f8c.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -159,6 +159,9 @@
 .ph.ph-speaker-simple-slash::before {
   content: "\e456";
 }
+.ph.ph-speaker-slash::before {
+  content: "\e45a";
+}
 .ph.ph-star::before {
   content: "\e46a";
 }
@@ -204,7 +207,7 @@
 
 @font-face {
   font-family: 'Phosphor Fill';
-  src: url('/assets/fonts/phosphor-fill.9147ca35.woff2') format('woff2');
+  src: url('/assets/fonts/phosphor-fill.89ef48f4.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -360,6 +363,9 @@
 }
 .ph-fill.ph-speaker-simple-slash::before {
   content: "\e456";
+}
+.ph-fill.ph-speaker-slash::before {
+  content: "\e45a";
 }
 .ph-fill.ph-star::before {
   content: "\e46a";

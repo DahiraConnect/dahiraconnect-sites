@@ -18,7 +18,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/data/quiz.service';
 import { LessonLang, hasQuiz } from '../../core/models';
-import { cardIn, lessonLangs, lessonOutline, repetitions } from '../../core/utils/lesson';
+import { cardIn, lessonLangs, lessonOutline, repetitions, tasbihSteps } from '../../core/utils/lesson';
 import { recitationsIn } from '../../core/utils/recitations';
 import { textLines } from '../../core/utils/text-lines';
 import { buildWaShare } from '../../core/utils/whatsapp';
@@ -60,6 +60,16 @@ export default class LessonPage {
     const id = this.retour();
     return this.recite() && id && id !== this.theme() ? this.quiz.withLesson(id) : undefined;
   });
+  /** Lazim, Wazifa, Hadara : la prière à dire avant, et celle à dire après (dès qu'elles sont publiées) */
+  protected readonly around = computed(() => {
+    const wird = !!this.recite() && tasbihSteps(this.cards()).some((s) => s.count !== 1);
+    return {
+      before: wird ? this.quiz.withLesson('ouverture-wird') : undefined,
+      after: wird ? this.quiz.withLesson('cloture-wird') : undefined,
+    };
+  });
+  /** Après la prière d'ouverture, on passe au wird d'où l'on vient */
+  protected readonly wirdNext = computed(() => (this.theme() === 'ouverture-wird' ? this.from() : undefined));
   protected readonly langs = computed(() => {
     const lesson = this.data()?.lesson;
     return lesson ? lessonLangs(lesson) : (['fr'] as LessonLang[]);

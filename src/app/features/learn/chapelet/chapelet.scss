@@ -61,6 +61,21 @@
   cursor: pointer;
 }
 
+.tool {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tool i {
+  font-size: 22px;
+}
+
+.tool--icon {
+  justify-content: center;
+  width: 48px;
+  padding: 0;
+}
+
 .top__step {
   margin: 0;
   white-space: nowrap;
@@ -419,7 +434,7 @@
 }
 
 .tools {
-  @include m.flex-row(var(--space-3));
+  @include m.flex-row(var(--space-2));
   justify-content: center;
   min-height: 48px;
 }
@@ -578,6 +593,15 @@
 
   .top__close {
     padding-inline: var(--space-3);
+  }
+
+  .tool {
+    padding-inline: var(--space-3);
+    font-size: 16px;
+  }
+
+  .tool--icon {
+    padding: 0;
   }
 
   .text {

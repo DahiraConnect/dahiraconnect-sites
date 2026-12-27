@@ -12,7 +12,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { LessonCard } from '../../../core/models';
+import { RouterLink } from '@angular/router';
+import { LessonCard, QuizTheme } from '../../../core/models';
 import { tasbihSteps } from '../../../core/utils/lesson';
 
 /** Le fil : un grand arc de cercle qui monte vers la droite (px, depuis le milieu du dessin) */
@@ -56,6 +57,7 @@ const MODELS: { id: Model; name: string }[] = [
   { id: 'compteur', name: 'Compteur' },
 ];
 const MODEL_KEY = 'dc-chapelet-modele';
+const SOUND_KEY = 'dc-chapelet-son';
 
 /**
  * Le chapelet : plein écran, un seul grand bouton à toucher.
@@ -63,7 +65,7 @@ const MODEL_KEY = 'dc-chapelet-modele';
  */
 @Component({
   selector: 'app-chapelet',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './chapelet.html',
   styleUrl: './chapelet.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,10 +73,13 @@ const MODEL_KEY = 'dc-chapelet-modele';
 export class Chapelet {
   readonly cards = input.required<LessonCard[]>();
   readonly theme = input.required<string>();
+  /** Prière à dire après */
+  readonly closing = input<QuizTheme>();
   readonly closed = output<void>();
 
   protected readonly models = MODELS;
   protected readonly model = signal<Model>('perles');
+  protected readonly sound = signal(true);
   /** L'écran du choix, avec « Changer » : on commence avec les perles, sans question */
   protected readonly choosing = signal(false);
 
@@ -124,6 +129,7 @@ export class Chapelet {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly text = viewChild<ElementRef<HTMLElement>>('text');
   private fullAt = 0;
+  private audio?: AudioContext;
   private lock?: { release(): Promise<void> };
 
   constructor() {
@@ -133,7 +139,10 @@ export class Chapelet {
       this.dialog().nativeElement.showModal();
       this.keepAwake();
     });
-    inject(DestroyRef).onDestroy(() => this.lock?.release().catch(() => undefined));
+    inject(DestroyRef).onDestroy(() => {
+      this.lock?.release().catch(() => undefined);
+      this.audio?.close().catch(() => undefined);
+    });
   }
 
   protected digit = (n: number) => DIGITS[n];
@@ -159,7 +168,8 @@ export class Chapelet {
     }
     this.count.update((n) => n + 1);
     if (this.full()) this.fullAt = Date.now();
-    this.vibrate(this.full() ? [120, 80, 120] : 15);
+    if (this.full()) this.signalEnd();
+    else this.vibrate(25);
     this.save();
   }
 
@@ -206,6 +216,7 @@ export class Chapelet {
     let saved: string | null = null;
     try {
       saved = localStorage.getItem(MODEL_KEY);
+      this.sound.set(localStorage.getItem(SOUND_KEY) !== 'non');
     } catch {
       // Rien à reprendre
     }
@@ -226,8 +237,45 @@ export class Chapelet {
 
   private today = () => new Date().toDateString();
 
+  /** Son et vibration, ou silence complet (à la mosquée) */
+  protected toggleSound(): void {
+    this.sound.update((on) => !on);
+    try {
+      localStorage.setItem(SOUND_KEY, this.sound() ? 'oui' : 'non');
+    } catch {
+      // Stockage bloqué : le réglage vaut pour cette fois
+    }
+    if (this.sound()) this.signalEnd();
+  }
+
+  /** Le compte est atteint : on le sent et on l'entend, sans regarder l'écran */
+  private signalEnd(): void {
+    this.vibrate([250, 120, 250, 120, 400]);
+    this.chime();
+  }
+
   private vibrate(pattern: number | number[]): void {
-    navigator.vibrate?.(pattern);
+    if (this.sound()) navigator.vibrate?.(pattern);
+  }
+
+  /** Deux notes douces. L'iPhone ne laisse pas un site faire vibrer : le son le remplace */
+  private chime(): void {
+    if (!this.sound() || typeof AudioContext === 'undefined') return;
+    this.audio ??= new AudioContext();
+    const audio = this.audio;
+    audio.resume().catch(() => undefined);
+    [660, 880].forEach((note, i) => {
+      const start = audio.currentTime + i * 0.22;
+      const tone = audio.createOscillator();
+      const volume = audio.createGain();
+      tone.frequency.value = note;
+      volume.gain.setValueAtTime(0.0001, start);
+      volume.gain.exponentialRampToValueAtTime(0.35, start + 0.02);
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(start);
+      tone.stop(start + 1);
+    });
   }
 
   /** L'écran ne s'éteint pas pendant qu'on récite (si le téléphone le permet) */
